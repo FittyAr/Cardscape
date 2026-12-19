@@ -74,7 +74,7 @@
                                                MaxLength="6"
                                                InputAttributes="@(new Dictionary<string, object> { ["inputmode"] = "numeric", ["autocomplete"] = "one-time-code" })" />
                             </RadzenFormField>
-                            <RadzenRequiredValidator Component="confirmation-code"
+                            <RequiredValidator Component="confirmation-code"
                                                      Text="@L["SettingsTwoFactorCodeRequired"]" />
                             <RadzenButton Text="@L["SettingsTwoFactorConfirmSetup"]"
                                           ButtonType="ButtonType.Submit"

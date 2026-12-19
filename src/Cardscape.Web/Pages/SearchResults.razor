@@ -1,0 +1,243 @@
+@page "/search"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@using Cardscape.Web.Services
+@using Cardscape.Web.Services.Api
+@using Cardscape.Web.Shared
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject ISearchApiClient Search
+@inject ICardsApiClient Cards
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["SearchResultsTitle"] @L["PageTitleSuffix"]</PageTitle>
+
+<PageHeader Title="@L["SearchResultsTitle"]" />
+
+<RadzenCard class="rz-mb-3">
+    <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
+        <RadzenTextBox @bind-Value="_draft" Placeholder="@L["SearchPlaceholder"]" aria-label="@L["SearchAriaLabel"]"
+                       Style="flex: 1 1 18rem;" @onkeydown="@OnSearchKeyDown" />
+        <RadzenDropDown TValue="string" @bind-Value="_kind" Data="@KindOptions" TextProperty="Label" ValueProperty="Value"
+                        Placeholder="@L["SearchAllKinds"]" AllowClear="true" Style="width: 12rem;"
+                        Change="@(_ => ApplyAsync())" aria-label="@L["SearchKindFilter"]" />
+        <RadzenButton Text="@L["SearchAction"]" Icon="search" ButtonStyle="ButtonStyle.Primary" Click="@ApplyAsync" />
+    </RadzenStack>
+</RadzenCard>
+
+@if (_loading)
+{
+    <LoadingState Size="LoadingSize.Page" Text="@L["SearchSearching"]" />
+}
+else if (_error is not null)
+{
+    <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" AllowClose="false">@_error</RadzenAlert>
+}
+else if (string.IsNullOrWhiteSpace(Q))
+{
+    <RadzenText Text="@L["SearchTypeSomething"]" TextStyle="TextStyle.Body2" class="rz-color-text-secondary" />
+}
+else if (_page is { Items.Count: 0 })
+{
+    <div class="cs-empty">
+        <RadzenIcon Icon="search_off" />
+        <span>@L["SearchNoResults"]</span>
+    </div>
+}
+else if (_page is not null)
+{
+    <RadzenText TextStyle="TextStyle.Caption" class="rz-color-text-secondary rz-mb-2">@L.Plural("SearchResultCount", _page.Total, Q)</RadzenText>
+    <ol class="cs-search-results">
+        @foreach (SearchHitDto hit in _page.Items)
+        {
+            <li class="cs-search-result">
+                <div class="cs-search-result-row">
+                    <RadzenIcon Icon="@KindIcon(hit.Kind)" class="cs-search-result-icon" />
+                    <div class="cs-search-result-body">
+                        <a href="@SearchLinks.For(hit)" class="cs-search-result-title">@SearchLinks.Title(hit, L)</a>
+                        @if (!string.IsNullOrWhiteSpace(hit.Snippet) && hit.Snippet != hit.Title)
+                        {
+                            <span class="cs-search-result-snippet">@MarkdownRenderer.ToPlainText(hit.Snippet)</span>
+                        }
+                        @if (SearchLinks.Context(hit) is { } where)
+                        {
+                            <span class="cs-search-result-context"><RadzenIcon Icon="dashboard" /> @where</span>
+                        }
+                    </div>
+                    <RadzenBadge Text="@KindLabel(hit.Kind)" BadgeStyle="BadgeStyle.Light" />
+                    @if (hit.CardId is { } cardId)
+                    {
+                        <RadzenButton Icon="@(_expanded.Contains(hit.Id) ? "expand_less" : "info")" Variant="Variant.Text"
+                                      ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                      title="@L["SearchCardDetails"]" aria-label="@L["SearchCardDetails"]"
+                                      aria-expanded="@(_expanded.Contains(hit.Id) ? "true" : "false")"
+                                      Click="@(() => ToggleDetailsAsync(hit.Id, cardId))" />
+                    }
+                </div>
+                @if (_expanded.Contains(hit.Id) && hit.CardId is { } previewId)
+                {
+                    <div class="cs-search-preview">
+                        @if (_previews.TryGetValue(previewId, out CardDto? card) && card is not null)
+                        {
+                            <div class="cs-search-preview-meta">
+                                @if (card.IsCompleted)
+                                {
+                                    <RadzenBadge Text="@L["SearchCardCompleted"]" BadgeStyle="BadgeStyle.Success" />
+                                }
+                                @if (card.DueDate is { } due)
+                                {
+                                    <span><RadzenIcon Icon="event" /> @due.LocalDateTime.ToString("g")</span>
+                                }
+                                @if (card.MemberIds is { Count: > 0 } members)
+                                {
+                                    <span><RadzenIcon Icon="group" /> @members.Count</span>
+                                }
+                                @if (card.LabelIds is { Count: > 0 } labels)
+                                {
+                                    <span><RadzenIcon Icon="sell" /> @labels.Count</span>
+                                }
+                            </div>
+                            @if (string.IsNullOrWhiteSpace(card.Description))
+                            {
+                                <span class="cs-muted">@L["DescriptionEmpty"]</span>
+                            }
+                            else
+                            {
+                                <MarkdownView Text="@card.Description" Class="cs-search-preview-text" />
+                            }
+                            <RadzenLink Path="@SearchLinks.For(hit)" Text="@L["SearchOpenCard"]" Icon="open_in_new" />
+                        }
+                        else if (_previews.ContainsKey(previewId))
+                        {
+                            <span class="cs-muted">@L["SearchCardUnavailable"]</span>
+                        }
+                        else
+                        {
+                            <LoadingState Size="LoadingSize.Inline" Text="@L["SearchSearching"]" />
+                        }
+                    </div>
+                }
+            </li>
+        }
+    </ol>
+    @if (_page.Total > PageSize)
+    {
+        <RadzenPager Count="@_page.Total" PageSize="@PageSize" PageNumbersCount="5" PageChanged="@OnPageChangedAsync" class="rz-mt-3" />
+    }
+}
+
+@code {
+    private const int PageSize = 20;
+
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
+
+    private string _draft = string.Empty;
+    private string? _kind;
+    private int _pageNumber = 1;
+    private bool _loading;
+    private string? _error;
+    private SearchPageDto? _page;
+    private readonly HashSet<string> _expanded = [];
+    private readonly Dictionary<Guid, CardDto?> _previews = [];
+
+    private sealed record KindOption(string Value, string Label);
+
+    private KindOption[] KindOptions =>
+    [
+        new("card", L["SearchKindCard"]),
+        new("comment", L["SearchKindComment"]),
+        new("checklistItem", L["SearchKindChecklist"]),
+        new("label", L["SearchKindLabel"]),
+        new("activity", L["SearchKindActivity"]),
+    ];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _draft = Q ?? string.Empty;
+        _pageNumber = 1;
+        await RunAsync();
+    }
+
+    private async Task RunAsync()
+    {
+        _expanded.Clear();
+        if (string.IsNullOrWhiteSpace(Q))
+        {
+            _page = null;
+            return;
+        }
+
+        _loading = true;
+        _error = null;
+        try
+        {
+            ApiResult<SearchPageDto> result = await Search.SearchAsync(Q, kind: _kind, page: _pageNumber, pageSize: PageSize);
+            _page = result.HasValue ? result.Value : null;
+            _error = result.HasValue ? null : result.Error;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task ApplyAsync()
+    {
+        string text = _draft.Trim();
+        if (!string.Equals(text, Q ?? string.Empty, StringComparison.Ordinal))
+        {
+            Nav.NavigateTo($"search?q={Uri.EscapeDataString(text)}");
+            return;
+        }
+
+        _pageNumber = 1;
+        await RunAsync();
+    }
+
+    private async Task OnSearchKeyDown(KeyboardEventArgs args)
+    {
+        if (args.IsEnter)
+        {
+            await ApplyAsync();
+        }
+    }
+
+    private async Task OnPageChangedAsync(PagerEventArgs args)
+    {
+        _pageNumber = args.PageIndex + 1;
+        await RunAsync();
+    }
+
+    private async Task ToggleDetailsAsync(string hitId, Guid cardId)
+    {
+        if (!_expanded.Remove(hitId))
+        {
+            _expanded.Add(hitId);
+            if (!_previews.ContainsKey(cardId))
+            {
+                ApiResult<CardDto> card = await Cards.GetAsync(cardId);
+                _previews[cardId] = card.HasValue ? card.Value : null;
+            }
+        }
+    }
+
+    private string KindLabel(string kind) => kind switch
+    {
+        "card" => L["SearchKindCard"],
+        "comment" => L["SearchKindComment"],
+        "checklistItem" => L["SearchKindChecklist"],
+        "label" => L["SearchKindLabel"],
+        "activity" => L["SearchKindActivity"],
+        _ => kind,
+    };
+
+    private static string KindIcon(string kind) => kind switch
+    {
+        "card" => "sticky_note_2",
+        "comment" => "chat_bubble",
+        "checklistItem" => "checklist",
+        "label" => "sell",
+        "activity" => "history",
+        _ => "search",
+    };
+}

@@ -61,11 +61,22 @@ public static partial class MarkdownRenderer
         });
     }
 
-    /// <summary>Plain text for previews and tooltips: mentions become "@Name", Markdown stays as typed.</summary>
-    public static string ToPlainText(string? markdown) =>
-        string.IsNullOrEmpty(markdown)
-            ? string.Empty
-            : MentionPattern().Replace(markdown, match => "@" + match.Groups["name"].Value);
+    /// <summary>
+    /// One line of plain text for previews and search snippets: Markdown
+    /// syntax is dropped (no stray "##" or "**"), mentions become "@Name"
+    /// and whitespace collapses. The result is text, so Razor encodes it.
+    /// </summary>
+    public static string ToPlainText(string? markdown)
+    {
+        if (string.IsNullOrWhiteSpace(markdown))
+        {
+            return string.Empty;
+        }
+
+        string withNames = MentionPattern().Replace(markdown, match => "@" + match.Groups["name"].Value);
+        string text = Markdown.ToPlainText(withNames, SafePipeline);
+        return WhitespacePattern().Replace(text, " ").Trim();
+    }
 
     /// <summary>The user ids mentioned in <paramref name="markdown"/>.</summary>
     public static IReadOnlySet<Guid> MentionedUserIds(string? markdown)
@@ -144,6 +155,9 @@ public static partial class MarkdownRenderer
 
     [GeneratedRegex(@"@\[(?<name>[^\]\r\n]{1,120})\]\(user:(?<id>[0-9a-fA-F-]{36})\)")]
     private static partial Regex MentionPattern();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex WhitespacePattern();
 
     [GeneratedRegex("⁣M(?<i>[0-9]{1,4})⁣")]
     private static partial Regex PlaceholderPattern();

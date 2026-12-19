@@ -28,7 +28,7 @@
                 <LabeledField Text="@L["AutomationName"]" Component="rule-name">
                     <RadzenTextBox @bind-Value="newRule.Name" Name="rule-name" Style="width:100%" />
                 </LabeledField>
-                <RadzenRequiredValidator Component="rule-name" Text="@L["ValidationRequired"]" />
+                <RequiredValidator Component="rule-name" Text="@L["ValidationRequired"]" />
 
                 <LabeledField Text="@L["AutomationWhen"]" Component="rule-trigger">
                     <RadzenDropDown @bind-Value="newRule.Trigger" Data="@TriggerOptions"

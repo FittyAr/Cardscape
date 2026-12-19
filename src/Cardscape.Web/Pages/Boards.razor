@@ -53,7 +53,7 @@
             <LabeledField Text="@L["WorkspacesName"]" Component="b-name">
                 <RadzenTextBox @bind-Value="createModel.Name" Name="b-name" Style="width:100%" />
             </LabeledField>
-            <RadzenRequiredValidator Component="b-name" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="b-name" Text="@L["ValidationRequired"]" />
 
             <LabeledField Text="@L["BoardsDescription"]" Component="b-desc">
                 <RadzenTextArea @bind-Value="createModel.Description" Name="b-desc" Style="width:100%" Rows="2" />

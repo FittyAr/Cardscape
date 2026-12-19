@@ -122,7 +122,7 @@
   <data name="ActivityBackToBoard" xml:space="preserve"><value>Volver al tablero</value></data>
   <data name="ActivityFilterKind" xml:space="preserve"><value>Filtrar por tipo</value></data>
   <data name="ActivityAllKinds" xml:space="preserve"><value>Todos los tipos</value></data>
-  <data name="ActivityAnyCard" xml:space="preserve"><value>cualquier tarjeta…</value></data>
+  <data name="ActivityAnyCard" xml:space="preserve"><value>Cualquier tarjeta</value></data>
   <data name="ActivityReset" xml:space="preserve"><value>Restablecer</value></data>
   <data name="ActivityLoading" xml:space="preserve"><value>Cargando actividad…</value></data>
   <data name="ActivityEmpty" xml:space="preserve"><value>Todavía no hay actividad registrada en este tablero.</value></data>
@@ -1733,4 +1733,19 @@
   <data name="CardClosePanel" xml:space="preserve"><value>Cerrar tarjeta</value></data>
   <data name="CardShowActions" xml:space="preserve"><value>Acciones de la tarjeta</value></data>
   <data name="CardHideActions" xml:space="preserve"><value>Ocultar acciones</value></data>
+  <data name="ActivityCardFilter" xml:space="preserve"><value>Tarjeta</value></data>
+  <data name="ActivityDeletedCard" xml:space="preserve"><value>tarjeta eliminada</value></data>
+  <data name="SearchSeeAll" xml:space="preserve"><value>Ver todos los resultados</value></data>
+  <data name="SearchResultsTitle" xml:space="preserve"><value>Búsqueda</value></data>
+  <data name="SearchAllKinds" xml:space="preserve"><value>Todo</value></data>
+  <data name="SearchKindFilter" xml:space="preserve"><value>Tipo de resultado</value></data>
+  <data name="SearchAction" xml:space="preserve"><value>Buscar</value></data>
+  <data name="SearchSearching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SearchTypeSomething" xml:space="preserve"><value>Escribe lo que buscas: títulos de tarjetas, descripciones, comentarios, elementos de checklist o etiquetas.</value></data>
+  <data name="SearchResultCount" xml:space="preserve"><value>{0} resultados para «{1}»</value></data>
+  <data name="SearchResultCountOne" xml:space="preserve"><value>1 resultado para «{1}»</value></data>
+  <data name="SearchCardDetails" xml:space="preserve"><value>Detalles de la tarjeta</value></data>
+  <data name="SearchOpenCard" xml:space="preserve"><value>Abrir tarjeta</value></data>
+  <data name="SearchCardUnavailable" xml:space="preserve"><value>La tarjeta ya no está disponible.</value></data>
+  <data name="SearchCardCompleted" xml:space="preserve"><value>Completada</value></data>
 </root>

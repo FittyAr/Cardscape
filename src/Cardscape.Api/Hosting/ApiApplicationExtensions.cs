@@ -38,7 +38,7 @@ internal static class ApiApplicationExtensions
         // serve the framework files and static content; the fallback below
         // lets Blazor's client-side router handle non-API URLs.
         app.UseBlazorFrameworkFiles();
-        app.UseStaticFiles();
+        app.UseStaticFiles(ClientStaticFileOptions());
 
         if (app.Environment.IsDevelopment())
         {
@@ -121,12 +121,32 @@ internal static class ApiApplicationExtensions
                 && !context.Request.Path.StartsWithSegments(McpEndpoint.DefaultPattern, StringComparison.OrdinalIgnoreCase)
                 && !context.Request.Path.StartsWithSegments("/openapi", StringComparison.OrdinalIgnoreCase)
                 && !context.Request.Path.StartsWithSegments("/scalar", StringComparison.OrdinalIgnoreCase),
-            branch => branch.UseStaticFiles().UseRouting().UseEndpoints(endpoints =>
+            branch => branch.UseStaticFiles(ClientStaticFileOptions()).UseRouting().UseEndpoints(endpoints =>
             {
-                endpoints.MapFallbackToFile("index.html");
+                endpoints.MapFallbackToFile("index.html", ClientStaticFileOptions());
             }));
         return app;
     }
+
+    /// <summary>
+    /// The client's own files (index.html, css/app.css, the scoped-CSS
+    /// bundle, theme sheets) keep stable names, so without a policy the
+    /// browser cached them heuristically and an upgrade could run the new
+    /// WebAssembly against the previous stylesheet. <c>no-cache</c> makes
+    /// the browser revalidate them on every load (a cheap 304 via ETag).
+    /// The <c>_framework</c> files are content-hashed and integrity-checked
+    /// by Blazor, so they keep the default caching.
+    /// </summary>
+    private static StaticFileOptions ClientStaticFileOptions() => new()
+    {
+        OnPrepareResponse = context =>
+        {
+            if (!context.Context.Request.Path.StartsWithSegments("/_framework", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Context.Response.Headers.CacheControl = "no-cache";
+            }
+        },
+    };
 
     private static async Task ApplyMigrationsAsync(this WebApplication app)
     {

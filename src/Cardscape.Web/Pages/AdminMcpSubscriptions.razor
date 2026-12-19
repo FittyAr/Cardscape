@@ -27,7 +27,7 @@
             <RadzenAlert AlertStyle="AlertStyle.Danger" ShowIcon="true">
                 <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.H3">@L["McpSubscriptionsLoadError"]</RadzenText>
                 <RadzenText TextStyle="TextStyle.Body2">@_error</RadzenText>
-                <RadzenButton Text="@L["CommonRetry"]" ButtonStyle="ButtonStyle.Secondary" Click="@LoadAsync" />
+                <RadzenButton Text="@L["CommonRetry"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@LoadAsync" />
             </RadzenAlert>
         </RadzenCard>
     }
@@ -91,8 +91,8 @@
                                     Placeholder="@L["McpSubscriptionsFilterRange"]" Style="min-width: 12rem;" />
                     <RadzenDropDown TValue="int" @bind-Value="@_refreshSeconds" Data="@RefreshOptions" TextProperty="Label" ValueProperty="Value"
                                     Placeholder="@L["McpSubscriptionsRefreshInterval"]" Style="min-width: 10rem;" />
-                    <RadzenButton Text="@L["McpSubscriptionsExportCsv"]" ButtonStyle="ButtonStyle.Secondary" Click="@ExportCsvAsync" Disabled="@(FilteredEvents.Count == 0)" />
-                    <RadzenButton Text="@L["McpSubscriptionsExportJson"]" ButtonStyle="ButtonStyle.Secondary" Click="@ExportJsonAsync" Disabled="@(FilteredEvents.Count == 0)" />
+                    <RadzenButton Text="@L["McpSubscriptionsExportCsv"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@ExportCsvAsync" Disabled="@(FilteredEvents.Count == 0)" />
+                    <RadzenButton Text="@L["McpSubscriptionsExportJson"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@ExportJsonAsync" Disabled="@(FilteredEvents.Count == 0)" />
                 </RadzenStack>
 
                 <RadzenText TextStyle="TextStyle.Body2" class="rz-color-text-secondary">

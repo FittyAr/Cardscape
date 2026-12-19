@@ -11,7 +11,9 @@ public sealed record SearchHitDto(
     Guid? BoardId,
     Guid? CardId,
     string Url,
-    double Score);
+    double Score,
+    string? BoardName = null,
+    string? ListName = null);
 
 public sealed record SearchPageDto(
     IReadOnlyList<SearchHitDto> Items,

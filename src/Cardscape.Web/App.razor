@@ -37,8 +37,13 @@
   OnInitializedAsync; the Changed event re-renders this
   tag whenever the user picks a different theme.
 -->
+@* PreloadIconFont is off: the <link rel=preload> it adds is processed
+   while the WebAssembly runtime is still booting, so the browser warned
+   "preloaded but not used" on every page. The icon font is requested the
+   moment the first icon renders. *@
 <RadzenTheme Theme="@UserPreferences.AppliedThemeName"
-             CssPath="@UserPreferences.CurrentCssPath" />
+             CssPath="@UserPreferences.CurrentCssPath"
+             PreloadIconFont="false" />
 
 @*
   SystemAppearanceWatcher — listens to the OS

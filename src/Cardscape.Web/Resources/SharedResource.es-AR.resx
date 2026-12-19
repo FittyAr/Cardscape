@@ -228,4 +228,5 @@
   <data name="ApiError_workspaces_not_member" xml:space="preserve"><value>No sos miembro de este espacio de trabajo.</value></data>
   <data name="ApiError_workspaces_quota_reached" xml:space="preserve"><value>Alcanzaste el límite de espacios de trabajo de tu cuenta.</value></data>
   <data name="SettingsAllowHtmlInMarkdownHelp" xml:space="preserve"><value>Desactivado por defecto. Si lo activás, el HTML de descripciones y comentarios se sanea: se quitan scripts, manejadores de eventos, marcos y enlaces inseguros.</value></data>
+  <data name="SearchTypeSomething" xml:space="preserve"><value>Escribí lo que buscás: títulos de tarjetas, descripciones, comentarios, elementos de checklist o etiquetas.</value></data>
 </root>

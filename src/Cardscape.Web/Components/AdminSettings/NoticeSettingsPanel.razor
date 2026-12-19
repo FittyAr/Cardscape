@@ -5,7 +5,7 @@
         <SettingToggle Name="AnnouncementEnabled" @bind-Value="Model.AnnouncementEnabled" Label="@L["SettingsAnnouncementEnabled"]" />
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeMD="8">
-                <RadzenFormField Text="@L["SettingsMessage"]" Style="width: 100%;">
+                <RadzenFormField Component="AnnouncementMessage" Text="@L["SettingsMessage"]" Style="width: 100%;">
                     <ChildContent>
                         <RadzenTextArea Name="AnnouncementMessage" @bind-Value="Model.AnnouncementMessage" MaxLength="500" Rows="2"
                                         Disabled="@(!Model.AnnouncementEnabled)" />
@@ -16,7 +16,7 @@
                 </RadzenFormField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeMD="4">
-                <RadzenFormField Text="@L["SettingsSeverity"]" Style="width: 100%;">
+                <RadzenFormField Component="AnnouncementSeverity" Text="@L["SettingsSeverity"]" Style="width: 100%;">
                     <RadzenDropDown Name="AnnouncementSeverity" @bind-Value="Model.AnnouncementSeverity"
                                     Data="@Severities" TextProperty="Label" ValueProperty="Value"
                                     Disabled="@(!Model.AnnouncementEnabled)" />
@@ -34,7 +34,7 @@
 
     <SettingsCard Title="@L["SettingsMaintenanceTitle"]" Description="@L["SettingsMaintenanceDescription"]">
         <SettingToggle Name="MaintenanceEnabled" @bind-Value="Model.MaintenanceEnabled" Label="@L["SettingsMaintenanceEnabled"]" />
-        <RadzenFormField Text="@L["SettingsMessage"]" Style="width: 100%;">
+        <RadzenFormField Component="MaintenanceMessage" Text="@L["SettingsMessage"]" Style="width: 100%;">
             <ChildContent>
                 <RadzenTextArea Name="MaintenanceMessage" @bind-Value="Model.MaintenanceMessage" MaxLength="500" Rows="2" />
             </ChildContent>

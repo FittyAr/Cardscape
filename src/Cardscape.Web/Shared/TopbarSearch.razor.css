@@ -148,3 +148,28 @@
         animation: none;
     }
 }
+
+.topbar-search-result-context {
+    font-size: 0.6875rem;
+    color: var(--rz-text-tertiary-color);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.topbar-search-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border-top: 1px solid var(--cs-border);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rz-primary);
+    text-decoration: none;
+}
+
+.topbar-search-all:hover {
+    background: var(--cs-surface-sunken);
+}

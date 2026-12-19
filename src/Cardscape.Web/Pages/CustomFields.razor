@@ -81,7 +81,7 @@
                 <LabeledField Text="@L["CustomFieldsName"]" Component="cf-name">
                     <RadzenTextBox @bind-Value="createModel.Name" Name="cf-name" Placeholder="@L["CustomFieldsNamePlaceholder"]" Style="width:100%" />
                 </LabeledField>
-                <RadzenRequiredValidator Component="cf-name" Text="@L["ValidationRequired"]" />
+                <RequiredValidator Component="cf-name" Text="@L["ValidationRequired"]" />
                 <LabeledField Text="@L["CustomFieldsKind"]" Component="cf-kind">
                     <RadzenDropDown @bind-Value="createModel.KindValue" Data="@AllKinds"
                                     TextProperty="Label" ValueProperty="Value" Name="cf-kind" Style="width:100%" />
@@ -92,7 +92,7 @@
                         <RadzenTextBox @bind-Value="createModel.OptionsRaw"
                                        Name="cf-options" Placeholder="@L["CustomFieldsOptionsPlaceholder"]" Style="width:100%" />
                     </LabeledField>
-                    <RadzenRequiredValidator Component="cf-options" Text="@L["CustomFieldsOptionsRequired"]" />
+                    <RequiredValidator Component="cf-options" Text="@L["CustomFieldsOptionsRequired"]" />
                 }
                 <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" Class="rz-mt-3">
                     <RadzenButton Text="@L["ActionCancel"]" ButtonStyle="ButtonStyle.Light" Click="@CancelCreate" />

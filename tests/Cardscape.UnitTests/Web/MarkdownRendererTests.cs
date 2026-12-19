@@ -64,6 +64,14 @@ public sealed class MarkdownRendererTests
     }
 
     [Fact]
+    public void ToPlainText_DropsMarkdownSyntaxAndCollapsesLines()
+    {
+        string text = MarkdownRenderer.ToPlainText("## Objetivo\n\nPublicar la **versión 1.2** con [docs](https://example.com) y `código`.");
+
+        text.Should().Be("Objetivo Publicar la versión 1.2 con docs y código.");
+    }
+
+    [Fact]
     public void ServerAndClient_ParseTheSameMentionToken()
     {
         Guid first = Guid.NewGuid();

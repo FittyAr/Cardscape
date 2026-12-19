@@ -264,7 +264,7 @@ else
                         <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.Start">
                             <RadzenStack Gap="0.25rem" Style="flex: 1;">
                                 <RadzenTextBox @bind-Value="_renameModel.NewName" Name="board-name" Placeholder="@L["BoardNewName"]" Style="width:100%" />
-                                <RadzenRequiredValidator Component="board-name" Text="@L["ValidationRequired"]" />
+                                <RequiredValidator Component="board-name" Text="@L["ValidationRequired"]" />
                             </RadzenStack>
                             <RadzenButton Text="@L["CustomFieldsRename"]" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" />
                         </RadzenStack>
@@ -525,7 +525,7 @@ else
                                 <RadzenTextBox @ref="_listComposerBox" @bind-Value="_addListModel.Name" Immediate="true" Name="list-name" Placeholder="@L["BoardListName"]"
                                                Style="width:100%" class="cs-composer-input"
                                                @onkeydown="@OnAddListKeyDownAsync" />
-                                <RadzenRequiredValidator Component="list-name" Text="@L["ValidationRequired"]" />
+                                <RequiredValidator Component="list-name" Text="@L["ValidationRequired"]" />
                                 <div class="cs-composer-actions">
                                     <RadzenButton Text="@L["BoardAddList"]" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary"
                                                   Size="ButtonSize.Small" IsBusy="@_addingList" />

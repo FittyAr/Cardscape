@@ -303,7 +303,7 @@ else
                 <section class="cs-card-section">
                     <h2 class="cs-card-section-title"><RadzenIcon Icon="attach_file" />@L["CardAttachments"]</h2>
                     <div class="cs-row">
-                        <RadzenUpload @ref="_attachmentUpload" Change="@OnAttachmentSelectedAsync" Accept="*/*" Auto="false" Multiple="false"
+                        <RadzenUpload @ref="_attachmentUpload" class="cs-upload" Change="@OnAttachmentSelectedAsync" Accept="*/*" Auto="false" Multiple="false"
                                       Disabled="@_uploadingAttachment" ChooseText="@L["CardChooseAttachment"]" />
                         @if (_uploadingAttachment)
                         {
@@ -417,7 +417,7 @@ else
                             <MarkdownEditor @bind-Value="_addCommentModel.Body" Name="comment-body" Rows="3"
                                             Placeholder="@L["CardWriteComment"]" AriaLabel="@L["CardWriteComment"]"
                                             People="@_workspaceMembers" />
-                            <RadzenRequiredValidator Component="comment-body" Text="@L["ValidationRequired"]" />
+                            <RequiredValidator Component="comment-body" Text="@L["ValidationRequired"]" />
                             <div class="cs-row">
                                 <RadzenButton Text="@L["CardSendComment"]" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary"
                                               Size="ButtonSize.Small" IsBusy="@_addingComment" />
