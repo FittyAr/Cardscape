@@ -185,9 +185,9 @@ else
                            "Save" click was swallowed. The button saves directly; the
                            textarea's change event is dispatched before the click. *@
                         <div class="cs-description-editor">
-                            <RadzenTextArea @bind-Value="_editingDescriptionValue" Name="description-editor"
-                                            Rows="5" Style="width:100%" Placeholder="@L["DescriptionEmpty"]"
-                                            @ref="_descriptionEditor" />
+                            <MarkdownEditor @bind-Value="_editingDescriptionValue" Name="description-editor" Rows="6"
+                                            Placeholder="@L["DescriptionEmpty"]" AriaLabel="@L["DescriptionEdit"]"
+                                            People="@_workspaceMembers" @ref="_descriptionEditor" />
                             <div class="cs-row rz-mt-2">
                                 <RadzenButton Text="@L["DescriptionSave"]" Icon="check"
                                               Click="@SaveDescriptionAsync"
@@ -205,7 +205,14 @@ else
                              role="button" tabindex="0" title="@L["DescriptionEdit"]"
                              @onclick="@StartEditingDescription"
                              @onkeydown="@(e => { if (e.IsEnter) StartEditingDescription(); })">
-                            @(string.IsNullOrWhiteSpace(_card.Description) ? L["DescriptionEmpty"] : _card.Description)
+                            @if (string.IsNullOrWhiteSpace(_card.Description))
+                            {
+                                @L["DescriptionEmpty"]
+                            }
+                            else
+                            {
+                                <MarkdownView Text="@_card.Description" />
+                            }
                         </div>
                         <div class="cs-row">
                             <RadzenButton Text="@L["AiGenerateDescription"]" Icon="auto_awesome" Visible="@AiEnabled"
@@ -393,8 +400,9 @@ else
 
                     <RadzenTemplateForm TItem="AddCommentModel" Data="@_addCommentModel" Submit="@AddCommentAsync">
                         <div class="cs-comment-composer">
-                            <RadzenTextArea @bind-Value="_addCommentModel.Body" Name="comment-body" Rows="2" Placeholder="@L["CardWriteComment"]"
-                                            Style="width:100%" />
+                            <MarkdownEditor @bind-Value="_addCommentModel.Body" Name="comment-body" Rows="3"
+                                            Placeholder="@L["CardWriteComment"]" AriaLabel="@L["CardWriteComment"]"
+                                            People="@_workspaceMembers" />
                             <RadzenRequiredValidator Component="comment-body" Text="@L["ValidationRequired"]" />
                             <div class="cs-row">
                                 <RadzenButton Text="@L["CardSendComment"]" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary"
@@ -441,8 +449,8 @@ else
                                         </div>
                                         @if (_editingCommentId == c.Id)
                                         {
-                                            <RadzenTextArea @bind-Value="_editingCommentBody" Rows="2" Style="width:100%"
-                                                            aria-label="@L["CommentEdit"]" />
+                                            <MarkdownEditor @bind-Value="_editingCommentBody" Rows="3"
+                                                            AriaLabel="@L["CommentEdit"]" People="@_workspaceMembers" />
                                             <div class="cs-row rz-mt-1">
                                                 <RadzenButton Text="@L["DescriptionSave"]" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                                                               Click="@(() => SaveCommentAsync(c.Id))" />
@@ -452,7 +460,7 @@ else
                                         }
                                         else
                                         {
-                                            <div class="cs-comment-text">@c.Body</div>
+                                            <div class="cs-comment-text"><MarkdownView Text="@c.Body" /></div>
                                             @if (IsOwnComment(c))
                                             {
                                                 <div class="cs-comment-actions">

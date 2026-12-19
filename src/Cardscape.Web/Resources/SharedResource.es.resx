@@ -1722,4 +1722,11 @@
   <data name="OpenRegistrationNoticeBody" xml:space="preserve"><value>Cualquier persona que llegue a este sitio puede crear una cuenta.</value></data>
   <data name="OpenRegistrationNoticeReview" xml:space="preserve"><value>Revisar en Configuración del sistema</value></data>
   <data name="OpenRegistrationNoticeDontShow" xml:space="preserve"><value>No volver a mostrar</value></data>
+  <data name="MarkdownToolbar" xml:space="preserve"><value>Formato</value></data>
+  <data name="MarkdownMode" xml:space="preserve"><value>Modo del editor</value></data>
+  <data name="MarkdownWrite" xml:space="preserve"><value>Escribir</value></data>
+  <data name="MarkdownPreview" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="MarkdownMention" xml:space="preserve"><value>Mencionar…</value></data>
+  <data name="MarkdownHint" xml:space="preserve"><value>Admite Markdown: **negrita**, _cursiva_, listas, `código`, enlaces</value></data>
+  <data name="MarkdownPreviewEmpty" xml:space="preserve"><value>Todavía no hay nada para previsualizar.</value></data>
 </root>

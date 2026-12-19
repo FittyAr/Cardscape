@@ -74,7 +74,7 @@ public sealed partial class CardDetail
         if (_focusDescription && _descriptionEditor is not null)
         {
             _focusDescription = false;
-            await _descriptionEditor.Element.FocusAsync();
+            await _descriptionEditor.FocusAsync();
         }
     }
 

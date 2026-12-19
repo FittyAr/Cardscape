@@ -256,7 +256,7 @@ public sealed partial class CardDetail
     private bool _editingDescription;
     private string _editingDescriptionValue = string.Empty;
     private bool _savingDescription;
-    private Radzen.Blazor.RadzenTextArea? _descriptionEditor;
+    private MarkdownEditor? _descriptionEditor;
     private bool _focusDescription;
 
     private void StartEditingDescription()

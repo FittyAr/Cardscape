@@ -23,6 +23,7 @@ public static class EditCommentCommandHandler
         IBoardListRepository lists,
         ICommentRepository comments,
         IUserRepository users,
+        INotificationRepository notifications,
         IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
         IClock clock,
@@ -62,6 +63,8 @@ public static class EditCommentCommandHandler
             return Result.Failure<CommentDto>(bodyResult.Error);
         }
 
+        // Only people added by this edit are notified; the rest already were.
+        HashSet<Guid> alreadyMentioned = [.. CommentMentions.Parse(comment.Body.Value)];
         var editResult = comment.Edit(bodyResult.Value, currentUser.Id.Value, clock.UtcNow);
         if (editResult.IsFailure)
         {
@@ -83,6 +86,12 @@ public static class EditCommentCommandHandler
                 ActivityKind.CommentEdited,
                 clock.UtcNow,
                 new { commentId = comment.Id.Value }), cancellationToken);
+
+            await CommentMentions.NotifyAsync(
+                CommentMentions.Parse(comment.Body.Value).Where(id => !alreadyMentioned.Contains(id)),
+                card, boardId, currentUser.Id.Value, currentUser.DisplayName, lists, boards, users, notifications,
+                clock, cancellationToken);
+
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
