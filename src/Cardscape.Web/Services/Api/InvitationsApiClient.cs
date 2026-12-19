@@ -72,7 +72,7 @@ public sealed class InvitationsApiClient(IHttpClientFactory http)
         HttpResponseMessage response = await CreateClient().PostAsJsonAsync(
             $"api/workspaces/{workspaceId}/invitations/",
             new IssueWorkspaceInvitationRequestDto(
-                email, role, lifetime, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, boardId, boardRole),
+                email, role, lifetime, CultureInfo.CurrentUICulture.Name, boardId, boardRole),
             JsonOptions,
             ct);
         return await ReadAsync<WorkspaceInvitationIssuanceDto>(response, ct);

@@ -142,7 +142,7 @@
     private async Task TestAsync()
     {
         _testing = true;
-        ApiResult<EmailTestResult> result = await Api.TestEmailAsync(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
+        ApiResult<EmailTestResult> result = await Api.TestEmailAsync(CultureInfo.CurrentUICulture.Name);
         _testResult = result.Value ?? new EmailTestResult(false, result.Error ?? string.Empty);
         _testing = false;
     }

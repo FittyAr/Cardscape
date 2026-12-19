@@ -1357,4 +1357,369 @@
   <data name="ApiError_ai_provider_error" xml:space="preserve"><value>The AI provider returned an error. Try again later.</value></data>
   <data name="ApiError_ai_response_too_large" xml:space="preserve"><value>The AI response was too large to use.</value></data>
   <data name="ApiError_ai_timeout" xml:space="preserve"><value>The AI provider took too long to answer. Try again.</value></data>
+  <data name="ApiError_attachments_file_name_required" xml:space="preserve"><value>A file name is required.</value></data>
+  <data name="ApiError_attachments_file_required" xml:space="preserve"><value>Choose a file to upload.</value></data>
+  <data name="ApiError_attachments_mime_blocked" xml:space="preserve"><value>This file type is not allowed.</value></data>
+  <data name="ApiError_attachments_mime_type_required" xml:space="preserve"><value>A file type is required.</value></data>
+  <data name="ApiError_attachments_multipart_required" xml:space="preserve"><value>The upload must be sent as a multipart form.</value></data>
+  <data name="ApiError_attachments_name_invalid" xml:space="preserve"><value>The file name is required and must contain at least one allowed character.</value></data>
+  <data name="ApiError_attachments_size_invalid" xml:space="preserve"><value>The file size is not valid.</value></data>
+  <data name="ApiError_attachments_storage_key_required" xml:space="preserve"><value>A storage location is required for the attachment.</value></data>
+  <data name="ApiError_attachments_too_large" xml:space="preserve"><value>This file is larger than the allowed limit.</value></data>
+  <data name="ApiError_attachments_uploader_required" xml:space="preserve"><value>An uploader is required for the attachment.</value></data>
+  <data name="ApiError_auth_agent_scope_forbidden" xml:space="preserve"><value>This agent key does not have permission for this action.</value></data>
+  <data name="ApiError_auth_external_email_required" xml:space="preserve"><value>The external sign-in did not provide an email address.</value></data>
+  <data name="ApiError_auth_external_failed" xml:space="preserve"><value>External sign-in failed. Try again.</value></data>
+  <data name="ApiError_auth_external_not_linked" xml:space="preserve"><value>This external account is not linked to a user.</value></data>
+  <data name="ApiError_auth_external_provider_mismatch" xml:space="preserve"><value>This external account is linked to a different sign-in provider.</value></data>
+  <data name="ApiError_auth_external_subject_length" xml:space="preserve"><value>The external account identifier is too long.</value></data>
+  <data name="ApiError_auth_external_subject_missing" xml:space="preserve"><value>The external sign-in did not provide an account identifier.</value></data>
+  <data name="ApiError_auth_external_subject_required" xml:space="preserve"><value>An external account identifier is required.</value></data>
+  <data name="ApiError_auth_external_unknown_provider" xml:space="preserve"><value>This sign-in provider is not supported.</value></data>
+  <data name="ApiError_auth_invalid_token" xml:space="preserve"><value>The API token is not valid. Check the token and try again.</value></data>
+  <data name="ApiError_auth_revoke_expiry_in_past" xml:space="preserve"><value>The expiration date must be in the future.</value></data>
+  <data name="ApiError_auth_revoke_jti_required" xml:space="preserve"><value>The token identifier is required.</value></data>
+  <data name="ApiError_auth_revoke_not_a_jwt" xml:space="preserve"><value>The token is not a valid JWT.</value></data>
+  <data name="ApiError_auth_revoke_reason_too_long" xml:space="preserve"><value>The revocation reason is too long.</value></data>
+  <data name="ApiError_auth_token_inactive" xml:space="preserve"><value>This token is no longer active.</value></data>
+  <data name="ApiError_auth_totp_already_enrolled" xml:space="preserve"><value>Two-factor authentication is already set up for this account.</value></data>
+  <data name="ApiError_auth_totp_enrollment_required" xml:space="preserve"><value>Set up two-factor authentication before using this action.</value></data>
+  <data name="ApiError_auth_totp_invalid_code" xml:space="preserve"><value>The verification code is not valid. Try again.</value></data>
+  <data name="ApiError_auth_totp_invalid_recovery_code" xml:space="preserve"><value>The recovery code is not valid.</value></data>
+  <data name="ApiError_auth_totp_not_pending_enrollment" xml:space="preserve"><value>There is no pending two-factor setup to confirm.</value></data>
+  <data name="ApiError_auth_totp_recovery_required" xml:space="preserve"><value>A recovery code is required.</value></data>
+  <data name="ApiError_auth_totp_secret_required" xml:space="preserve"><value>The two-factor secret is required.</value></data>
+  <data name="ApiError_auth_totp_workspace_enrollment_incomplete" xml:space="preserve"><value>Your workspace requires two-factor authentication. Finish setting it up to continue.</value></data>
+  <data name="ApiError_auth_user_missing" xml:space="preserve"><value>The signed-in user could not be found.</value></data>
+  <data name="ApiError_automation_action_invalid" xml:space="preserve"><value>The automation action is not valid.</value></data>
+  <data name="ApiError_automation_move_target_required" xml:space="preserve"><value>A target list is required for this automation move.</value></data>
+  <data name="ApiError_automation_name_required" xml:space="preserve"><value>Rule name is required.</value></data>
+  <data name="ApiError_automation_name_too_long" xml:space="preserve"><value>The rule name is too long.</value></data>
+  <data name="ApiError_automation_trigger_invalid" xml:space="preserve"><value>The automation trigger is not valid.</value></data>
+  <data name="ApiError_automation_trigger_list_required" xml:space="preserve"><value>At least one automation trigger is required.</value></data>
+  <data name="ApiError_background_jobs_max_attempts_out_of_range" xml:space="preserve"><value>The number of attempts is outside the allowed range.</value></data>
+  <data name="ApiError_background_jobs_payload_too_large" xml:space="preserve"><value>The job data is too large.</value></data>
+  <data name="ApiError_background_jobs_type_required" xml:space="preserve"><value>Job type is required.</value></data>
+  <data name="ApiError_background_jobs_type_too_long" xml:space="preserve"><value>The job type is too long.</value></data>
+  <data name="ApiError_boards_card_not_in_board" xml:space="preserve"><value>This card does not belong to this board.</value></data>
+  <data name="ApiError_boards_color_invalid" xml:space="preserve"><value>The board color is not valid.</value></data>
+  <data name="ApiError_boards_creator_required" xml:space="preserve"><value>The board creator is required.</value></data>
+  <data name="ApiError_boards_deleter_required" xml:space="preserve"><value>The user who deletes the board is required.</value></data>
+  <data name="ApiError_boards_description_too_long" xml:space="preserve"><value>The board description is too long.</value></data>
+  <data name="ApiError_boards_members_guest_cannot_be_admin" xml:space="preserve"><value>Guests cannot be board admins.</value></data>
+  <data name="ApiError_boards_members_invalid_role" xml:space="preserve"><value>The board role is not valid.</value></data>
+  <data name="ApiError_boards_members_not_in_workspace" xml:space="preserve"><value>This user is not a member of the workspace.</value></data>
+  <data name="ApiError_boards_name_length" xml:space="preserve"><value>The board name is not within the allowed length.</value></data>
+  <data name="ApiError_boards_name_required" xml:space="preserve"><value>Board name is required.</value></data>
+  <data name="ApiError_boards_quota_reached" xml:space="preserve"><value>You have reached the board limit for this workspace.</value></data>
+  <data name="ApiError_boards_visibility_invalid" xml:space="preserve"><value>The board visibility is not valid.</value></data>
+  <data name="ApiError_broadcast_board_unresolved" xml:space="preserve"><value>The board for this broadcast could not be determined.</value></data>
+  <data name="ApiError_broadcast_body_required" xml:space="preserve"><value>The broadcast body is required.</value></data>
+  <data name="ApiError_broadcast_invalid_json" xml:space="preserve"><value>The request body is not valid JSON.</value></data>
+  <data name="ApiError_broadcast_method_required" xml:space="preserve"><value>The broadcast method is required.</value></data>
+  <data name="ApiError_broadcast_method_unknown" xml:space="preserve"><value>The broadcast method is not supported.</value></data>
+  <data name="ApiError_broadcast_payload_invalid" xml:space="preserve"><value>The broadcast payload is not valid.</value></data>
+  <data name="ApiError_broadcast_payload_too_large" xml:space="preserve"><value>The broadcast payload is too large.</value></data>
+  <data name="ApiError_broadcast_unavailable" xml:space="preserve"><value>Broadcasting is not available right now. Try again later.</value></data>
+  <data name="ApiError_calendar_invalid_range" xml:space="preserve"><value>The start date must be on or before the end date.</value></data>
+  <data name="ApiError_card_aging_stale_after_days_out_of_range" xml:space="preserve"><value>The stale-after value is outside the allowed range.</value></data>
+  <data name="ApiError_card_mirror_same_card" xml:space="preserve"><value>A card cannot mirror itself.</value></data>
+  <data name="ApiError_cards_aging_mode_invalid" xml:space="preserve"><value>The card aging mode is not valid.</value></data>
+  <data name="ApiError_cards_assignee_not_found" xml:space="preserve"><value>The assignee was not found.</value></data>
+  <data name="ApiError_cards_copy_to_archived_list" xml:space="preserve"><value>Cards cannot be copied to an archived list.</value></data>
+  <data name="ApiError_cards_cover_invalid" xml:space="preserve"><value>The card cover is not valid.</value></data>
+  <data name="ApiError_cards_creator_required" xml:space="preserve"><value>The card creator is required.</value></data>
+  <data name="ApiError_cards_description_too_long" xml:space="preserve"><value>The card description is too long.</value></data>
+  <data name="ApiError_cards_invalid_copy" xml:space="preserve"><value>This card cannot be copied.</value></data>
+  <data name="ApiError_cards_invalid_move" xml:space="preserve"><value>This card cannot be moved there.</value></data>
+  <data name="ApiError_card_snooze_not_found" xml:space="preserve"><value>This card is not snoozed.</value></data>
+  <data name="ApiError_card_snooze_until_in_past" xml:space="preserve"><value>The snooze time must be in the future.</value></data>
+  <data name="ApiError_cards_nothing_to_update" xml:space="preserve"><value>Provide at least one change to update the card.</value></data>
+  <data name="ApiError_cards_title_length" xml:space="preserve"><value>The card title is not within the allowed length.</value></data>
+  <data name="ApiError_cards_title_required" xml:space="preserve"><value>Card title is required.</value></data>
+  <data name="ApiError_checklist_items_not_found" xml:space="preserve"><value>The checklist item was not found.</value></data>
+  <data name="ApiError_checklists_creator_required" xml:space="preserve"><value>The checklist creator is required.</value></data>
+  <data name="ApiError_checklists_item_not_found" xml:space="preserve"><value>The checklist item was not found.</value></data>
+  <data name="ApiError_checklists_item_text_too_long" xml:space="preserve"><value>The checklist item text is too long.</value></data>
+  <data name="ApiError_checklists_title_length" xml:space="preserve"><value>The checklist title is not within the allowed length.</value></data>
+  <data name="ApiError_checklists_title_required" xml:space="preserve"><value>Checklist title is required.</value></data>
+  <data name="ApiError_comments_author_required" xml:space="preserve"><value>The comment author is required.</value></data>
+  <data name="ApiError_comments_body_length" xml:space="preserve"><value>The comment is not within the allowed length.</value></data>
+  <data name="ApiError_comments_body_required" xml:space="preserve"><value>Comment text is required.</value></data>
+  <data name="ApiError_comments_empty" xml:space="preserve"><value>At least one comment is required.</value></data>
+  <data name="ApiError_common_color_invalid" xml:space="preserve"><value>The color is not valid.</value></data>
+  <data name="ApiError_common_color_required" xml:space="preserve"><value>A color is required.</value></data>
+  <data name="ApiError_custom_fields_dropdown_option_blank" xml:space="preserve"><value>Dropdown options cannot be blank.</value></data>
+  <data name="ApiError_custom_fields_dropdown_options_duplicate" xml:space="preserve"><value>Dropdown options must be unique.</value></data>
+  <data name="ApiError_custom_fields_dropdown_options_required" xml:space="preserve"><value>A dropdown field needs at least one option.</value></data>
+  <data name="ApiError_custom_fields_dropdown_value_unknown" xml:space="preserve"><value>The selected value is not one of the field's options.</value></data>
+  <data name="ApiError_custom_fields_kind_unknown" xml:space="preserve"><value>This custom field type is not supported.</value></data>
+  <data name="ApiError_custom_fields_name_required" xml:space="preserve"><value>Field name is required.</value></data>
+  <data name="ApiError_custom_fields_name_too_long" xml:space="preserve"><value>The field name is too long.</value></data>
+  <data name="ApiError_custom_fields_not_found" xml:space="preserve"><value>The custom field was not found.</value></data>
+  <data name="ApiError_custom_fields_text_too_long" xml:space="preserve"><value>The text value is too long.</value></data>
+  <data name="ApiError_custom_fields_value_not_bool" xml:space="preserve"><value>The checkbox value must be true or false.</value></data>
+  <data name="ApiError_custom_fields_value_not_date" xml:space="preserve"><value>The date value is not valid.</value></data>
+  <data name="ApiError_custom_fields_value_not_dropdown" xml:space="preserve"><value>The dropdown value is not valid.</value></data>
+  <data name="ApiError_custom_fields_value_not_iso8601" xml:space="preserve"><value>The date must use the ISO 8601 format.</value></data>
+  <data name="ApiError_custom_fields_value_not_number" xml:space="preserve"><value>The number value is not valid.</value></data>
+  <data name="ApiError_custom_fields_value_not_text" xml:space="preserve"><value>The text value is not valid.</value></data>
+  <data name="ApiError_dashboards_configuration_invalid_json" xml:space="preserve"><value>The dashboard configuration is not valid JSON.</value></data>
+  <data name="ApiError_dashboards_configuration_not_object" xml:space="preserve"><value>The dashboard configuration must be an object.</value></data>
+  <data name="ApiError_dashboards_kind_invalid" xml:space="preserve"><value>The dashboard type is not valid.</value></data>
+  <data name="ApiError_dashboards_title_required" xml:space="preserve"><value>Dashcard title is required.</value></data>
+  <data name="ApiError_dashcards_config_too_large" xml:space="preserve"><value>The dashcard configuration is too large.</value></data>
+  <data name="ApiError_dashcards_not_found" xml:space="preserve"><value>The dashcard was not found.</value></data>
+  <data name="ApiError_email_send_failed" xml:space="preserve"><value>The email could not be sent. Try again later.</value></data>
+  <data name="ApiError_extension_already_disabled" xml:space="preserve"><value>This extension is already disabled.</value></data>
+  <data name="ApiError_extension_config_not_json" xml:space="preserve"><value>The extension configuration is not valid JSON.</value></data>
+  <data name="ApiError_extension_config_too_large" xml:space="preserve"><value>The extension configuration is too large.</value></data>
+  <data name="ApiError_extension_not_found" xml:space="preserve"><value>The extension was not found.</value></data>
+  <data name="ApiError_extensions_kind_invalid" xml:space="preserve"><value>The extension type is not valid.</value></data>
+  <data name="ApiError_extensions_not_found" xml:space="preserve"><value>The extension was not found.</value></data>
+  <data name="ApiError_extension_unknown_kind" xml:space="preserve"><value>This extension type is not supported.</value></data>
+  <data name="ApiError_github_create_empty" xml:space="preserve"><value>GitHub returned an empty response when creating the item.</value></data>
+  <data name="ApiError_github_link_not_found" xml:space="preserve"><value>The GitHub repository link was not found.</value></data>
+  <data name="ApiError_github_pr_number_invalid" xml:space="preserve"><value>The pull request number must be greater than zero.</value></data>
+  <data name="ApiError_github_repo_malformed" xml:space="preserve"><value>The GitHub repository name is not valid. Use the owner/name format.</value></data>
+  <data name="ApiError_github_repo_not_linked" xml:space="preserve"><value>This repository is not linked to the board.</value></data>
+  <data name="ApiError_github_repo_required" xml:space="preserve"><value>GitHub repository name is required.</value></data>
+  <data name="ApiError_github_repo_too_long" xml:space="preserve"><value>The GitHub repository name is too long.</value></data>
+  <data name="ApiError_github_response_invalid" xml:space="preserve"><value>GitHub returned an invalid response.</value></data>
+  <data name="ApiError_github_token_missing" xml:space="preserve"><value>No GitHub token is configured. Connect GitHub and try again.</value></data>
+  <data name="ApiError_github_transport_error" xml:space="preserve"><value>The GitHub request failed. Try again later.</value></data>
+  <data name="ApiError_google_calendar_email_missing" xml:space="preserve"><value>Google did not return an email address for this account.</value></data>
+  <data name="ApiError_google_calendar_email_required" xml:space="preserve"><value>An email address is required for the Google Calendar connection.</value></data>
+  <data name="ApiError_google_calendar_event_id_missing" xml:space="preserve"><value>Google Calendar did not return an event ID.</value></data>
+  <data name="ApiError_google_calendar_invalid_response" xml:space="preserve"><value>Google Calendar returned an invalid response.</value></data>
+  <data name="ApiError_google_calendar_missing_code" xml:space="preserve"><value>The Google sign-in response is missing the authorization code. Try connecting again.</value></data>
+  <data name="ApiError_google_calendar_missing_state" xml:space="preserve"><value>The Google sign-in response is missing its state. Try connecting again.</value></data>
+  <data name="ApiError_google_calendar_not_configured" xml:space="preserve"><value>Google Calendar is not configured on this server.</value></data>
+  <data name="ApiError_google_calendar_not_connected" xml:space="preserve"><value>Google Calendar is not connected for this account.</value></data>
+  <data name="ApiError_google_calendar_refresh_token_missing" xml:space="preserve"><value>Google did not provide a refresh token. Reconnect Google Calendar and approve access again.</value></data>
+  <data name="ApiError_google_calendar_refresh_token_required" xml:space="preserve"><value>A refresh token is required for the Google Calendar connection.</value></data>
+  <data name="ApiError_google_calendar_response_too_large" xml:space="preserve"><value>The Google Calendar response is too large.</value></data>
+  <data name="ApiError_google_calendar_state_invalid" xml:space="preserve"><value>The Google sign-in state is not valid. Try connecting again.</value></data>
+  <data name="ApiError_google_calendar_token_exchange_failed" xml:space="preserve"><value>Google Calendar could not complete the sign-in. Try again.</value></data>
+  <data name="ApiError_google_calendar_user_required" xml:space="preserve"><value>A user is required for the Google Calendar connection.</value></data>
+  <data name="ApiError_google_calendar_workspace_required" xml:space="preserve"><value>A workspace is required for the Google Calendar connection.</value></data>
+  <data name="ApiError_idempotency_key_already_completed" xml:space="preserve"><value>This request has already been completed.</value></data>
+  <data name="ApiError_idempotency_key_hash_invalid" xml:space="preserve"><value>The idempotency key is not valid.</value></data>
+  <data name="ApiError_idempotency_key_length" xml:space="preserve"><value>The idempotency key is not within the allowed length.</value></data>
+  <data name="ApiError_idempotency_key_required" xml:space="preserve"><value>An idempotency key is required.</value></data>
+  <data name="ApiError_idempotency_key_response_required" xml:space="preserve"><value>A stored response is required for this idempotency key.</value></data>
+  <data name="ApiError_idempotency_key_status_invalid" xml:space="preserve"><value>The request status is not valid.</value></data>
+  <data name="ApiError_imports_empty_archive" xml:space="preserve"><value>The import file is empty.</value></data>
+  <data name="ApiError_imports_invalid_content_type" xml:space="preserve"><value>The import must be sent as a supported file type.</value></data>
+  <data name="ApiError_imports_invalid_json" xml:space="preserve"><value>The import file is not valid JSON.</value></data>
+  <data name="ApiError_imports_invalid_workspace" xml:space="preserve"><value>The workspace for this import is not valid.</value></data>
+  <data name="ApiError_imports_no_file" xml:space="preserve"><value>Choose a file to import.</value></data>
+  <data name="ApiError_imports_payload_too_large" xml:space="preserve"><value>The import file is too large.</value></data>
+  <data name="ApiError_imports_workspace_not_found" xml:space="preserve"><value>The workspace for this import was not found.</value></data>
+  <data name="ApiError_inbound_email_address_malformed" xml:space="preserve"><value>The inbound email address is not valid.</value></data>
+  <data name="ApiError_inbound_email_address_required" xml:space="preserve"><value>An inbound email address is required.</value></data>
+  <data name="ApiError_inbound_email_address_too_long" xml:space="preserve"><value>The inbound email address is too long.</value></data>
+  <data name="ApiError_inbound_email_body_empty" xml:space="preserve"><value>The email body is empty.</value></data>
+  <data name="ApiError_inbound_email_body_required" xml:space="preserve"><value>The email body is required.</value></data>
+  <data name="ApiError_inbound_email_label_required" xml:space="preserve"><value>Label is required.</value></data>
+  <data name="ApiError_inbound_email_label_too_long" xml:space="preserve"><value>The label is too long.</value></data>
+  <data name="ApiError_inbound_email_not_found" xml:space="preserve"><value>The inbound email address was not found.</value></data>
+  <data name="ApiError_inbound_email_not_registered" xml:space="preserve"><value>This inbound email address is not registered.</value></data>
+  <data name="ApiError_inbound_email_payload_too_large" xml:space="preserve"><value>The email is too large to process.</value></data>
+  <data name="ApiError_inbound_email_recipient_missing" xml:space="preserve"><value>The email does not include a recipient address.</value></data>
+  <data name="ApiError_inbound_email_target_list_workspace_mismatch" xml:space="preserve"><value>The target list does not belong to this workspace.</value></data>
+  <data name="ApiError_inbound_email_unavailable" xml:space="preserve"><value>Inbound email is not available right now. Try again later.</value></data>
+  <data name="ApiError_inbound_email_unrecognised" xml:space="preserve"><value>The email address was not recognized.</value></data>
+  <data name="ApiError_integrations_email_invalid_address" xml:space="preserve"><value>The email address is not valid.</value></data>
+  <data name="ApiError_integrations_github_board_required" xml:space="preserve"><value>A board is required to connect GitHub.</value></data>
+  <data name="ApiError_labels_creator_required" xml:space="preserve"><value>The label creator is required.</value></data>
+  <data name="ApiError_labels_name_length" xml:space="preserve"><value>The label name is not within the allowed length.</value></data>
+  <data name="ApiError_labels_name_required" xml:space="preserve"><value>Label name is required.</value></data>
+  <data name="ApiError_labels_wrong_board" xml:space="preserve"><value>This label belongs to a different board.</value></data>
+  <data name="ApiError_lists_creator_required" xml:space="preserve"><value>The list creator is required.</value></data>
+  <data name="ApiError_lists_hard_limit_below_soft_limit" xml:space="preserve"><value>The hard limit cannot be lower than the soft limit.</value></data>
+  <data name="ApiError_lists_invalid_limit" xml:space="preserve"><value>The list limit is not valid.</value></data>
+  <data name="ApiError_lists_name_length" xml:space="preserve"><value>The list name is not within the allowed length.</value></data>
+  <data name="ApiError_lists_name_required" xml:space="preserve"><value>List name is required.</value></data>
+  <data name="ApiError_mcp_disabled" xml:space="preserve"><value>The MCP server is disabled.</value></data>
+  <data name="ApiError_mcp_idempotency_key_invalid" xml:space="preserve"><value>The idempotency key for this MCP request is not valid.</value></data>
+  <data name="ApiError_mcp_scope_forbidden" xml:space="preserve"><value>This key does not have the scope required for this tool.</value></data>
+  <data name="ApiError_mcp_scope_unclassified" xml:space="preserve"><value>This tool is not configured with a permission scope.</value></data>
+  <data name="ApiError_mcp_subscription_forbidden" xml:space="preserve"><value>You do not have access to this subscription.</value></data>
+  <data name="ApiError_mcp_subscription_resource_invalid" xml:space="preserve"><value>The subscription resource is not valid.</value></data>
+  <data name="ApiError_mcp_subscriptions_unavailable" xml:space="preserve"><value>MCP subscriptions are not available right now.</value></data>
+  <data name="ApiError_members_display_name_length" xml:space="preserve"><value>The display name is not within the allowed length.</value></data>
+  <data name="ApiError_members_display_name_required" xml:space="preserve"><value>Display name is required.</value></data>
+  <data name="ApiError_members_email_invalid" xml:space="preserve"><value>The email address is not valid.</value></data>
+  <data name="ApiError_members_email_required" xml:space="preserve"><value>Email is required.</value></data>
+  <data name="ApiError_members_email_too_long" xml:space="preserve"><value>The email address is too long.</value></data>
+  <data name="ApiError_members_password_empty" xml:space="preserve"><value>Password is required.</value></data>
+  <data name="ApiError_members_user_id_required" xml:space="preserve"><value>User id is required.</value></data>
+  <data name="ApiError_members_user_invalid_password" xml:space="preserve"><value>The password does not meet the requirements.</value></data>
+  <data name="ApiError_members_user_preferences_already_exists" xml:space="preserve"><value>Preferences already exist for this user.</value></data>
+  <data name="ApiError_members_user_preferences_invalid_mode" xml:space="preserve"><value>The display mode is not valid.</value></data>
+  <data name="ApiError_members_user_preferences_invalid_theme_name" xml:space="preserve"><value>The theme name is not valid.</value></data>
+  <data name="ApiError_members_user_preferences_not_found" xml:space="preserve"><value>User preferences were not found.</value></data>
+  <data name="ApiError_members_user_preferences_theme_required" xml:space="preserve"><value>A theme is required.</value></data>
+  <data name="ApiError_members_user_preferences_user_required" xml:space="preserve"><value>A user is required for these preferences.</value></data>
+  <data name="ApiError_notifications_forbidden" xml:space="preserve"><value>You cannot modify this notification.</value></data>
+  <data name="ApiError_notifications_not_found" xml:space="preserve"><value>The notification was not found.</value></data>
+  <data name="ApiError_oauth_app_revoked" xml:space="preserve"><value>This OAuth app has been revoked.</value></data>
+  <data name="ApiError_oauth_client_id_required" xml:space="preserve"><value>Client id is required.</value></data>
+  <data name="ApiError_oauth_client_secret_prefix_required" xml:space="preserve"><value>The client secret prefix is required.</value></data>
+  <data name="ApiError_oauth_client_secret_required" xml:space="preserve"><value>The client secret is required.</value></data>
+  <data name="ApiError_oauth_code_already_consumed" xml:space="preserve"><value>This authorization code has already been used.</value></data>
+  <data name="ApiError_oauth_code_already_used" xml:space="preserve"><value>This authorization code has already been used.</value></data>
+  <data name="ApiError_oauth_code_expired" xml:space="preserve"><value>The authorization code has expired.</value></data>
+  <data name="ApiError_oauth_invalid_client_secret" xml:space="preserve"><value>The client secret is not valid.</value></data>
+  <data name="ApiError_oauth_invalid_scope" xml:space="preserve"><value>The requested permission scope is not valid.</value></data>
+  <data name="ApiError_oauth_name_required" xml:space="preserve"><value>Application name is required.</value></data>
+  <data name="ApiError_oauth_not_owner" xml:space="preserve"><value>Only the app owner can do this.</value></data>
+  <data name="ApiError_oauth_owner_required" xml:space="preserve"><value>An app owner is required.</value></data>
+  <data name="ApiError_oauth_redirect_uri_invalid" xml:space="preserve"><value>The redirect URI is not valid.</value></data>
+  <data name="ApiError_oauth_redirect_uri_mismatch" xml:space="preserve"><value>The redirect URI does not match the one registered for this app.</value></data>
+  <data name="ApiError_oauth_redirect_uri_required" xml:space="preserve"><value>At least one redirect URI is required.</value></data>
+  <data name="ApiError_oauth_scope_not_granted" xml:space="preserve"><value>This permission scope was not granted to the app.</value></data>
+  <data name="ApiError_oauth_token_expired" xml:space="preserve"><value>The access token has expired.</value></data>
+  <data name="ApiError_oauth_token_revoked" xml:space="preserve"><value>The access token has been revoked.</value></data>
+  <data name="ApiError_password_reset_email_required" xml:space="preserve"><value>Email is required.</value></data>
+  <data name="ApiError_password_reset_invalid_lifetime" xml:space="preserve"><value>The reset link lifetime is not valid.</value></data>
+  <data name="ApiError_password_reset_token_required" xml:space="preserve"><value>The reset token is required.</value></data>
+  <data name="ApiError_recurrence_creator_required" xml:space="preserve"><value>The recurrence creator is required.</value></data>
+  <data name="ApiError_recurrence_interval_invalid" xml:space="preserve"><value>The recurrence interval is not valid.</value></data>
+  <data name="ApiError_recurrence_interval_too_long" xml:space="preserve"><value>The recurrence interval is too long.</value></data>
+  <data name="ApiError_recurrence_not_found" xml:space="preserve"><value>The recurrence rule was not found.</value></data>
+  <data name="ApiError_saml_acs_failed" xml:space="preserve"><value>Single sign-on could not be completed. Try again or contact your administrator.</value></data>
+  <data name="ApiError_saml_display_name_required" xml:space="preserve"><value>A display name is required.</value></data>
+  <data name="ApiError_saml_handler_error" xml:space="preserve"><value>Single sign-on failed. Try again.</value></data>
+  <data name="ApiError_saml_idp_entity_id_required" xml:space="preserve"><value>The identity provider entity ID is required.</value></data>
+  <data name="ApiError_saml_idp_metadata_required" xml:space="preserve"><value>The identity provider metadata is required.</value></data>
+  <data name="ApiError_saml_idp_metadata_url_invalid" xml:space="preserve"><value>The identity provider metadata URL is not valid.</value></data>
+  <data name="ApiError_saml_no_name_id" xml:space="preserve"><value>The identity provider did not return a user identifier.</value></data>
+  <data name="ApiError_saml_no_principal" xml:space="preserve"><value>Single sign-on did not return a user.</value></data>
+  <data name="ApiError_saml_not_configured" xml:space="preserve"><value>Single sign-on is not configured for this workspace.</value></data>
+  <data name="ApiError_saml_not_owner" xml:space="preserve"><value>Only the workspace owner can change single sign-on settings.</value></data>
+  <data name="ApiError_saml_signin_no_location" xml:space="preserve"><value>The identity provider did not return a sign-in location. Try again.</value></data>
+  <data name="ApiError_saml_slug_required" xml:space="preserve"><value>A URL slug is required.</value></data>
+  <data name="ApiError_saml_slug_taken" xml:space="preserve"><value>This URL slug is already used by another workspace. Choose a different one.</value></data>
+  <data name="ApiError_saml_sp_entity_id_required" xml:space="preserve"><value>The service provider entity ID is required.</value></data>
+  <data name="ApiError_saml_unknown_action" xml:space="preserve"><value>This single sign-on action is not recognized.</value></data>
+  <data name="ApiError_saml_workspace_not_found" xml:space="preserve"><value>The workspace for this single sign-on configuration was not found.</value></data>
+  <data name="ApiError_scim_group_not_found" xml:space="preserve"><value>The group was not found.</value></data>
+  <data name="ApiError_scim_invalid_path" xml:space="preserve"><value>The attribute path is not supported.</value></data>
+  <data name="ApiError_scim_invalid_syntax" xml:space="preserve"><value>The provisioning request is not valid.</value></data>
+  <data name="ApiError_scim_invalid_value" xml:space="preserve"><value>The value in the provisioning request is not valid.</value></data>
+  <data name="ApiError_scim_mutability" xml:space="preserve"><value>This attribute cannot be changed.</value></data>
+  <data name="ApiError_scim_no_target" xml:space="preserve"><value>This operation needs a target attribute.</value></data>
+  <data name="ApiError_scim_owner_required" xml:space="preserve"><value>Only the workspace owner can manage SCIM tokens.</value></data>
+  <data name="ApiError_scim_token_not_found" xml:space="preserve"><value>The SCIM token was not found.</value></data>
+  <data name="ApiError_scim_user_name_required" xml:space="preserve"><value>A username is required.</value></data>
+  <data name="ApiError_scim_workspace_not_found" xml:space="preserve"><value>The workspace was not found.</value></data>
+  <data name="ApiError_search_kind_invalid" xml:space="preserve"><value>The search type is not valid.</value></data>
+  <data name="ApiError_search_query_too_long" xml:space="preserve"><value>The search query is too long.</value></data>
+  <data name="ApiError_security_api_token_already_revoked" xml:space="preserve"><value>This API token has already been revoked.</value></data>
+  <data name="ApiError_security_api_token_burst_size_invalid" xml:space="preserve"><value>The burst size is not valid.</value></data>
+  <data name="ApiError_security_api_token_expires_in_past" xml:space="preserve"><value>The expiration date must be in the future.</value></data>
+  <data name="ApiError_security_api_token_hash_required" xml:space="preserve"><value>The token hash is required.</value></data>
+  <data name="ApiError_security_api_token_name_length" xml:space="preserve"><value>The token name is not within the allowed length.</value></data>
+  <data name="ApiError_security_api_token_name_required" xml:space="preserve"><value>Token name is required.</value></data>
+  <data name="ApiError_security_api_token_not_found" xml:space="preserve"><value>The API token was not found.</value></data>
+  <data name="ApiError_security_api_token_prefix_invalid" xml:space="preserve"><value>The token prefix is not valid.</value></data>
+  <data name="ApiError_security_api_token_rate_limit_invalid" xml:space="preserve"><value>The rate limit is not valid.</value></data>
+  <data name="ApiError_security_api_token_revoker_required" xml:space="preserve"><value>The user who revokes the token is required.</value></data>
+  <data name="ApiError_security_api_token_scopes_required" xml:space="preserve"><value>At least one permission scope is required for the token.</value></data>
+  <data name="ApiError_security_api_token_unknown_scope" xml:space="preserve"><value>One of the permission scopes is not recognized.</value></data>
+  <data name="ApiError_seeder_disabled" xml:space="preserve"><value>The seeder is disabled on this server.</value></data>
+  <data name="ApiError_settings_invalid" xml:space="preserve"><value>Some system settings are not valid.</value></data>
+  <data name="ApiError_slack_api_error" xml:space="preserve"><value>Slack returned an error. Try again later.</value></data>
+  <data name="ApiError_slack_board_workspace_mismatch" xml:space="preserve"><value>This board does not belong to the Slack workspace.</value></data>
+  <data name="ApiError_slack_bot_token_invalid" xml:space="preserve"><value>The Slack bot token is not valid.</value></data>
+  <data name="ApiError_slack_bot_token_protected_invalid" xml:space="preserve"><value>The saved Slack bot token could not be read. Enter the token again.</value></data>
+  <data name="ApiError_slack_bot_token_required" xml:space="preserve"><value>Slack bot token is required.</value></data>
+  <data name="ApiError_slack_channel_id_required" xml:space="preserve"><value>Slack channel ID is required.</value></data>
+  <data name="ApiError_slack_channel_id_too_long" xml:space="preserve"><value>The Slack channel ID is too long.</value></data>
+  <data name="ApiError_slack_channel_name_required" xml:space="preserve"><value>Slack channel name is required.</value></data>
+  <data name="ApiError_slack_channel_name_too_long" xml:space="preserve"><value>The Slack channel name is too long.</value></data>
+  <data name="ApiError_slack_channel_not_found" xml:space="preserve"><value>The Slack channel link was not found.</value></data>
+  <data name="ApiError_slack_response_empty" xml:space="preserve"><value>Slack returned an empty response.</value></data>
+  <data name="ApiError_slack_response_invalid" xml:space="preserve"><value>Slack returned an invalid response.</value></data>
+  <data name="ApiError_slack_team_id_required" xml:space="preserve"><value>Slack workspace ID is required.</value></data>
+  <data name="ApiError_slack_team_id_too_long" xml:space="preserve"><value>The Slack workspace ID is too long.</value></data>
+  <data name="ApiError_slack_team_name_required" xml:space="preserve"><value>Slack workspace name is required.</value></data>
+  <data name="ApiError_slack_team_name_too_long" xml:space="preserve"><value>The Slack workspace name is too long.</value></data>
+  <data name="ApiError_slack_transport_error" xml:space="preserve"><value>The Slack request failed. Try again later.</value></data>
+  <data name="ApiError_slack_workspace_not_found" xml:space="preserve"><value>The Slack workspace connection was not found.</value></data>
+  <data name="ApiError_slack_workspace_required" xml:space="preserve"><value>A Slack workspace is required.</value></data>
+  <data name="ApiError_translations_culture_required" xml:space="preserve"><value>A language is required.</value></data>
+  <data name="ApiError_translations_culture_unsupported" xml:space="preserve"><value>This language is not supported.</value></data>
+  <data name="ApiError_users_deleted" xml:space="preserve"><value>This user has been deleted.</value></data>
+  <data name="ApiError_users_last_admin" xml:space="preserve"><value>The last admin cannot be removed or deactivated.</value></data>
+  <data name="ApiError_users_owns_workspaces" xml:space="preserve"><value>This user owns one or more workspaces and cannot be removed. Transfer ownership first.</value></data>
+  <data name="ApiError_users_self_deactivation" xml:space="preserve"><value>You cannot deactivate your own account.</value></data>
+  <data name="ApiError_votes_user_required" xml:space="preserve"><value>The voting user is required.</value></data>
+  <data name="ApiError_webhooks_delivery_required" xml:space="preserve"><value>A delivery is required.</value></data>
+  <data name="ApiError_webhooks_endpoint_required" xml:space="preserve"><value>An endpoint is required.</value></data>
+  <data name="ApiError_webhooks_events_required" xml:space="preserve"><value>At least one event type is required.</value></data>
+  <data name="ApiError_webhooks_event_type_required" xml:space="preserve"><value>Event type is required.</value></data>
+  <data name="ApiError_webhooks_event_unknown" xml:space="preserve"><value>One of the event types is not recognized.</value></data>
+  <data name="ApiError_webhooks_payload_required" xml:space="preserve"><value>The webhook payload is required.</value></data>
+  <data name="ApiError_webhooks_payload_too_large" xml:space="preserve"><value>The webhook payload is too large.</value></data>
+  <data name="ApiError_webhooks_secret_protected_invalid" xml:space="preserve"><value>The saved webhook secret could not be read. Enter the secret again.</value></data>
+  <data name="ApiError_webhooks_secret_required" xml:space="preserve"><value>A webhook secret is required.</value></data>
+  <data name="ApiError_webhooks_secret_too_short" xml:space="preserve"><value>The webhook secret is too short.</value></data>
+  <data name="ApiError_webhooks_url_host_internal" xml:space="preserve"><value>The webhook URL cannot point to an internal address.</value></data>
+  <data name="ApiError_webhooks_url_host_required" xml:space="preserve"><value>The webhook URL must include a host name.</value></data>
+  <data name="ApiError_webhooks_url_host_unresolvable" xml:space="preserve"><value>The webhook URL host could not be resolved.</value></data>
+  <data name="ApiError_webhooks_url_internal" xml:space="preserve"><value>The webhook URL cannot point to an internal address.</value></data>
+  <data name="ApiError_webhooks_url_invalid" xml:space="preserve"><value>The webhook URL must be an absolute http or https URL.</value></data>
+  <data name="ApiError_webhooks_url_required" xml:space="preserve"><value>The webhook URL is required.</value></data>
+  <data name="ApiError_webhooks_url_too_long" xml:space="preserve"><value>The webhook URL is too long.</value></data>
+  <data name="ApiError_workspaces_guest_forbidden" xml:space="preserve"><value>Guests cannot perform this action in the workspace.</value></data>
+  <data name="ApiError_workspaces_guest_last_board_admin" xml:space="preserve"><value>A guest cannot be the last admin of a board.</value></data>
+  <data name="ApiError_workspaces_invitation_already_accepted" xml:space="preserve"><value>This invitation has already been accepted.</value></data>
+  <data name="ApiError_workspaces_invitation_already_revoked" xml:space="preserve"><value>This invitation has already been revoked.</value></data>
+  <data name="ApiError_workspaces_invitation_board_role_without_board" xml:space="preserve"><value>A board role needs a board to be assigned to.</value></data>
+  <data name="ApiError_workspaces_invitation_email_invalid" xml:space="preserve"><value>The invitation email address is not valid.</value></data>
+  <data name="ApiError_workspaces_invitation_email_mismatch" xml:space="preserve"><value>This invitation was sent to a different email address.</value></data>
+  <data name="ApiError_workspaces_invitation_email_required" xml:space="preserve"><value>An email address is required for the invitation.</value></data>
+  <data name="ApiError_workspaces_invitation_lifetime_invalid" xml:space="preserve"><value>The invitation lifetime is not valid.</value></data>
+  <data name="ApiError_workspaces_invitation_link_required" xml:space="preserve"><value>An invitation link is required.</value></data>
+  <data name="ApiError_workspaces_invitation_revoked" xml:space="preserve"><value>This invitation has been revoked.</value></data>
+  <data name="ApiError_workspaces_invitation_token_hash_invalid" xml:space="preserve"><value>The invitation token is not valid.</value></data>
+  <data name="ApiError_workspaces_invitation_token_prefix_invalid" xml:space="preserve"><value>The invitation token is not valid.</value></data>
+  <data name="ApiError_workspaces_invitation_token_required" xml:space="preserve"><value>Invitation token is required.</value></data>
+  <data name="ApiError_workspaces_last_admin" xml:space="preserve"><value>The workspace must keep at least one admin.</value></data>
+  <data name="ApiError_workspaces_name_length" xml:space="preserve"><value>The workspace name is not within the allowed length.</value></data>
+  <data name="ApiError_workspaces_name_required" xml:space="preserve"><value>Workspace name is required.</value></data>
+  <data name="ApiError_workspaces_not_found" xml:space="preserve"><value>The workspace was not found.</value></data>
+  <data name="ApiError_workspaces_not_manager" xml:space="preserve"><value>Only the workspace owner or an admin can do this.</value></data>
+  <data name="ApiError_workspaces_not_member" xml:space="preserve"><value>You are not a member of this workspace.</value></data>
+  <data name="ApiError_workspaces_not_owner" xml:space="preserve"><value>Only the workspace owner can do this.</value></data>
+  <data name="ApiError_workspaces_owner_required" xml:space="preserve"><value>A workspace owner is required.</value></data>
+  <data name="ApiError_workspaces_ownership_inactive_user" xml:space="preserve"><value>The new owner must be an active user.</value></data>
+  <data name="ApiError_workspaces_ownership_not_member" xml:space="preserve"><value>The new owner must be a member of this workspace.</value></data>
+  <data name="ApiError_workspaces_ownership_same_owner" xml:space="preserve"><value>This user is already the owner of the workspace.</value></data>
+  <data name="ApiError_workspaces_quota_reached" xml:space="preserve"><value>You have reached the workspace limit for your account.</value></data>
+  <data name="ApiError_workspaces_region_change_forbidden" xml:space="preserve"><value>The workspace region cannot be changed.</value></data>
+  <data name="ApiError_workspaces_region_invalid" xml:space="preserve"><value>The workspace region is not valid.</value></data>
+  <data name="ApiError_workspaces_region_mismatch" xml:space="preserve"><value>This action does not match the workspace region.</value></data>
+  <data name="SettingsTabDisplay" xml:space="preserve"><value>Display</value></data>
+  <data name="SettingsDisplayContentTitle" xml:space="preserve"><value>Content</value></data>
+  <data name="SettingsDisplayContentDescription" xml:space="preserve"><value>How descriptions, comments and activity are shown to every user.</value></data>
+  <data name="SettingsAllowHtmlInMarkdown" xml:space="preserve"><value>Allow HTML in Markdown</value></data>
+  <data name="SettingsAllowHtmlInMarkdownHelp" xml:space="preserve"><value>Off by default. When on, HTML inside descriptions and comments is sanitised: scripts, event handlers, frames and unsafe links are removed.</value></data>
+  <data name="SettingsShowActivityIds" xml:space="preserve"><value>Show technical ids in the activity</value></data>
+  <data name="SettingsShowActivityIdsHelp" xml:space="preserve"><value>Adds the short card id next to each card title. Useful when debugging integrations.</value></data>
+  <data name="SettingsMobileTitle" xml:space="preserve"><value>Phones</value></data>
+  <data name="SettingsMobileDescription" xml:space="preserve"><value>Layout of the card page on narrow screens.</value></data>
+  <data name="SettingsMobileCardLayout" xml:space="preserve"><value>Card page on phones</value></data>
+  <data name="SettingsMobileCardLayoutContentFirst" xml:space="preserve"><value>Content first, actions after it</value></data>
+  <data name="SettingsMobileCardLayoutActionsCollapsed" xml:space="preserve"><value>Content first, actions in a collapsible panel</value></data>
+  <data name="SettingsMobileCardLayoutActionsFirst" xml:space="preserve"><value>Actions first</value></data>
+  <data name="SettingsShowOpenRegistrationNotice" xml:space="preserve"><value>Remind administrators that registration is open</value></data>
+  <data name="SettingsShowOpenRegistrationNoticeHelp" xml:space="preserve"><value>Shows a banner to administrators while anyone can create an account.</value></data>
+  <data name="OpenRegistrationNoticeTitle" xml:space="preserve"><value>Public registration is open</value></data>
+  <data name="OpenRegistrationNoticeBody" xml:space="preserve"><value>Anyone who reaches this site can create an account.</value></data>
+  <data name="OpenRegistrationNoticeReview" xml:space="preserve"><value>Review in System settings</value></data>
+  <data name="OpenRegistrationNoticeDontShow" xml:space="preserve"><value>Don't show again</value></data>
 </root>

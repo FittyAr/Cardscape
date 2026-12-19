@@ -75,7 +75,7 @@
                 ?? new ThemeEntry(name, name, IsCustom: false))
             .ToList();
 
-    private static readonly Language[] Languages = [new("es", "Español"), new("en", "English")];
+    private static readonly Language[] Languages = [new("es", "Español"), new("es-AR", "Español (Rioplatense)"), new("en", "English")];
 
     [Parameter, EditorRequired] public GeneralSettings Model { get; set; } = default!;
 

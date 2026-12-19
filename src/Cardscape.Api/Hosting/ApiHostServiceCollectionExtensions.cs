@@ -15,7 +15,7 @@ namespace Cardscape.Api.Hosting;
 
 internal static class ApiHostServiceCollectionExtensions
 {
-    private static readonly string[] SupportedCultureNames = ["en", "es"];
+    private static readonly string[] SupportedCultureNames = ["en", "es", "es-AR"];
 
     public static WebApplicationBuilder AddCardscapeApiHost(this WebApplicationBuilder builder)
     {

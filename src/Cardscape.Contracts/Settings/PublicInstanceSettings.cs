@@ -25,7 +25,11 @@ public sealed record PublicInstanceSettings(
     bool AiEnabled,
     IReadOnlyList<string>? AllowedEmailDomains = null,
     bool McpEnabled = false,
-    bool AgentWritesAllowed = true)
+    bool AgentWritesAllowed = true,
+    bool ShowOpenRegistrationNotice = false,
+    bool AllowHtmlInMarkdown = false,
+    MobileCardLayout MobileCardLayout = MobileCardLayout.ContentFirst,
+    bool ShowActivityIds = false)
 {
     [JsonIgnore]
     public bool IsInMaintenance => MaintenanceMessage is not null;

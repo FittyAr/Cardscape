@@ -74,6 +74,9 @@
     <Content Include="Resources\SharedResource.es.resx" Link="Resources\SharedResource.es.resx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\SharedResource.es-AR.resx" Link="Resources\SharedResource.es-AR.resx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>

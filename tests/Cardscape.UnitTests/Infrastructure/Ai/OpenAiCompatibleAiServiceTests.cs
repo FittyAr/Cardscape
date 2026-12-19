@@ -95,6 +95,7 @@ public sealed class OpenAiCompatibleAiServiceTests
         HttpMessageHandler handler, Action<AiSettings>? configure = null, string? apiKey = null)
     {
         var settings = new SystemSettings();
+        settings.Ai.Enabled = true;
         settings.Ai.Endpoint = "https://ai.example/";
         configure?.Invoke(settings.Ai);
         return new OpenAiCompatibleAiService(

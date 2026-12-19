@@ -9,6 +9,7 @@
 @inject UserPreferencesService UserPreferences
 @inject SetupStatusState SetupStatus
 @inject CultureSwitcher Culture
+@inject TokenStore Tokens
 @inject ILogger<App> Logger
 
 <!--
@@ -130,7 +131,10 @@
     {
         try
         {
-            await UserPreferences.InitializeAsync();
+            // Anonymous pages (login, setup) skip the server GET: it
+            // could only answer 401 and logged a console error.
+            bool signedIn = !string.IsNullOrEmpty(await Tokens.GetAccessTokenAsync());
+            await UserPreferences.InitializeAsync(signedIn);
         }
         catch (Exception ex)
         {

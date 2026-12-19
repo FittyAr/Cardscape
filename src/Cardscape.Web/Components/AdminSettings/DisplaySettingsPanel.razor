@@ -1,0 +1,30 @@
+@* How content is presented to every user: Markdown HTML, the card page on
+   phones and the technical ids in the activity feed. *@
+
+<RadzenStack Gap="1rem">
+    <SettingsCard Title="@L["SettingsDisplayContentTitle"]" Description="@L["SettingsDisplayContentDescription"]">
+        <SettingToggle Name="AllowHtmlInMarkdown" @bind-Value="Model.AllowHtmlInMarkdown"
+                       Label="@L["SettingsAllowHtmlInMarkdown"]" Help="@L["SettingsAllowHtmlInMarkdownHelp"]" />
+        <SettingToggle Name="ShowActivityIds" @bind-Value="Model.ShowActivityIds"
+                       Label="@L["SettingsShowActivityIds"]" Help="@L["SettingsShowActivityIdsHelp"]" />
+    </SettingsCard>
+    <SettingsCard Title="@L["SettingsMobileTitle"]" Description="@L["SettingsMobileDescription"]">
+        <RadzenFormField Text="@L["SettingsMobileCardLayout"]" Component="MobileCardLayout" Style="width: 100%; max-width: 28rem;">
+            <RadzenDropDown TValue="MobileCardLayout" Name="MobileCardLayout" @bind-Value="Model.MobileCardLayout"
+                            Data="@LayoutOptions" TextProperty="Label" ValueProperty="Value" />
+        </RadzenFormField>
+    </SettingsCard>
+</RadzenStack>
+
+@code {
+    [Parameter, EditorRequired] public DisplaySettings Model { get; set; } = default!;
+
+    private sealed record LayoutOption(MobileCardLayout Value, string Label);
+
+    private LayoutOption[] LayoutOptions =>
+    [
+        new(MobileCardLayout.ContentFirst, L["SettingsMobileCardLayoutContentFirst"]),
+        new(MobileCardLayout.ActionsCollapsed, L["SettingsMobileCardLayoutActionsCollapsed"]),
+        new(MobileCardLayout.ActionsFirst, L["SettingsMobileCardLayoutActionsFirst"]),
+    ];
+}

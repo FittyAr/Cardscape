@@ -138,26 +138,12 @@ public sealed class UserPreferencesService
     /// Safe to call multiple times (idempotent). Called
     /// from <c>App.razor</c>'s <c>OnInitializedAsync</c>.
     /// </summary>
-    public async Task InitializeAsync()
+    /// <param name="signedIn">False for an anonymous visitor (login,
+    /// setup, public pages): the server GET would only answer 401, so
+    /// the cookie is the whole story.</param>
+    public async Task InitializeAsync(bool signedIn = true)
     {
-        UserPreferencesDto? serverPrefs = null;
-
-        try
-        {
-            var getResult = await _api.GetAsync();
-            if (getResult.IsSuccess)
-            {
-                serverPrefs = getResult.Value;
-            }
-            else
-            {
-                _log.UserPreferencesFetchUnsuccessful(getResult.Error);
-            }
-        }
-        catch (Exception ex)
-        {
-            _log.UserPreferencesFetchFailed(ex);
-        }
+        UserPreferencesDto? serverPrefs = signedIn ? await TryFetchServerPreferencesAsync() : null;
 
         if (serverPrefs is not null)
         {
@@ -177,6 +163,26 @@ public sealed class UserPreferencesService
 
         ApplyThemeName(cookieName!);
         await NotifyChangedAsync();
+    }
+
+    private async Task<UserPreferencesDto?> TryFetchServerPreferencesAsync()
+    {
+        try
+        {
+            var getResult = await _api.GetAsync();
+            if (getResult.IsSuccess)
+            {
+                return getResult.Value;
+            }
+
+            _log.UserPreferencesFetchUnsuccessful(getResult.Error);
+        }
+        catch (Exception ex)
+        {
+            _log.UserPreferencesFetchFailed(ex);
+        }
+
+        return null;
     }
 
     /// <summary>
