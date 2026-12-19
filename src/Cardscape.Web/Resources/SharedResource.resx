@@ -1803,4 +1803,7 @@
   <data name="CardUseAsCover" xml:space="preserve"><value>Use as cover</value></data>
   <data name="CardRemoveCoverImage" xml:space="preserve"><value>Remove cover image</value></data>
   <data name="ListCopyIncludeAttachments" xml:space="preserve"><value>With their attachments (the files are duplicated)</value></data>
+  <data name="ApiError_cards_cover_not_image" xml:space="preserve"><value>Only an image can be the card cover.</value></data>
+  <data name="ApiError_cards_cover_too_large" xml:space="preserve"><value>The cover image must be 8 MB or smaller.</value></data>
+  <data name="ApiError_lists_invalid_sort" xml:space="preserve"><value>Unknown sort order.</value></data>
 </root>

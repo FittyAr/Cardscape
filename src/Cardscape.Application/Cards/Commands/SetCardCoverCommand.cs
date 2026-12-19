@@ -75,6 +75,9 @@ public sealed record SetCardCoverImageCommand(Guid CardId, Guid? AttachmentId) :
 
 public static class SetCardCoverImageCommandHandler
 {
+    /// <summary>Largest image accepted as a cover (matches the Web client's thumbnail limit).</summary>
+    public const long MaxCoverBytes = 8 * 1024 * 1024;
+
     public static async Task<Result<CardDto>> HandleAsync(
         SetCardCoverImageCommand command,
         ICardRepository cards,
@@ -119,6 +122,13 @@ public static class SetCardCoverImageCommandHandler
             {
                 return Result.Failure<CardDto>(DomainError.Validation(
                     "cards.cover_not_image", "Only an image attachment can be the card cover."));
+            }
+
+            // Every board visit downloads the cover of each card: keep it small.
+            if (attachment.SizeBytes > MaxCoverBytes)
+            {
+                return Result.Failure<CardDto>(DomainError.Validation(
+                    "cards.cover_too_large", "The cover image must be 8 MB or smaller."));
             }
         }
 

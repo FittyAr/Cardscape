@@ -19,8 +19,9 @@ namespace Cardscape.Web.Services;
 /// <para>
 /// Mentions are stored in the text as <c>@[Display Name](user:GUID)</c>
 /// (see <see cref="MentionToken"/>). They are swapped for placeholders
-/// before rendering and turned into <c>span.cs-mention</c> chips after
-/// sanitising, so a crafted name can never inject markup.
+/// before rendering and turned into <c>span.cs-mention</c> chips in the
+/// sanitised DOM's text nodes, so neither a crafted name nor a mention
+/// inside a link title can inject markup. Images are shown as links.
 /// </para>
 /// </summary>
 public static partial class MarkdownRenderer
@@ -37,28 +38,136 @@ public static partial class MarkdownRenderer
             return string.Empty;
         }
 
+        // The placeholder separator may not come from the author: a literal
+        // one could forge a placeholder.
+        string input = markdown.Replace(PlaceholderMark, string.Empty, StringComparison.Ordinal);
         List<string> mentions = [];
-        string withPlaceholders = MentionPattern().Replace(markdown, match =>
+        string withPlaceholders = MentionPattern().Replace(input, match =>
         {
             mentions.Add(match.Groups["name"].Value);
-            return $"⁣M{mentions.Count - 1}⁣";
+            return $"{PlaceholderMark}M{mentions.Count - 1}{PlaceholderMark}";
         });
 
         string html = Markdown.ToHtml(withPlaceholders, allowHtml ? HtmlPipeline : SafePipeline);
         string safe = Sanitizer.Sanitize(html);
+        return PostProcess(safe, mentions);
+    }
 
-        if (mentions.Count == 0)
+    private const string PlaceholderMark = "\u2063";
+
+    /// <summary>
+    /// Runs on the sanitised HTML as a DOM, never as a string: mention chips
+    /// are built only in text nodes (in attribute values the mention becomes
+    /// plain "@Name", which the serializer escapes), and images become links
+    /// so a comment cannot make every reader's browser call an outside host.
+    /// </summary>
+    private static string PostProcess(string safeHtml, List<string> mentions)
+    {
+        bool hasImages = safeHtml.Contains("<img", StringComparison.OrdinalIgnoreCase);
+        if (mentions.Count == 0 && !hasImages)
         {
-            return safe;
+            return safeHtml;
         }
 
-        return PlaceholderPattern().Replace(safe, match =>
+        AngleSharp.Html.Parser.HtmlParser parser = new();
+        using AngleSharp.Html.Dom.IHtmlDocument document = parser.ParseDocument($"<!DOCTYPE html><html><body>{safeHtml}</body></html>");
+        AngleSharp.Dom.IElement body = document.Body!;
+
+        foreach (AngleSharp.Dom.IElement image in body.QuerySelectorAll("img").ToList())
         {
-            int index = int.Parse(match.Groups["i"].Value, System.Globalization.CultureInfo.InvariantCulture);
-            return index < mentions.Count
-                ? $"<span class=\"cs-mention\">@{WebUtility.HtmlEncode(mentions[index])}</span>"
-                : string.Empty;
-        });
+            string? src = image.GetAttribute("src");
+            if (string.IsNullOrEmpty(src))
+            {
+                image.Remove();
+                continue;
+            }
+
+            AngleSharp.Dom.IElement link = document.CreateElement("a");
+            link.SetAttribute("href", src);
+            link.SetAttribute("target", "_blank");
+            link.SetAttribute("rel", "noopener noreferrer nofollow");
+            link.SetAttribute("class", "cs-markdown-image-link");
+            string alt = image.GetAttribute("alt") ?? string.Empty;
+            link.TextContent = "🖼 " + (string.IsNullOrWhiteSpace(alt) ? src : alt);
+            image.Replace(link);
+        }
+
+        if (mentions.Count > 0)
+        {
+            string Name(Match match)
+            {
+                int index = int.Parse(match.Groups["i"].Value, System.Globalization.CultureInfo.InvariantCulture);
+                return index < mentions.Count ? "@" + mentions[index] : string.Empty;
+            }
+
+            foreach (AngleSharp.Dom.IElement element in body.QuerySelectorAll("*"))
+            {
+                foreach (AngleSharp.Dom.IAttr attribute in element.Attributes.ToList())
+                {
+                    if (attribute.Value.Contains(PlaceholderMark, StringComparison.Ordinal))
+                    {
+                        element.SetAttribute(attribute.Name, PlaceholderPattern().Replace(attribute.Value, Name));
+                    }
+                }
+            }
+
+            foreach (AngleSharp.Dom.IText text in TextNodes(body).ToList())
+            {
+                string value = text.Data;
+                if (!value.Contains(PlaceholderMark, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                AngleSharp.Dom.INode parent = text.Parent!;
+                int last = 0;
+                foreach (Match match in PlaceholderPattern().Matches(value))
+                {
+                    if (match.Index > last)
+                    {
+                        parent.InsertBefore(document.CreateTextNode(value[last..match.Index]), text);
+                    }
+
+                    string name = Name(match);
+                    if (name.Length > 0)
+                    {
+                        AngleSharp.Dom.IElement chip = document.CreateElement("span");
+                        chip.SetAttribute("class", "cs-mention");
+                        chip.TextContent = name;
+                        parent.InsertBefore(chip, text);
+                    }
+
+                    last = match.Index + match.Length;
+                }
+
+                if (last < value.Length)
+                {
+                    parent.InsertBefore(document.CreateTextNode(value[last..]), text);
+                }
+
+                parent.RemoveChild(text);
+            }
+        }
+
+        return body.InnerHtml;
+    }
+
+    private static IEnumerable<AngleSharp.Dom.IText> TextNodes(AngleSharp.Dom.INode node)
+    {
+        foreach (AngleSharp.Dom.INode child in node.ChildNodes)
+        {
+            if (child is AngleSharp.Dom.IText text)
+            {
+                yield return text;
+            }
+            else
+            {
+                foreach (AngleSharp.Dom.IText nested in TextNodes(child))
+                {
+                    yield return nested;
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -159,7 +268,7 @@ public static partial class MarkdownRenderer
     [GeneratedRegex(@"\s+")]
     private static partial Regex WhitespacePattern();
 
-    [GeneratedRegex("⁣M(?<i>[0-9]{1,4})⁣")]
+    [GeneratedRegex("\u2063M(?<i>[0-9]{1,4})\u2063")]
     private static partial Regex PlaceholderPattern();
 }
 

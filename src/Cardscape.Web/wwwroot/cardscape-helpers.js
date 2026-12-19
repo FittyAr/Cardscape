@@ -139,3 +139,7 @@ window.cardscape.registerShortcuts = function (dotnet) {
 window.cardscape.blobUrl = function (bytes, mimeType) {
     return URL.createObjectURL(new Blob([bytes], { type: mimeType || 'application/octet-stream' }));
 };
+
+window.cardscape.revokeBlobUrl = function (url) {
+    URL.revokeObjectURL(url);
+};

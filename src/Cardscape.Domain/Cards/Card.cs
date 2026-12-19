@@ -231,6 +231,23 @@ public sealed class Card : AggregateRoot<CardId>
         return Result.Success();
     }
 
+    /// <summary>
+    /// Drops the image cover when it is <paramref name="attachmentId"/>,
+    /// archived or not: the attachment is being deleted, and a cover must
+    /// never point at a file that no longer exists.
+    /// </summary>
+    public void ClearCoverImageIfMatches(Guid attachmentId, DateTimeOffset at)
+    {
+        if (CoverAttachmentId != attachmentId)
+        {
+            return;
+        }
+
+        CoverAttachmentId = null;
+        UpdatedAt = at;
+        AddDomainEvent(new CardDetailsChanged(Id, at));
+    }
+
     public void Archive(DateTimeOffset at)
     {
         if (IsArchived)

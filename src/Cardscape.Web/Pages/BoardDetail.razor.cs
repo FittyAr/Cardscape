@@ -99,7 +99,24 @@ public sealed partial class BoardDetail
         if (_boardNotFound)
         {
             // Nothing else on the page can load for a board the caller
-            // cannot open; stop here instead of joining its hub group.
+            // cannot open; stop here instead of joining its hub group,
+            // and drop what was left of the previous board: its hub
+            // group (its events would reload this page) and its card panel.
+            DialogService.CloseSide();
+            if (_lastSubscribedBoardId != Guid.Empty)
+            {
+                Guid previous = _lastSubscribedBoardId;
+                _lastSubscribedBoardId = Guid.Empty;
+                try
+                {
+                    await HubClient.LeaveBoardAsync(previous);
+                }
+                catch
+                {
+                    // Best effort; the connection might already be gone.
+                }
+            }
+
             return;
         }
         if (_board is not null)

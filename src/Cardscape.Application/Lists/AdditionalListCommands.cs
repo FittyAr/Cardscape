@@ -12,8 +12,11 @@ namespace Cardscape.Application.Lists;
 /// hard cap (move handler rejects beyond this); the soft
 /// flag means the move handler warns instead of rejecting
 /// when the cap is hit (the soft limit is set one below
-/// the hard cap).</summary>
-public sealed record SetListLimitCommand(Guid ListId, int? Limit, bool Soft) : IMessage;
+/// the hard cap). With <see cref="KeepOther"/> only the chosen
+/// limit changes and the other one is kept (the board's "WIP limit"
+/// dialog edits the soft limit without dropping a hard cap an agent
+/// set).</summary>
+public sealed record SetListLimitCommand(Guid ListId, int? Limit, bool Soft, bool KeepOther = false) : IMessage;
 
 public static class SetListLimitCommandHandler
 {
@@ -45,8 +48,9 @@ public static class SetListLimitCommandHandler
 
         // Soft == true → limit becomes the soft cap, no hard cap.
         // Soft == false → limit becomes the hard cap, no soft cap.
-        int? soft = command.Soft ? command.Limit : null;
-        int? hard = command.Soft ? null : command.Limit;
+        // KeepOther → the limit not being set keeps its current value.
+        int? soft = command.Soft ? command.Limit : (command.KeepOther ? list.MaxCardsSoft : null);
+        int? hard = command.Soft ? (command.KeepOther ? list.MaxCardsHard : null) : command.Limit;
 
         var setResult = list.SetLimit(soft, hard, clock.UtcNow);
         if (setResult.IsFailure)

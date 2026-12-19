@@ -64,6 +64,36 @@ public sealed class MarkdownRendererTests
     }
 
     [Fact]
+    public void MentionInsideAnAttribute_CannotBreakOutOfIt()
+    {
+        string token = MentionToken.For(Guid.NewGuid(), "Bob");
+        string markdown = $"[x](https://example.com \"{token}<img src=x onerror=alert(document.cookie)>\")";
+
+        string html = MarkdownRenderer.ToHtml(markdown);
+
+        // The payload stays text inside the title: no element is created.
+        html.Should().NotContain("<img").And.NotContain("<span");
+        html.Should().Contain("title=\"@Bob&lt;img src=x onerror=alert(document.cookie)&gt;\"");
+    }
+
+    [Fact]
+    public void LiteralPlaceholderCharacters_AreIgnored()
+    {
+        string html = MarkdownRenderer.ToHtml($"hola \u2063M0\u2063 y {MentionToken.For(Guid.NewGuid(), "Ana")}");
+
+        html.Should().Contain("hola M0 y <span class=\"cs-mention\">@Ana</span>");
+    }
+
+    [Fact]
+    public void Images_BecomeLinks_SoTheyDoNotLoadFromOutsideHosts()
+    {
+        string html = MarkdownRenderer.ToHtml("![logo](https://tracker.example/p.gif)");
+
+        html.Should().NotContain("<img");
+        html.Should().Contain("href=\"https://tracker.example/p.gif\"").And.Contain("logo");
+    }
+
+    [Fact]
     public void ToPlainText_DropsMarkdownSyntaxAndCollapsesLines()
     {
         string text = MarkdownRenderer.ToPlainText("## Objetivo\n\nPublicar la **versión 1.2** con [docs](https://example.com) y `código`.");

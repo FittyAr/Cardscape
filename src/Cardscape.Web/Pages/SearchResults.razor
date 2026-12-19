@@ -65,7 +65,7 @@ else if (_page is not null)
                         }
                     </div>
                     <RadzenBadge Text="@KindLabel(hit.Kind)" BadgeStyle="BadgeStyle.Light" />
-                    @if (hit.CardId is { } cardId)
+                    @if (hit.Kind != "activity" && hit.CardId is { } cardId)
                     {
                         <RadzenButton Icon="@(_expanded.Contains(hit.Id) ? "expand_less" : "info")" Variant="Variant.Text"
                                       ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
@@ -74,7 +74,7 @@ else if (_page is not null)
                                       Click="@(() => ToggleDetailsAsync(hit.Id, cardId))" />
                     }
                 </div>
-                @if (_expanded.Contains(hit.Id) && hit.CardId is { } previewId)
+                @if (hit.Kind != "activity" && _expanded.Contains(hit.Id) && hit.CardId is { } previewId)
                 {
                     <div class="cs-search-preview">
                         @if (_previews.TryGetValue(previewId, out CardDto? card) && card is not null)

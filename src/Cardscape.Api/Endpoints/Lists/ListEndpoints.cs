@@ -77,9 +77,10 @@ public static class ListEndpoints
         }).Produces<BoardListDto>();
 
         // Soft WIP limit: the column turns red past it; null clears it.
+        // A hard cap set elsewhere (MCP) is kept.
         group.MapPost("/{listId:guid}/limit", async (Guid listId, LimitBody body, IMessageBus bus, CancellationToken ct) =>
         {
-            var result = await bus.InvokeAsync<Result>(new SetListLimitCommand(listId, body.Limit, Soft: true), ct);
+            var result = await bus.InvokeAsync<Result>(new SetListLimitCommand(listId, body.Limit, Soft: true, KeepOther: true), ct);
             if (result.IsFailure)
             {
                 return result.ToNoContent();

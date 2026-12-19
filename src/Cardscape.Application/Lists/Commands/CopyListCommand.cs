@@ -149,9 +149,17 @@ public static class CopyListCommandHandler
                 continue;
             }
 
-            await using (Stream content = await storage.OpenReadAsync(file.StorageKey, cancellationToken))
+            try
             {
+                await using Stream content = await storage.OpenReadAsync(file.StorageKey, cancellationToken);
                 await storage.SaveAsync(key, content, file.MimeType, cancellationToken);
+            }
+            catch (IOException)
+            {
+                // The source file is gone (FileNotFoundException and friends):
+                // copy the card without it rather than fail the whole list.
+                await DeleteSavedAsync(storage, [key]);
+                continue;
             }
 
             savedKeys.Add(key);
@@ -171,7 +179,7 @@ public static class CopyListCommandHandler
             {
                 await storage.DeleteAsync(key, CancellationToken.None);
             }
-            catch (IOException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 // Best effort: an orphaned file is harmless, the row was never saved.
             }

@@ -61,11 +61,8 @@ public static class DeleteAttachmentCommandHandler
         }
 
         string storageKey = attachment.StorageKey;
-        if (card.CoverAttachmentId == attachment.Id.Value)
-        {
-            // The cover pointed at this file: drop it with the file.
-            _ = card.SetCoverImage(null, clock.UtcNow);
-        }
+        // The cover may point at this file, even on an archived card.
+        card.ClearCoverImageIfMatches(attachment.Id.Value, clock.UtcNow);
 
         attachments.Remove(attachment);
         await activities.AddAsync(Activity.Record(

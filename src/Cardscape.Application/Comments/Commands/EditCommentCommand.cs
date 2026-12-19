@@ -75,6 +75,8 @@ public static class EditCommentCommandHandler
 
         // Comment edits re-use CommentAdded for the activity feed (a dedicated
         // CommentEdited kind is not in the ActivityKind enum).
+        User? author = await users.GetByIdAsync(new UserId(comment.AuthorId), cancellationToken);
+        string authorDisplayName = author?.DisplayName.Value ?? string.Empty;
         Card? card = await cards.GetByIdAsync(comment.CardId, cancellationToken);
         IReadOnlyDictionary<Guid, Guid> map = await lists.ListBoardIdsByListIdAsync(cancellationToken);
         if (card is not null && map.TryGetValue(card.ListId.Value, out Guid boardId))
@@ -89,7 +91,7 @@ public static class EditCommentCommandHandler
 
             await CommentMentions.NotifyAsync(
                 CommentMentions.Parse(comment.Body.Value).Where(id => !alreadyMentioned.Contains(id)),
-                card, boardId, currentUser.Id.Value, currentUser.DisplayName, lists, boards, users, notifications,
+                card, boardId, currentUser.Id.Value, currentUser.DisplayName ?? authorDisplayName, lists, boards, users, notifications,
                 clock, cancellationToken);
 
             await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -98,8 +100,6 @@ public static class EditCommentCommandHandler
         // BETA-8-UI-#12 — populate the display name so the
         // edited comment row in the UI is consistent with
         // the fresh AddComment row (see handler above).
-        User? author = await users.GetByIdAsync(new UserId(comment.AuthorId), cancellationToken);
-        string authorDisplayName = author?.DisplayName.Value ?? string.Empty;
 
         return Result.Success(new CommentDto(
             comment.Id.Value, comment.CardId.Value, comment.AuthorId,

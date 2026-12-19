@@ -184,6 +184,55 @@ public sealed class BetaAuditImprovementHandlerTests
     }
 
     [Fact]
+    public async Task ClearCoverImageIfMatches_WorksOnArchivedCards()
+    {
+        var s = await SeedAsync();
+        var card = await s.Ctx.SeedCardAsync(s.List.Id, s.UserId, "One");
+        Guid attachmentId = Guid.NewGuid();
+        DateTimeOffset at = s.Ctx.Clock.UtcNow;
+        card.SetCoverImage(attachmentId, at).IsSuccess.Should().BeTrue();
+        card.Archive(at);
+
+        card.ClearCoverImageIfMatches(Guid.NewGuid(), at);
+        card.CoverAttachmentId.Should().Be(attachmentId);
+        card.ClearCoverImageIfMatches(attachmentId, at);
+        card.CoverAttachmentId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task SetListLimit_KeepOther_PreservesTheHardCap()
+    {
+        var s = await SeedAsync();
+        s.List.SetLimit(null, 5, s.Ctx.Clock.UtcNow);
+
+        var result = await SetListLimitCommandHandler.HandleAsync(
+            new SetListLimitCommand(s.List.Id.Value, 3, Soft: true, KeepOther: true), s.Ctx.Lists, s.Ctx.Boards,
+            s.Ctx.UnitOfWork, s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        s.List.MaxCardsSoft.Should().Be(3);
+        s.List.MaxCardsHard.Should().Be(5);
+    }
+
+    [Fact]
+    public async Task CopyList_WithAttachments_SkipsFilesMissingFromStorage()
+    {
+        var s = await SeedAsync();
+        var card = await s.Ctx.SeedCardAsync(s.List.Id, s.UserId, "One");
+        DateTimeOffset at = s.Ctx.Clock.UtcNow;
+        var lost = Attachment.Create(AttachmentId.New(), card.Id, "lost.pdf", "application/pdf", 3, "orig/lost.pdf", s.UserId, at).Value;
+        var attachments = new StubAttachments(lost);
+
+        var result = await CopyListCommandHandler.HandleAsync(
+            new CopyListCommand(s.List.Id.Value, null, IncludeAttachments: true),
+            s.Ctx.Boards, s.Ctx.Lists, s.Ctx.Cards, s.Ctx.Checklists, attachments, new MemoryStorage(),
+            s.Ctx.UnitOfWork, s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value.CardCount.Should().Be(1);
+    }
+
+    [Fact]
     public async Task SetCardCoverImage_AcceptsOnlyAnImageOfTheSameCard()
     {
         var s = await SeedAsync();
@@ -257,7 +306,9 @@ public sealed class BetaAuditImprovementHandlerTests
         }
 
         public Task<Stream> OpenReadAsync(string key, CancellationToken ct = default) =>
-            Task.FromResult<Stream>(new MemoryStream(Files[key]));
+            Files.TryGetValue(key, out byte[]? bytes)
+                ? Task.FromResult<Stream>(new MemoryStream(bytes))
+                : throw new FileNotFoundException("Missing blob.", key);
 
         public Task DeleteAsync(string key, CancellationToken ct = default)
         {

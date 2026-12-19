@@ -11,7 +11,9 @@ public static class SearchLinks
     /// </summary>
     public static string For(SearchHitDto hit)
     {
-        if (hit.CardId is { } cardId && hit.BoardId is { } boardId)
+        // Activity hits keep the server URL (the board's activity page):
+        // their card may be gone, and the event is what was searched for.
+        if (hit.Kind != "activity" && hit.CardId is { } cardId && hit.BoardId is { } boardId)
         {
             return $"boards/{boardId}?card={cardId}";
         }
