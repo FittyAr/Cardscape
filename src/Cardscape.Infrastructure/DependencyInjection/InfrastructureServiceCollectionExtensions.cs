@@ -248,11 +248,14 @@ public static partial class InfrastructureServiceCollectionExtensions
     extension(IServiceCollection services)
     {
         /// <summary>
-        /// Registers <typeparamref name="TRepository"/> once per scope and
-        /// forwards both the generic <see cref="IRepository{TAggregate, TId}"/>
-        /// and the aggregate-specific <typeparamref name="TContract"/> to that
-        /// same instance, so a handler that asks for either shares one change
-        /// tracker view.
+        /// Registers <typeparamref name="TRepository"/> under itself, the
+        /// generic <see cref="IRepository{TAggregate, TId}"/> and the
+        /// aggregate-specific <typeparamref name="TContract"/>. Each is a
+        /// plain type registration (no forwarding lambda) so Wolverine can
+        /// build handlers with constructor injection instead of service
+        /// location. The repositories are stateless wrappers over the scoped
+        /// <c>CardscapeDbContext</c>, so separate instances still share one
+        /// change tracker.
         /// </summary>
         private IServiceCollection AddRepository<TRepository, TAggregate, TId, TContract>()
             where TRepository : class, IRepository<TAggregate, TId>, TContract
@@ -261,8 +264,8 @@ public static partial class InfrastructureServiceCollectionExtensions
             where TContract : class
         {
             services.AddScoped<TRepository>();
-            services.AddScoped<IRepository<TAggregate, TId>>(sp => sp.GetRequiredService<TRepository>());
-            services.AddScoped<TContract>(sp => sp.GetRequiredService<TRepository>());
+            services.AddScoped<IRepository<TAggregate, TId>, TRepository>();
+            services.AddScoped<TContract, TRepository>();
             return services;
         }
     }

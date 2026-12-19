@@ -1,0 +1,33 @@
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IWorkspacesApiClient WorkspacesApi
+@inject IStringLocalizer<SharedResource> L
+
+@* Workspaces › {workspace} › Integrations › {page}: the same trail on every
+   integration sub-page, so there is always a way back to the hub. *@
+<RadzenBreadCrumb Class="rz-mb-2">
+    <RadzenBreadCrumbItem Path="/workspaces" Text="@L["NavWorkspaces"]" Icon="domain" />
+    <RadzenBreadCrumbItem Path="@($"/workspaces/{WorkspaceId}")" Text="@(_workspaceName ?? L["WorkspaceBadge"])" />
+    <RadzenBreadCrumbItem Path="@($"/workspaces/{WorkspaceId}/integrations")" Text="@L["IntegrationsTitle"]" Icon="hub" />
+    <RadzenBreadCrumbItem Text="@Text" />
+</RadzenBreadCrumb>
+
+@code {
+    [Parameter, EditorRequired] public Guid WorkspaceId { get; set; }
+    [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+
+    private string? _workspaceName;
+    private Guid _loadedFor;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_loadedFor == WorkspaceId)
+        {
+            return;
+        }
+
+        _loadedFor = WorkspaceId;
+        ApiResult<WorkspaceDto> result = await WorkspacesApi.GetAsync(WorkspaceId);
+        _workspaceName = result.HasValue ? result.Value!.Name : null;
+    }
+}

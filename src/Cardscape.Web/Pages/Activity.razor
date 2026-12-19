@@ -6,6 +6,8 @@
 @using Cardscape.Web.Resources
 @using Microsoft.Extensions.Localization
 @inject IActivitiesApiClient Activities
+@inject ICardsApiClient Cards
+@inject InstanceSettingsState Instance
 @inject Microsoft.AspNetCore.Components.NavigationManager Nav
 @inject IStringLocalizer<SharedResource> L
 
@@ -34,10 +36,13 @@
         <RadzenDropDown TValue="string" @bind-Value="kindFilter"
                         Data="@KindOptions" TextProperty="Label" ValueProperty="Value" Style="width:14rem"
                         Placeholder="@L["ActivityAllKinds"]" AllowClear="true" />
-        <RadzenText Text="@L["GitHubCardId"]" TextStyle="TextStyle.Body2" />
-        <RadzenTextBox @bind-Value="cardIdFilter" Placeholder="@L["ActivityAnyCard"]" Style="width:18rem" />
+        <RadzenText Text="@L["ActivityCardFilter"]" TextStyle="TextStyle.Body2" />
+        <RadzenDropDown TValue="Guid?" @bind-Value="cardFilter" Data="@CardOptions" TextProperty="Label" ValueProperty="Value"
+                        Placeholder="@L["ActivityAnyCard"]" AllowClear="true" AllowFiltering="true"
+                        FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Style="width:18rem"
+                        aria-label="@L["ActivityCardFilter"]" />
         <RadzenButton Text="@L["ActivityReset"]" Icon="close" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small"
-                      Click="@ResetFilters" Disabled="@(string.IsNullOrEmpty(kindFilter) && string.IsNullOrEmpty(cardIdFilter))" />
+                      Click="@ResetFilters" Disabled="@(string.IsNullOrEmpty(kindFilter) && cardFilter is null)" />
     </RadzenStack>
 </RadzenCard>
 
@@ -71,7 +76,18 @@ else
                     @if (a.CardId is Guid cardId)
                     {
                         <span>@L["ActivityCard"]: </span>
-                        <RadzenLink Path="@($"cards/{cardId}")" Text="@cardId.ToString()[..8]" />
+                        @if (cardTitles.TryGetValue(cardId, out string? cardTitle))
+                        {
+                            <RadzenLink Path="@($"boards/{BoardId}?card={cardId}")" Text="@cardTitle" />
+                        }
+                        else
+                        {
+                            <span>@L["ActivityDeletedCard"]</span>
+                        }
+                        @if (Instance.Current.ShowActivityIds)
+                        {
+                            <span class="cs-muted"> (#@cardId.ToString()[..8])</span>
+                        }
                     }
                     <span> · @L["ActivityActor"]: </span>
                     <ActorLabel Name="@(string.IsNullOrEmpty(a.ActorDisplayName) ? a.ActorId.ToString()[..8] : a.ActorDisplayName)"
@@ -113,7 +129,17 @@ else
     // `FilteredItems()`; the API surface is unchanged because
     // the filters run over the already-loaded `items` list.
     private string? kindFilter;
-    private string? cardIdFilter;
+    private Guid? cardFilter;
+    private Dictionary<Guid, string> cardTitles = [];
+
+    /// <summary>The cards that appear in the loaded feed, by title.</summary>
+    private IReadOnlyList<CardOption> CardOptions => (items ?? [])
+        .Where(a => a.CardId is not null)
+        .Select(a => a.CardId!.Value)
+        .Distinct()
+        .Select(id => new CardOption(id, cardTitles.GetValueOrDefault(id) ?? L["ActivityDeletedCard"]))
+        .OrderBy(option => option.Label, StringComparer.CurrentCultureIgnoreCase)
+        .ToList();
     private IReadOnlyList<ActivityKindOption> KindOptions => Enum.GetValues<ActivityKind>()
         .Select(kind => new ActivityKindOption(kind.ToString(), L[ActivityPresentation.LabelKey(kind)]))
         .ToArray();
@@ -130,10 +156,9 @@ else
         {
             query = query.Where(a => string.Equals(a.Kind.ToString(), kindFilter, StringComparison.Ordinal));
         }
-        if (!string.IsNullOrEmpty(cardIdFilter))
+        if (cardFilter is Guid wanted)
         {
-            string needle = cardIdFilter.Trim();
-            query = query.Where(a => a.CardId is Guid id && id.ToString().Contains(needle, StringComparison.OrdinalIgnoreCase));
+            query = query.Where(a => a.CardId == wanted);
         }
         return query.ToList();
     }
@@ -141,10 +166,20 @@ else
     private void ResetFilters()
     {
         kindFilter = null;
-        cardIdFilter = string.Empty;
+        cardFilter = null;
     }
 
-    protected override async Task OnParametersSetAsync() => await ReloadAsync();
+    protected override async Task OnParametersSetAsync() => await Task.WhenAll(ReloadAsync(), LoadCardTitlesAsync());
+
+    private async Task LoadCardTitlesAsync()
+    {
+        // Archived and snoozed cards still appear in the history.
+        ApiResult<IReadOnlyList<CardSummaryDto>> cards = await Cards.ListForBoardAsync(
+            BoardId, includeArchived: true, includeSnoozed: true);
+        cardTitles = cards.HasValue
+            ? cards.Value.GroupBy(card => card.Id).ToDictionary(group => group.Key, group => group.First().Title)
+            : [];
+    }
 
     private async Task ReloadAsync()
     {
@@ -204,4 +239,6 @@ else
     private static string FormatPayload(ActivityDto a) => ActivityPresentation.Describe(a.PayloadJson);
 
     private sealed record ActivityKindOption(string Value, string Label);
+
+    private sealed record CardOption(Guid Value, string Label);
 }

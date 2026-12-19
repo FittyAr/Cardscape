@@ -156,7 +156,7 @@ else if (dashcards is not null)
                 }
                 else
                 {
-                    <span class="cs-muted">@L["DashboardOpenCards", metric.Total]</span>
+                    <span class="cs-muted">@L.Plural("DashboardOpenCards", metric.Total)</span>
                     @if (metric.Total == 0)
                     {
                         <span class="cs-muted">@L["DashboardNoOpenCards"]</span>

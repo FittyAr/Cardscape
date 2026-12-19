@@ -12,7 +12,7 @@
 
 <PageTitle>@L["WebhooksTitle"] @L["PageTitleSuffix"]</PageTitle>
 
-<PageHeader Title="@L["WebhooksTitle"]" Subtitle="@L["WebhooksBlurb"]">
+<PageHeader Title="@L["WebhooksTitle"]" BackHref="@($"boards/{BoardId}")" BackText="@L["ActivityBackToBoard"]" Subtitle="@L["WebhooksBlurb"]">
     <Actions>
         <RadzenButton Text="@L["WebhooksNew"]" Icon="add" ButtonStyle="ButtonStyle.Primary"
                       Click="@ShowCreate" Disabled="@(rows is null)" />

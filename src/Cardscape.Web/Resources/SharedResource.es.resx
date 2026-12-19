@@ -41,21 +41,21 @@
   <data name="AppName" xml:space="preserve"><value>Cardscape</value></data>
   <data name="AppTagline" xml:space="preserve"><value>Kanban autoalojable para equipos que quieren recuperar sus tableros — boards, listas, tarjetas y un servidor MCP para clientes de IA.</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Bienvenido a Cardscape</value></data>
-  <data name="HomeGreeting" xml:space="preserve"><value>Bienvenido de nuevo, {0}</value></data>
+  <data name="HomeGreeting" xml:space="preserve"><value>Hola, {0}</value></data>
   <data name="HomeLandingEyebrow" xml:space="preserve"><value>Kanban de código abierto</value></data>
-  <data name="HomeLeadAuthorized" xml:space="preserve"><value>Entrá a un tablero destacado o abrí un espacio de trabajo para seguir.</value></data>
+  <data name="HomeLeadAuthorized" xml:space="preserve"><value>Entra a un tablero destacado o abre un espacio de trabajo para seguir.</value></data>
   <data name="HomeWorkspacesHeading" xml:space="preserve"><value>Tus espacios de trabajo</value></data>
-  <data name="HomeWorkspacesBlurb" xml:space="preserve"><value>Elegí un espacio de trabajo para ver sus tableros.</value></data>
-  <data name="HomeWorkspacesEmpty" xml:space="preserve"><value>Todavía no hay espacios. Creá uno para empezar a organizar tableros.</value></data>
+  <data name="HomeWorkspacesBlurb" xml:space="preserve"><value>Elige un espacio de trabajo para ver sus tableros.</value></data>
+  <data name="HomeWorkspacesEmpty" xml:space="preserve"><value>Todavía no hay espacios. Crea uno para empezar a organizar tableros.</value></data>
   <data name="HomeWorkspaceMembers" xml:space="preserve"><value>{0} miembros</value></data>
   <data name="HomeStarredHeading" xml:space="preserve"><value>Tableros destacados</value></data>
-  <data name="HomeStarredBlurb" xml:space="preserve"><value>Saltá rápidamente a los tableros que destacaste.</value></data>
-  <data name="HomeStarredEmpty" xml:space="preserve"><value>Destacá un tablero desde su encabezado para fijarlo acá.</value></data>
+  <data name="HomeStarredBlurb" xml:space="preserve"><value>Salta rápidamente a los tableros que destacaste.</value></data>
+  <data name="HomeStarredEmpty" xml:space="preserve"><value>Destaca un tablero desde su encabezado para fijarlo acá.</value></data>
   <data name="HomeOpenWorkspaces" xml:space="preserve"><value>Abrir espacios de trabajo</value></data>
   <data name="HomeSeeStarred" xml:space="preserve"><value>Ver destacados</value></data>
   <data name="HomeShortcuts" xml:space="preserve"><value>Accesos rápidos</value></data>
   <data name="HomePointBoardsTitle" xml:space="preserve"><value>Tableros hechos para trabajar</value></data>
-  <data name="HomePointBoardsBody" xml:space="preserve"><value>Espacios, listas, tarjetas, calendario y planificador — la superficie que ya conocés, sin el candado del hosting.</value></data>
+  <data name="HomePointBoardsBody" xml:space="preserve"><value>Espacios, listas, tarjetas, calendario y planificador — la superficie que ya conoces, sin el candado del hosting.</value></data>
   <data name="HomePointSelfHostTitle" xml:space="preserve"><value>Tuyo para correr</value></data>
   <data name="HomePointSelfHostBody" xml:space="preserve"><value>SQLite, PostgreSQL o MySQL. Un build, tu infraestructura, tus datos.</value></data>
   <data name="HomePointMcpTitle" xml:space="preserve"><value>IA que puede manejar el tablero</value></data>
@@ -72,7 +72,7 @@
   <data name="CalendarCurrentMonth" xml:space="preserve"><value>Ir al mes actual</value></data>
   <data name="CalendarToday" xml:space="preserve"><value>Hoy</value></data>
   <data name="CalendarNextMonth" xml:space="preserve"><value>Mes siguiente ({0})</value></data>
-  <data name="CalendarSubtitle" xml:space="preserve"><value>Tarjetas con vencimiento en {0}. Seleccioná una tarjeta para abrirla.</value></data>
+  <data name="CalendarSubtitle" xml:space="preserve"><value>Tarjetas con vencimiento en {0}. Selecciona una tarjeta para abrirla.</value></data>
   <data name="PlannerSubtitle" xml:space="preserve"><value>Tarjetas con vencimiento en {0}, agrupadas por lista.</value></data>
   <data name="PlannerEmpty" xml:space="preserve"><value>No hay vencimientos en este período.</value></data>
   <data name="CalendarLoadFailed" xml:space="preserve"><value>No se pudieron cargar los vencimientos.</value></data>
@@ -80,17 +80,17 @@
   <data name="InvitationsTitle" xml:space="preserve"><value>Invitaciones</value></data>
   <data name="InvitationsSubtitle" xml:space="preserve"><value>Invitaciones pendientes para tu email</value></data>
   <data name="InvitationsLoading" xml:space="preserve"><value>Cargando…</value></data>
-  <data name="InvitationsEmpty" xml:space="preserve"><value>No tenés invitaciones pendientes. El propietario del workspace te enviará un enlace por email cuando haya una.</value></data>
+  <data name="InvitationsEmpty" xml:space="preserve"><value>No tienes invitaciones pendientes. El propietario del espacio de trabajo te enviará un enlace por email cuando haya una.</value></data>
   <data name="InvitationsMetadata" xml:space="preserve"><value>Rol: {0} · Invitación de {1} · Vence {2}</value></data>
   <data name="InvitationsSystem" xml:space="preserve"><value>sistema</value></data>
-  <data name="InvitationsAcceptHint" xml:space="preserve"><value>Para aceptar una invitación, abrí el enlace de un solo uso que recibiste, o confirmá antes tu dirección de correo.</value></data>
+  <data name="InvitationsAcceptHint" xml:space="preserve"><value>Para aceptar una invitación, abre el enlace de un solo uso que recibiste, o confirma antes tu dirección de correo.</value></data>
   <data name="InvitationAcceptTitle" xml:space="preserve"><value>Aceptar invitación</value></data>
-  <data name="InvitationMissingToken" xml:space="preserve"><value>Al enlace de invitación le falta el token. Abrí el enlace que te enviaron.</value></data>
+  <data name="InvitationMissingToken" xml:space="preserve"><value>Al enlace de invitación le falta el token. Abre el enlace que te enviaron.</value></data>
   <data name="InvitationAccepting" xml:space="preserve"><value>Aceptando…</value></data>
-  <data name="InvitationAccepted" xml:space="preserve"><value>Ahora sos miembro de {0}.</value></data>
-  <data name="InvitationOpenWorkspace" xml:space="preserve"><value>Abrir workspace</value></data>
+  <data name="InvitationAccepted" xml:space="preserve"><value>Ahora eres miembro de {0}.</value></data>
+  <data name="InvitationOpenWorkspace" xml:space="preserve"><value>Abrir espacio de trabajo</value></data>
   <data name="InvitationAcceptFailed" xml:space="preserve"><value>No se pudo aceptar la invitación.</value></data>
-  <data name="InvitationAcceptFailedHint" xml:space="preserve"><value>Si el enlace provino de alguien que no es el propietario del workspace, puede estar dirigido a otro email. Iniciá sesión con el email que recibió la invitación o pedile al propietario que la reenvíe.</value></data>
+  <data name="InvitationAcceptFailedHint" xml:space="preserve"><value>Si el enlace provino de alguien que no es el propietario del espacio de trabajo, puede estar dirigido a otro email. Inicia sesión con el email que recibió la invitación o pídele al propietario que la reenvíe.</value></data>
   <data name="WorkspaceRoleAdmin" xml:space="preserve"><value>Administrador</value></data>
   <data name="WorkspaceRoleMember" xml:space="preserve"><value>Miembro</value></data>
   <data name="WorkspaceRoleObserver" xml:space="preserve"><value>Observador</value></data>
@@ -99,8 +99,8 @@
   <data name="InboxAll" xml:space="preserve"><value>Todas</value></data>
   <data name="InboxUnread" xml:space="preserve"><value>No leídas</value></data>
   <data name="InboxMarkAllRead" xml:space="preserve"><value>Marcar todas como leídas</value></data>
-  <data name="InboxEmptyUnread" xml:space="preserve"><value>No tenés notificaciones sin leer.</value></data>
-  <data name="InboxEmpty" xml:space="preserve"><value>Tu bandeja está vacía. La actividad del workspace aparecerá acá.</value></data>
+  <data name="InboxEmptyUnread" xml:space="preserve"><value>No tienes notificaciones sin leer.</value></data>
+  <data name="InboxEmpty" xml:space="preserve"><value>Tu bandeja está vacía. La actividad del espacio de trabajo aparecerá acá.</value></data>
   <data name="InboxMarkRead" xml:space="preserve"><value>Marcar como leída</value></data>
   <data name="InboxOpenCard" xml:space="preserve"><value>Abrir tarjeta</value></data>
   <data name="NotificationAddedAsMember" xml:space="preserve"><value>Agregado como miembro</value></data>
@@ -108,7 +108,7 @@
   <data name="NotificationMentioned" xml:space="preserve"><value>Mencionado</value></data>
   <data name="NotificationDueSoon" xml:space="preserve"><value>Vence pronto</value></data>
   <data name="NotificationOverdue" xml:space="preserve"><value>Vencida</value></data>
-  <data name="NotificationAddedWorkspace" xml:space="preserve"><value>Te agregaron a un workspace.</value></data>
+  <data name="NotificationAddedWorkspace" xml:space="preserve"><value>Te agregaron a un espacio de trabajo.</value></data>
   <data name="NotificationAssigned" xml:space="preserve"><value>Te asignaron a {0}; asignación de {1}.</value></data>
   <data name="NotificationAdded" xml:space="preserve"><value>Te agregaron a {0}.</value></data>
   <data name="NotificationAddedWithRole" xml:space="preserve"><value>Te agregaron a {0} con el rol {1}.</value></data>
@@ -116,13 +116,13 @@
   <data name="NotificationDue" xml:space="preserve"><value>{0} vence pronto.</value></data>
   <data name="NotificationPastDue" xml:space="preserve"><value>{0} está vencida.</value></data>
   <data name="NotificationFallbackCard" xml:space="preserve"><value>una tarjeta</value></data>
-  <data name="NotificationFallbackWorkspace" xml:space="preserve"><value>un workspace</value></data>
+  <data name="NotificationFallbackWorkspace" xml:space="preserve"><value>un espacio de trabajo</value></data>
   <data name="NotificationFallbackPerson" xml:space="preserve"><value>Alguien</value></data>
   <data name="ActivityTitle" xml:space="preserve"><value>Actividad</value></data>
   <data name="ActivityBackToBoard" xml:space="preserve"><value>Volver al tablero</value></data>
   <data name="ActivityFilterKind" xml:space="preserve"><value>Filtrar por tipo</value></data>
   <data name="ActivityAllKinds" xml:space="preserve"><value>Todos los tipos</value></data>
-  <data name="ActivityAnyCard" xml:space="preserve"><value>cualquier tarjeta…</value></data>
+  <data name="ActivityAnyCard" xml:space="preserve"><value>Cualquier tarjeta</value></data>
   <data name="ActivityReset" xml:space="preserve"><value>Restablecer</value></data>
   <data name="ActivityLoading" xml:space="preserve"><value>Cargando actividad…</value></data>
   <data name="ActivityEmpty" xml:space="preserve"><value>Todavía no hay actividad registrada en este tablero.</value></data>
@@ -141,7 +141,7 @@
   <data name="ActivityKindComment" xml:space="preserve"><value>Comentario</value></data>
   <data name="CustomFieldsTitle" xml:space="preserve"><value>Campos personalizados</value></data>
   <data name="CustomFieldsBlurb" xml:space="preserve"><value>Campos estructurados del tablero. Cada tarjeta puede tener un valor para cada campo activo. Tipos disponibles: texto, número, fecha, lista y casilla.</value></data>
-  <data name="CustomFieldsEmpty" xml:space="preserve"><value>Todavía no hay campos personalizados. Creá uno para agregar datos estructurados a las tarjetas.</value></data>
+  <data name="CustomFieldsEmpty" xml:space="preserve"><value>Todavía no hay campos personalizados. Crea uno para agregar datos estructurados a las tarjetas.</value></data>
   <data name="CustomFieldsOptions" xml:space="preserve"><value>Opciones: {0}</value></data>
   <data name="CustomFieldsRename" xml:space="preserve"><value>Renombrar</value></data>
   <data name="CustomFieldsNew" xml:space="preserve"><value>Nuevo campo personalizado</value></data>
@@ -171,11 +171,11 @@
   <data name="ApiTokensNamePlaceholder" xml:space="preserve"><value>Por ejemplo, cliente del portátil</value></data>
   <data name="ApiTokensScopes" xml:space="preserve"><value>Scopes</value></data>
   <data name="ApiTokensRateLimit" xml:space="preserve"><value>Límite por hora</value></data>
-  <data name="ApiTokensRateLimitHelp" xml:space="preserve"><value>Usá 0 para desactivar el límite de este token.</value></data>
+  <data name="ApiTokensRateLimitHelp" xml:space="preserve"><value>Usa 0 para desactivar el límite de este token.</value></data>
   <data name="ApiTokensBurst" xml:space="preserve"><value>Tamaño de ráfaga</value></data>
   <data name="ApiTokensBurstHelp" xml:space="preserve"><value>Máximo de solicitudes consecutivas antes de aplicar la recarga horaria.</value></data>
   <data name="ApiTokensCreated" xml:space="preserve"><value>Token creado</value></data>
-  <data name="ApiTokensCopyNow" xml:space="preserve"><value>Copiá este secreto ahora. No volverá a mostrarse.</value></data>
+  <data name="ApiTokensCopyNow" xml:space="preserve"><value>Copia este secreto ahora. No volverá a mostrarse.</value></data>
   <data name="ApiTokensCopied" xml:space="preserve"><value>Ya lo copié</value></data>
   <data name="ApiTokensEmpty" xml:space="preserve"><value>Todavía no emitiste tokens de API.</value></data>
   <data name="ApiTokensCreatedAt" xml:space="preserve"><value>creado el {0}</value></data>
@@ -184,23 +184,23 @@
   <data name="ApiTokensRateLimitSummary" xml:space="preserve"><value>límite: {0}/hora, ráfaga {1}</value></data>
   <data name="ApiTokensRemaining" xml:space="preserve"><value>restantes {0}/{1}</value></data>
   <data name="ApiTokensNew" xml:space="preserve"><value>Nuevo token</value></data>
-  <data name="ApiTokensScopeRequired" xml:space="preserve"><value>Seleccioná al menos un scope.</value></data>
+  <data name="ApiTokensScopeRequired" xml:space="preserve"><value>Selecciona al menos un scope.</value></data>
   <data name="AutomationLoadFailed" xml:space="preserve"><value>No se pudieron cargar las reglas de automatización.</value></data>
   <data name="AutomationTitle" xml:space="preserve"><value>Automatizaciones</value></data>
   <data name="AutomationBlurb" xml:space="preserve"><value>Las reglas se ejecutan en el servidor cuando ocurre un evento coincidente. Una regla fallida nunca bloquea la acción original.</value></data>
   <data name="AutomationName" xml:space="preserve"><value>Nombre</value></data>
   <data name="AutomationWhen" xml:space="preserve"><value>Cuando</value></data>
-  <data name="AutomationTriggerList" xml:space="preserve"><value>ID de lista</value></data>
+  <data name="AutomationTriggerList" xml:space="preserve"><value>Lista</value></data>
   <data name="AutomationThen" xml:space="preserve"><value>Entonces</value></data>
-  <data name="AutomationEmpty" xml:space="preserve"><value>Todavía no hay reglas de automatización. Creá una para comenzar.</value></data>
-  <data name="AutomationPickList" xml:space="preserve"><value>Elegí una lista</value></data>
-  <data name="AutomationPickMember" xml:space="preserve"><value>Elegí una persona</value></data>
+  <data name="AutomationEmpty" xml:space="preserve"><value>Todavía no hay reglas de automatización. Crea una para comenzar.</value></data>
+  <data name="AutomationPickList" xml:space="preserve"><value>Elige una lista</value></data>
+  <data name="AutomationPickMember" xml:space="preserve"><value>Elige una persona</value></data>
   <data name="AutomationTargetList" xml:space="preserve"><value>Mover a la lista</value></data>
   <data name="AutomationTargetMember" xml:space="preserve"><value>Asignar a</value></data>
   <data name="AutomationTargetDue" xml:space="preserve"><value>Fecha de vencimiento</value></data>
   <data name="AutomationUnknownList" xml:space="preserve"><value>una lista eliminada</value></data>
   <data name="AutomationUnknownMember" xml:space="preserve"><value>un ex miembro</value></data>
-  <data name="AutomationIncomplete" xml:space="preserve"><value>Completá todos los campos de la regla.</value></data>
+  <data name="AutomationIncomplete" xml:space="preserve"><value>Completa todos los campos de la regla.</value></data>
   <data name="AutomationList" xml:space="preserve"><value>lista</value></data>
   <data name="AutomationDo" xml:space="preserve"><value>Hacer:</value></data>
   <data name="AutomationDisable" xml:space="preserve"><value>Deshabilitar</value></data>
@@ -219,12 +219,12 @@
   <data name="WebhooksLoadFailed" xml:space="preserve"><value>No se pudieron cargar los webhooks.</value></data>
   <data name="EmailLoadFailed" xml:space="preserve"><value>No se pudieron cargar las direcciones de email entrante.</value></data>
   <data name="ScimLoadFailed" xml:space="preserve"><value>No se pudieron cargar los tokens SCIM.</value></data>
-  <data name="WorkspacesLoadFailed" xml:space="preserve"><value>No se pudieron cargar los workspaces.</value></data>
+  <data name="WorkspacesLoadFailed" xml:space="preserve"><value>No se pudieron cargar los espacios de trabajo.</value></data>
   <data name="InboxLoadFailed" xml:space="preserve"><value>No se pudieron cargar las notificaciones.</value></data>
   <data name="InboxCountLoadFailed" xml:space="preserve"><value>No se pudo actualizar el contador de no leídas.</value></data>
   <data name="InboxMarkReadFailed" xml:space="preserve"><value>No se pudo actualizar el estado de la notificación.</value></data>
-  <data name="WorkspaceMembersWorkspaceLoadFailed" xml:space="preserve"><value>No se pudieron cargar los detalles del workspace.</value></data>
-  <data name="WorkspaceMembersLoadFailed" xml:space="preserve"><value>No se pudieron cargar los miembros del workspace.</value></data>
+  <data name="WorkspaceMembersWorkspaceLoadFailed" xml:space="preserve"><value>No se pudieron cargar los detalles del espacio de trabajo.</value></data>
+  <data name="WorkspaceMembersLoadFailed" xml:space="preserve"><value>No se pudieron cargar los miembros del espacio de trabajo.</value></data>
   <data name="MembersTitle" xml:space="preserve"><value>Miembros</value></data>
   <data name="MembersEmail" xml:space="preserve"><value>Email</value></data>
   <data name="MembersRole" xml:space="preserve"><value>Rol</value></data>
@@ -232,27 +232,27 @@
   <data name="MembersInvitationSent" xml:space="preserve"><value>Ya lo envié</value></data>
   <data name="MembersSend" xml:space="preserve"><value>Enviar</value></data>
   <data name="MembersCurrent" xml:space="preserve"><value>Miembros actuales</value></data>
-  <data name="MembersEmpty" xml:space="preserve"><value>Todavía no hay miembros. Invitá a alguien para comenzar.</value></data>
+  <data name="MembersEmpty" xml:space="preserve"><value>Todavía no hay miembros. Invita a alguien para comenzar.</value></data>
   <data name="MembersName" xml:space="preserve"><value>Nombre</value></data>
   <data name="MembersPendingInvitations" xml:space="preserve"><value>Invitaciones pendientes</value></data>
   <data name="MembersNoInvitations" xml:space="preserve"><value>No hay invitaciones pendientes.</value></data>
   <data name="MembersExpires" xml:space="preserve"><value>Vence</value></data>
   <data name="MembersInvite" xml:space="preserve"><value>Invitar</value></data>
-  <data name="WorkspaceInvitationsLoadFailed" xml:space="preserve"><value>No se pudieron cargar las invitaciones del workspace.</value></data>
-  <data name="GitHubBoardsLoadFailed" xml:space="preserve"><value>No se pudieron cargar los tableros del workspace para la integración con GitHub.</value></data>
+  <data name="WorkspaceInvitationsLoadFailed" xml:space="preserve"><value>No se pudieron cargar las invitaciones del espacio de trabajo.</value></data>
+  <data name="GitHubBoardsLoadFailed" xml:space="preserve"><value>No se pudieron cargar los tableros del espacio de trabajo para la integración con GitHub.</value></data>
   <data name="NavSignIn" xml:space="preserve"><value>Iniciar sesión</value></data>
   <data name="NavCreateAccount" xml:space="preserve"><value>Crear cuenta</value></data>
   <data name="AuthSignInTitle" xml:space="preserve"><value>Iniciar sesión</value></data>
-  <data name="AuthSignInSubtitle" xml:space="preserve"><value>Continuá con un proveedor o usá tu email.</value></data>
+  <data name="AuthSignInSubtitle" xml:space="preserve"><value>Continúa con un proveedor o usa tu email.</value></data>
   <data name="AuthSignIn" xml:space="preserve"><value>Iniciar sesión</value></data>
   <data name="AuthSigningIn" xml:space="preserve"><value>Ingresando...</value></data>
   <data name="AuthLogOut" xml:space="preserve"><value>Cerrar sesión</value></data>
   <data name="AuthBackToSignIn" xml:space="preserve"><value>Volver al inicio de sesión</value></data>
-  <data name="AuthNoAccount" xml:space="preserve"><value>¿No tenés cuenta?</value></data>
+  <data name="AuthNoAccount" xml:space="preserve"><value>¿No tienes cuenta?</value></data>
   <data name="AuthCreateOne" xml:space="preserve"><value>Crear una</value></data>
-  <data name="AuthAlreadyAccount" xml:space="preserve"><value>¿Ya tenés una cuenta?</value></data>
-  <data name="AuthCreateAccountTitle" xml:space="preserve"><value>Creá tu cuenta</value></data>
-  <data name="AuthCreateAccountSubtitle" xml:space="preserve"><value>Unos pocos datos y ya podés abrir tu primer tablero.</value></data>
+  <data name="AuthAlreadyAccount" xml:space="preserve"><value>¿Ya tienes una cuenta?</value></data>
+  <data name="AuthCreateAccountTitle" xml:space="preserve"><value>Crea tu cuenta</value></data>
+  <data name="AuthCreateAccountSubtitle" xml:space="preserve"><value>Unos pocos datos y ya puedes abrir tu primer tablero.</value></data>
   <data name="AuthCreateAccount" xml:space="preserve"><value>Crear cuenta</value></data>
   <data name="AuthCreating" xml:space="preserve"><value>Creando...</value></data>
   <data name="AuthEmail" xml:space="preserve"><value>Email</value></data>
@@ -263,23 +263,23 @@
   <data name="AuthConfirmPassword" xml:space="preserve"><value>Confirmar contraseña</value></data>
   <data name="AuthPasswordsDoNotMatch" xml:space="preserve"><value>Las contraseñas no coinciden.</value></data>
   <data name="AuthForgotPassword" xml:space="preserve"><value>¿Olvidaste tu contraseña?</value></data>
-  <data name="AuthForgotPasswordBlurb" xml:space="preserve"><value>Ingresá el email de tu cuenta y te enviaremos un enlace para restablecerla.</value></data>
+  <data name="AuthForgotPasswordBlurb" xml:space="preserve"><value>Ingresa el email de tu cuenta y te enviaremos un enlace para restablecerla.</value></data>
   <data name="AuthForgotPasswordSubmit" xml:space="preserve"><value>Enviar enlace</value></data>
   <data name="AuthSending" xml:space="preserve"><value>Enviando...</value></data>
-  <data name="AuthForgotPasswordSuccess" xml:space="preserve"><value>Si existe una cuenta con ese email, enviamos un enlace de recuperación. Revisá tu bandeja.</value></data>
+  <data name="AuthForgotPasswordSuccess" xml:space="preserve"><value>Si existe una cuenta con ese email, enviamos un enlace de recuperación. Revisa tu bandeja.</value></data>
   <data name="AuthForgotPasswordDevTokenLabel" xml:space="preserve"><value>Token solo para desarrollo (en producción se enviaría por email):</value></data>
   <data name="AuthGoToReset" xml:space="preserve"><value>Continuar al formulario de reset</value></data>
   <data name="AuthResetPassword" xml:space="preserve"><value>Restablecer contraseña</value></data>
-  <data name="AuthResetPasswordBlurb" xml:space="preserve"><value>Pegá el token del email y elegí una nueva contraseña.</value></data>
+  <data name="AuthResetPasswordBlurb" xml:space="preserve"><value>Pega el token del email y elige una nueva contraseña.</value></data>
   <data name="AuthResetToken" xml:space="preserve"><value>Token de reset</value></data>
   <data name="AuthNewPassword" xml:space="preserve"><value>Nueva contraseña</value></data>
   <data name="AuthResetPasswordSubmit" xml:space="preserve"><value>Guardar nueva contraseña</value></data>
   <data name="AuthResetting" xml:space="preserve"><value>Restableciendo...</value></data>
-  <data name="AuthResetPasswordSuccess" xml:space="preserve"><value>Tu contraseña fue restablecida. Ya podés iniciar sesión con la nueva.</value></data>
+  <data name="AuthResetPasswordSuccess" xml:space="preserve"><value>Tu contraseña fue restablecida. Ya puedes iniciar sesión con la nueva.</value></data>
   <data name="AuthRemembered" xml:space="preserve"><value>¿La recordaste?</value></data>
   <data name="AuthEmailRequired" xml:space="preserve"><value>El email es obligatorio.</value></data>
   <data name="ValidationRequired" xml:space="preserve"><value>Este campo es obligatorio.</value></data>
-  <data name="ValidationEmail" xml:space="preserve"><value>Ingresá una dirección de email válida.</value></data>
+  <data name="ValidationEmail" xml:space="preserve"><value>Ingresa una dirección de email válida.</value></data>
   <data name="AuthSignInWithGoogle" xml:space="preserve"><value>Iniciar sesión con Google</value></data>
   <data name="AuthSignInWithMicrosoft" xml:space="preserve"><value>Iniciar sesión con Microsoft</value></data>
   <data name="AuthSignInWithApple" xml:space="preserve"><value>Iniciar sesión con Apple</value></data>
@@ -289,7 +289,7 @@
   <data name="AuthOauthTitle" xml:space="preserve"><value>Iniciando sesión</value></data>
   <data name="AuthOauthWorking" xml:space="preserve"><value>Te estamos ingresando…</value></data>
   <data name="AuthOauthFailed" xml:space="preserve"><value>Falló el inicio de sesión</value></data>
-  <data name="AuthOauthHoldOn" xml:space="preserve"><value>Aguantá un momento mientras terminamos el ingreso.</value></data>
+  <data name="AuthOauthHoldOn" xml:space="preserve"><value>Espera un momento mientras terminamos el ingreso.</value></data>
   <data name="AuthOauthMissingFragment" xml:space="preserve"><value>El callback de ingreso no incluyó un fragmento de token.</value></data>
   <data name="AuthOauthMissingToken" xml:space="preserve"><value>Al callback le falta el token de acceso.</value></data>
   <data name="AuthOauthError" xml:space="preserve"><value>No se pudo terminar el ingreso: {0}</value></data>
@@ -303,18 +303,18 @@
   <data name="WorkspacesTitle" xml:space="preserve"><value>Espacios de trabajo</value></data>
   <data name="WorkspacesNew" xml:space="preserve"><value>Nuevo espacio</value></data>
   <data name="WorkspacesName" xml:space="preserve"><value>Nombre</value></data>
-  <data name="WorkspacesEmpty" xml:space="preserve"><value>Aún no tenés espacios de trabajo. Creá el primero arriba.</value></data>
+  <data name="WorkspacesEmpty" xml:space="preserve"><value>Aún no tienes espacios de trabajo. Crea el primero arriba.</value></data>
   <data name="WorkspacesRegion" xml:space="preserve"><value>Región de residencia de datos</value></data>
-  <data name="WorkspacesRegionPlaceholder" xml:space="preserve"><value>Elegí una región (por defecto, la del despliegue)</value></data>
+  <data name="WorkspacesRegionPlaceholder" xml:space="preserve"><value>Elige una región (por defecto, la del despliegue)</value></data>
   <data name="WorkspaceSecurityTitle" xml:space="preserve"><value>Seguridad</value></data>
   <data name="WorkspaceSecurityNotLoaded" xml:space="preserve"><value>No se pudo cargar este espacio de trabajo.</value></data>
   <data name="WorkspaceSecurityRequireTwoFactorTitle" xml:space="preserve"><value>Requerir autenticación de dos factores</value></data>
   <data name="WorkspaceSecurityRequireTwoFactorBlurb" xml:space="preserve"><value>Cuando está activo, cada miembro de este espacio de trabajo tiene que registrar una app autenticadora TOTP (Google Authenticator, 1Password, Authy, etc.) antes de poder iniciar sesión. El bloqueo se aplica en el próximo login de los usuarios que aún no tengan 2FA configurada.</value></data>
-  <data name="WorkspaceSecurityRequireTwoFactorReadonlyBlurb" xml:space="preserve"><value>Solo el dueño del espacio de trabajo puede cambiar esta política. Pedile que la active si querés que 2FA sea obligatoria para todos los miembros.</value></data>
+  <data name="WorkspaceSecurityRequireTwoFactorReadonlyBlurb" xml:space="preserve"><value>Solo el dueño del espacio de trabajo puede cambiar esta política. Pídele que la active si quieres que 2FA sea obligatoria para todos los miembros.</value></data>
   <data name="WorkspaceSecurityRequireTwoFactorOn" xml:space="preserve"><value>Obligatoria para todos los miembros</value></data>
   <data name="WorkspaceSecurityRequireTwoFactorOff" xml:space="preserve"><value>Apagada — 2FA es opcional en este espacio de trabajo</value></data>
   <data name="WorkspaceSecurityRequireTwoFactorInfo" xml:space="preserve"><value>Atención: a los miembros sin 2FA se les va a pedir que se registren la próxima vez que intenten iniciar sesión. Hasta que lo hagan, no van a poder entrar.</value></data>
-  <data name="WorkspaceSecurityToggleError" xml:space="preserve"><value>No se pudo actualizar la política. Probá de nuevo.</value></data>
+  <data name="WorkspaceSecurityToggleError" xml:space="preserve"><value>No se pudo actualizar la política. Prueba de nuevo.</value></data>
   <data name="GoogleCalendarTitle" xml:space="preserve"><value>Google Calendar</value></data>
   <data name="GoogleCalendarBlurb" xml:space="preserve"><value>Sincronización bidireccional entre fechas de vencimiento de tarjetas y tu calendario principal de Google.</value></data>
   <data name="GoogleCalendarNotConnected" xml:space="preserve"><value>Tu cuenta no está conectada a Google Calendar.</value></data>
@@ -324,12 +324,12 @@
   <data name="GoogleCalendarCalendarId" xml:space="preserve"><value>Calendario</value></data>
   <data name="GoogleCalendarLastSync" xml:space="preserve"><value>Última sincronización</value></data>
   <data name="ScimTitle" xml:space="preserve"><value>Aprovisionamiento SCIM</value></data>
-  <data name="ScimBlurb" xml:space="preserve"><value>Aprovisioná usuarios desde tu IdP (Okta, Azure AD, Google Workspace) mediante SCIM v2. La URL del endpoint se muestra arriba; creá un token a continuación y pegalo en el IdP.</value></data>
+  <data name="ScimBlurb" xml:space="preserve"><value>Aprovisiona usuarios desde tu IdP (Okta, Azure AD, Google Workspace) mediante SCIM v2. La URL del endpoint se muestra arriba; crea un token a continuación y pégalo en el IdP.</value></data>
   <data name="ScimIssueToken" xml:space="preserve"><value>Emitir un nuevo token</value></data>
   <data name="ScimTokenName" xml:space="preserve"><value>Nombre del token (para tu referencia)</value></data>
-  <data name="ScimTokenShownOnce" xml:space="preserve"><value>Este token se muestra una sola vez. Guardalo ahora.</value></data>
+  <data name="ScimTokenShownOnce" xml:space="preserve"><value>Este token se muestra una sola vez. Guárdalo ahora.</value></data>
   <data name="ScimExistingTokens" xml:space="preserve"><value>Tokens existentes</value></data>
-  <data name="ScimNoTokens" xml:space="preserve"><value>No hay tokens. Emití uno arriba.</value></data>
+  <data name="ScimNoTokens" xml:space="preserve"><value>No hay tokens. Emite uno arriba.</value></data>
   <data name="ScimPrefix" xml:space="preserve"><value>Prefijo</value></data>
   <data name="ScimLastUsed" xml:space="preserve"><value>Último uso</value></data>
   <data name="ScimRevoked" xml:space="preserve"><value>Revocado</value></data>
@@ -352,22 +352,22 @@
   <data name="DashboardOpenCards" xml:space="preserve"><value>{0} tarjetas abiertas</value></data>
   <data name="DashboardNoOpenCards" xml:space="preserve"><value>No hay tarjetas abiertas en este tablero.</value></data>
   <data name="IntegrationsTitle" xml:space="preserve"><value>Integraciones</value></data>
-  <data name="IntegrationsBlurb" xml:space="preserve"><value>Conectá Cardscape con las herramientas de tu equipo.</value></data>
-  <data name="SlackBlurb" xml:space="preserve"><value>Mandá eventos de tarjetas a canales de Slack.</value></data>
-  <data name="GitHubBlurb" xml:space="preserve"><value>Vinculá pull requests y creá issues desde tarjetas.</value></data>
-  <data name="EmailToBoardBlurb" xml:space="preserve"><value>Reenviá emails a una lista como tarjetas nuevas.</value></data>
+  <data name="IntegrationsBlurb" xml:space="preserve"><value>Conecta Cardscape con las herramientas de tu equipo.</value></data>
+  <data name="SlackBlurb" xml:space="preserve"><value>Manda eventos de tarjetas a canales de Slack.</value></data>
+  <data name="GitHubBlurb" xml:space="preserve"><value>Vincula pull requests y crea issues desde tarjetas.</value></data>
+  <data name="EmailToBoardBlurb" xml:space="preserve"><value>Reenvía emails a una lista como tarjetas nuevas.</value></data>
   <data name="SamlBlurb" xml:space="preserve"><value>Single sign-on vía tu IdP SAML 2.0.</value></data>
   <data name="ActionConfigure" xml:space="preserve"><value>Configurar</value></data>
   <data name="ExternalLoginsTitle" xml:space="preserve"><value>Inicios de sesión externos</value></data>
-  <data name="ExternalLoginsBlurb" xml:space="preserve"><value>Los inicios de sesión externos se vinculan a tu cuenta la primera vez que iniciás sesión con un proveedor.</value></data>
+  <data name="ExternalLoginsBlurb" xml:space="preserve"><value>Los inicios de sesión externos se vinculan a tu cuenta la primera vez que inicias sesión con un proveedor.</value></data>
   <data name="ExternalLoginsLinkAnother" xml:space="preserve"><value>Vincular otro proveedor</value></data>
-  <data name="ExternalLoginsLinkAnotherBlurb" xml:space="preserve"><value>Elegí un proveedor para vincular a esta cuenta. Vas a poder iniciar sesión con cualquiera de ellos la próxima vez.</value></data>
+  <data name="ExternalLoginsLinkAnotherBlurb" xml:space="preserve"><value>Elige un proveedor para vincular a esta cuenta. Vas a poder iniciar sesión con cualquiera de ellos la próxima vez.</value></data>
   <data name="OAuthAppsTitle" xml:space="preserve"><value>Apps OAuth</value></data>
-  <data name="OAuthAppsBlurb" xml:space="preserve"><value>Registrá clientes OAuth personales para acceder a Cardscape desde tus propios scripts e integraciones.</value></data>
+  <data name="OAuthAppsBlurb" xml:space="preserve"><value>Registra clientes OAuth personales para acceder a Cardscape desde tus propios scripts e integraciones.</value></data>
   <data name="OAuthAppsRegister" xml:space="preserve"><value>Registrar una nueva app OAuth</value></data>
   <data name="OAuthAppsRegisterBlurb" xml:space="preserve"><value>El flujo completo de OAuth 2.0 authorization-code está implementado en los cuatro endpoints de abajo.</value></data>
   <data name="OAuthAppsScopes" xml:space="preserve"><value>Scopes que se pueden otorgar:</value></data>
-  <data name="OAuthAppsDocsHint" xml:space="preserve"><value>Mirá el handshake completo en</value></data>
+  <data name="OAuthAppsDocsHint" xml:space="preserve"><value>Mira el handshake completo en</value></data>
   <data name="SamlTitle" xml:space="preserve"><value>SAML SSO</value></data>
   <data name="SamlConfigure" xml:space="preserve"><value>Configurar SAML</value></data>
   <data name="SamlSlug" xml:space="preserve"><value>Slug de URL</value></data>
@@ -385,7 +385,7 @@
   <data name="BoardsDescription" xml:space="preserve"><value>Descripción</value></data>
   <data name="BoardsVisibility" xml:space="preserve"><value>Visibilidad</value></data>
   <data name="BoardsVisibilityPrivate" xml:space="preserve"><value>Privado</value></data>
-  <data name="BoardsVisibilityWorkspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="BoardsVisibilityWorkspace" xml:space="preserve"><value>Espacio de trabajo</value></data>
   <data name="BoardsVisibilityPublic" xml:space="preserve"><value>Público</value></data>
   <data name="BoardsCreatedAt" xml:space="preserve"><value>Creado el {0}</value></data>
   <data name="BoardsStarred" xml:space="preserve"><value>★ Favorito</value></data>
@@ -394,7 +394,7 @@
   <data name="PageTitleSuffix" xml:space="preserve"><value>— Cardscape</value></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>No encontrado</value></data>
   <data name="NotFoundBackHome" xml:space="preserve"><value>Volver al inicio</value></data>
-  <data name="NotFoundBlurb" xml:space="preserve"><value>La página que buscás no existe.</value></data>
+  <data name="NotFoundBlurb" xml:space="preserve"><value>La página que buscas no existe.</value></data>
   <data name="CommonLoading" xml:space="preserve"><value>Cargando…</value></data>
   <data name="OAuthAppsProtocol" xml:space="preserve"><value>Endpoints del protocolo OAuth 2.0</value></data>
   <data name="CommonRetry" xml:space="preserve"><value>Reintentar</value></data>
@@ -432,10 +432,10 @@
   <data name="OAuthAppsRedirectLabel" xml:space="preserve"><value>URI de redirección</value></data>
   <data name="OAuthAppsRedirectHint" xml:space="preserve"><value>A dónde vuelve el navegador después del consentimiento. Debe coincidir exactamente.</value></data>
   <data name="OAuthAppsScopesLabel" xml:space="preserve"><value>Scopes (separados por espacio)</value></data>
-  <data name="OAuthAppsScopesHint" xml:space="preserve"><value>Elegí el mínimo que la app necesite.</value></data>
+  <data name="OAuthAppsScopesHint" xml:space="preserve"><value>Elige el mínimo que la app necesite.</value></data>
   <data name="OAuthAppsRegisterButton" xml:space="preserve"><value>Registrar aplicación</value></data>
   <data name="OAuthAppsOneTimeTitle" xml:space="preserve"><value>Tu client secret — se muestra una sola vez</value></data>
-  <data name="OAuthAppsOneTimeWarning" xml:space="preserve"><value>Copiá ambos valores ahora. El servidor sólo guarda el hash; el secret no se puede recuperar.</value></data>
+  <data name="OAuthAppsOneTimeWarning" xml:space="preserve"><value>Copia ambos valores ahora. El servidor sólo guarda el hash; el secret no se puede recuperar.</value></data>
   <data name="OAuthAppsClientId" xml:space="preserve"><value>Client ID</value></data>
   <data name="OAuthAppsClientSecret" xml:space="preserve"><value>Client secret</value></data>
   <data name="OAuthAppsDismissButton" xml:space="preserve"><value>Ya lo guardé</value></data>
@@ -448,21 +448,21 @@
   <data name="OAuthAppsStatusActive" xml:space="preserve"><value>Activa</value></data>
   <data name="OAuthAppsStatusRevoked" xml:space="preserve"><value>Revocada</value></data>
   <data name="OAuthAppsRevokeButton" xml:space="preserve"><value>Revocar</value></data>
-  <data name="OAuthAppsRegisterFailed" xml:space="preserve"><value>No se pudo registrar la aplicación. Verificá el redirect URI y el nombre de la aplicación, e intentá de nuevo.</value></data>
-  <data name="OAuthAppsRegisterNewBlurb" xml:space="preserve"><value>Registrá una app de terceros que actúe en tu nombre. Vas a obtener un clientId y un client secret que se muestra una sola vez.</value></data>
+  <data name="OAuthAppsRegisterFailed" xml:space="preserve"><value>No se pudo registrar la aplicación. Verifica el redirect URI y el nombre de la aplicación, e intenta de nuevo.</value></data>
+  <data name="OAuthAppsRegisterNewBlurb" xml:space="preserve"><value>Registra una app de terceros que actúe en tu nombre. Vas a obtener un clientId y un client secret que se muestra una sola vez.</value></data>
   <data name="AiGenerateDescription" xml:space="preserve"><value>Generar descripción</value></data>
   <data name="AiSummarizeComments" xml:space="preserve"><value>Resumir hilo</value></data>
   <data name="AiSummaryTitle" xml:space="preserve"><value>Resumen IA</value></data>
   <data name="AiGenerateChecklist" xml:space="preserve"><value>Hacer checklist</value></data>
   <data name="AiSuggestOwners" xml:space="preserve"><value>Asignación inteligente</value></data>
   <data name="Login_TotpCode_Label" xml:space="preserve"><value>Código de dos factores</value></data>
-  <data name="Login_TotpCode_Required" xml:space="preserve"><value>Ingresá el código de 6 dígitos de tu app autenticadora</value></data>
+  <data name="Login_TotpCode_Required" xml:space="preserve"><value>Ingresa el código de 6 dígitos de tu app autenticadora</value></data>
   <data name="Login_TotpCode_Invalid" xml:space="preserve"><value>El código es inválido o expiró</value></data>
   <data name="SlackTitle" xml:space="preserve"><value>Integración con Slack</value></data>
-  <data name="SlackConnectBlurb" xml:space="preserve"><value>Conectá tu workspace de Slack para que Cardscape pueda publicar eventos de tarjetas. Pegá el team id, el team name y un bot token (xoxb-…) abajo.</value></data>
+  <data name="SlackConnectBlurb" xml:space="preserve"><value>Conecta tu espacio de trabajo de Slack para que Cardscape pueda publicar eventos de tarjetas. Pega el team id, el team name y un bot token (xoxb-…) abajo.</value></data>
   <data name="SlackConnect" xml:space="preserve"><value>Conectar Slack</value></data>
   <data name="SlackConnectMissingFields" xml:space="preserve"><value>Team id, team name y bot token son obligatorios.</value></data>
-  <data name="SlackNotConnected" xml:space="preserve"><value>Slack todavía no está conectado a este workspace.</value></data>
+  <data name="SlackNotConnected" xml:space="preserve"><value>Slack todavía no está conectado a este espacio de trabajo.</value></data>
   <data name="SlackTeamId" xml:space="preserve"><value>Team id</value></data>
   <data name="SlackTeamName" xml:space="preserve"><value>Team name</value></data>
   <data name="SlackBotToken" xml:space="preserve"><value>Bot token (xoxb-…)</value></data>
@@ -471,13 +471,13 @@
   <data name="SlackDisconnect" xml:space="preserve"><value>Refrescar</value></data>
   <data name="GitHubTitle" xml:space="preserve"><value>Integración con GitHub</value></data>
   <data name="GitHubLinkRepo" xml:space="preserve"><value>Vincular un repositorio</value></data>
-  <data name="GitHubLinkRepoMissing" xml:space="preserve"><value>Elegí un tablero e ingresá el nombre completo del repo (owner/name).</value></data>
+  <data name="GitHubLinkRepoMissing" xml:space="preserve"><value>Elige un tablero e ingresa el nombre completo del repo (owner/name).</value></data>
   <data name="GitHubBoard" xml:space="preserve"><value>Tablero</value></data>
-  <data name="GitHubSelectBoard" xml:space="preserve"><value>Seleccioná un tablero</value></data>
+  <data name="GitHubSelectBoard" xml:space="preserve"><value>Selecciona un tablero</value></data>
   <data name="GitHubRepoFullName" xml:space="preserve"><value>Repo (owner/name)</value></data>
   <data name="GitHubEvents" xml:space="preserve"><value>Eventos (separados por coma)</value></data>
   <data name="GitHubListPulls" xml:space="preserve"><value>Listar pull requests</value></data>
-  <data name="GitHubPullsHint" xml:space="preserve"><value>Hacé clic en "Listar pull requests" para consultar los PRs abiertos del repo en GitHub.</value></data>
+  <data name="GitHubPullsHint" xml:space="preserve"><value>Haz clic en "Listar pull requests" para consultar los PRs abiertos del repo en GitHub.</value></data>
   <data name="GitHubNoPulls" xml:space="preserve"><value>No hay pull requests abiertos para ese repo.</value></data>
   <data name="GitHubPullTitle" xml:space="preserve"><value>Título</value></data>
   <data name="GitHubPullState" xml:space="preserve"><value>Estado</value></data>
@@ -490,17 +490,17 @@
   <data name="GitHubCreateIssueMissing" xml:space="preserve"><value>El id de la tarjeta y el nombre del repo son obligatorios.</value></data>
   <data name="GitHubIssueCreated" xml:space="preserve"><value>Issue creado:</value></data>
   <data name="EmailTitle" xml:space="preserve"><value>Email a tablero</value></data>
-  <data name="EmailBlurb" xml:space="preserve"><value>Registrá una dirección de email abajo. Los emails entrantes a esa dirección se convierten en tarjetas en la lista destino. Configurá tu proveedor de mail para que postee la URL del webhook cuando llegue un mensaje.</value></data>
+  <data name="EmailBlurb" xml:space="preserve"><value>Registra una dirección de email abajo. Los emails entrantes a esa dirección se convierten en tarjetas en la lista destino. Configura tu proveedor de mail para que postee la URL del webhook cuando llegue un mensaje.</value></data>
   <data name="EmailWebhook" xml:space="preserve"><value>URL del webhook</value></data>
-  <data name="EmailWebhookBlurb" xml:space="preserve"><value>Apuntá SendGrid, Mailgun o Postmark Inbound Parse a esta URL. El body se parsea y se crea una tarjeta en la lista correspondiente.</value></data>
-  <data name="EmailWebhookSecretHint" xml:space="preserve"><value>Agregá un secret de firma en el panel del proveedor para que el handler de entrada pueda verificar la firma del request.</value></data>
+  <data name="EmailWebhookBlurb" xml:space="preserve"><value>Apunta SendGrid, Mailgun o Postmark Inbound Parse a esta URL. El body se parsea y se crea una tarjeta en la lista correspondiente.</value></data>
+  <data name="EmailWebhookSecretHint" xml:space="preserve"><value>Agrega un secret de firma en el panel del proveedor para que el handler de entrada pueda verificar la firma del request.</value></data>
   <data name="EmailAddAddress" xml:space="preserve"><value>Agregar dirección de email</value></data>
   <data name="EmailAddMissing" xml:space="preserve"><value>La dirección de email y el id de la lista destino son obligatorios.</value></data>
   <data name="EmailAddressLabel" xml:space="preserve"><value>Dirección de email</value></data>
   <data name="EmailLabelLabel" xml:space="preserve"><value>Etiqueta</value></data>
   <data name="EmailTargetListId" xml:space="preserve"><value>Id de la lista destino</value></data>
   <data name="EmailAddresses" xml:space="preserve"><value>Direcciones de email registradas</value></data>
-  <data name="EmailNoAddresses" xml:space="preserve"><value>Aún no hay direcciones de email registradas para este workspace.</value></data>
+  <data name="EmailNoAddresses" xml:space="preserve"><value>Aún no hay direcciones de email registradas para este espacio de trabajo.</value></data>
   <data name="EmailRemove" xml:space="preserve"><value>Quitar</value></data>
   <data name="ExtensionsTitle" xml:space="preserve"><value>Extensiones del tablero</value></data>
   <data name="ExtensionsBlurb" xml:space="preserve"><value>Las extensiones son toggles por tablero. Al activar una se guarda su configuración acá; la feature real (campos personalizados, votación, repetidor de tarjetas, envejecimiento) lee el JSON en tiempo de ejecución.</value></data>
@@ -516,10 +516,10 @@
   <data name="ExtensionCardAgingDescription" xml:space="preserve"><value>Atenúa las tarjetas inactivas para que se destaquen las activas.</value></data>
   <data name="CardAgingModeDisabled" xml:space="preserve"><value>Desactivado</value></data>
   <data name="CardAgingModeByActivity" xml:space="preserve"><value>Por actividad</value></data>
-  <data name="GoogleCalendarWorkspace" xml:space="preserve"><value>Workspace</value></data>
-  <data name="GoogleCalendarSelectWorkspace" xml:space="preserve"><value>Elegí un workspace</value></data>
-  <data name="GoogleCalendarSelectWorkspaceFirst" xml:space="preserve"><value>Elegí un workspace antes de conectar.</value></data>
-  <data name="GoogleCalendarPickWorkspace" xml:space="preserve"><value>Necesitás al menos un workspace para conectar Google Calendar.</value></data>
+  <data name="GoogleCalendarWorkspace" xml:space="preserve"><value>Espacio de trabajo</value></data>
+  <data name="GoogleCalendarSelectWorkspace" xml:space="preserve"><value>Elige un espacio de trabajo</value></data>
+  <data name="GoogleCalendarSelectWorkspaceFirst" xml:space="preserve"><value>Elige un espacio de trabajo antes de conectar.</value></data>
+  <data name="GoogleCalendarPickWorkspace" xml:space="preserve"><value>Necesitas al menos un espacio de trabajo para conectar Google Calendar.</value></data>
   <data name="CommonCancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="CommonLanguage" xml:space="preserve"><value>Idioma</value></data>
   <data name="AppearanceTitle" xml:space="preserve"><value>Apariencia</value></data>
@@ -529,7 +529,7 @@
   <data name="AppearanceModeLight" xml:space="preserve"><value>Claro</value></data>
   <data name="AppearanceModeDark" xml:space="preserve"><value>Oscuro</value></data>
   <data name="SettingsAppearanceTitle" xml:space="preserve"><value>Apariencia</value></data>
-  <data name="SettingsAppearanceLead" xml:space="preserve"><value>Elegí un tema y un modo Claro/Oscuro/Sistema. La elección se guarda en el servidor cuando iniciás sesión, así que te sigue entre dispositivos.</value></data>
+  <data name="SettingsAppearanceLead" xml:space="preserve"><value>Elige un tema y un modo Claro/Oscuro/Sistema. La elección se guarda en el servidor cuando inicias sesión, así que te sigue entre dispositivos.</value></data>
   <data name="SettingsAppearanceApply" xml:space="preserve"><value>Aplicar</value></data>
   <data name="SettingsAppearanceCurrent" xml:space="preserve"><value>Actual</value></data>
   <data name="SettingsAppearanceLivePreview" xml:space="preserve"><value>Vista previa</value></data>
@@ -539,32 +539,32 @@
   <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
   <data name="MirrorToButton" xml:space="preserve"><value>Espejar a…</value></data>
   <data name="MirrorToTitle" xml:space="preserve"><value>Espejar a…</value></data>
-  <data name="MirrorToBlurb" xml:space="preserve"><value>Elegí el tablero y la lista que van a recibir una copia de esta tarjeta.</value></data>
+  <data name="MirrorToBlurb" xml:space="preserve"><value>Elige el tablero y la lista que van a recibir una copia de esta tarjeta.</value></data>
   <data name="MirrorToBoard" xml:space="preserve"><value>Tablero</value></data>
   <data name="MirrorToList" xml:space="preserve"><value>Lista</value></data>
-  <data name="MirrorToSelectBoard" xml:space="preserve"><value>Seleccioná un tablero</value></data>
-  <data name="MirrorToSelectList" xml:space="preserve"><value>Seleccioná una lista</value></data>
+  <data name="MirrorToSelectBoard" xml:space="preserve"><value>Selecciona un tablero</value></data>
+  <data name="MirrorToSelectList" xml:space="preserve"><value>Selecciona una lista</value></data>
   <data name="MirrorToConfirm" xml:space="preserve"><value>Espejar</value></data>
   <data name="MirrorToSuccess" xml:space="preserve"><value>Tarjeta espejada.</value></data>
   <data name="MirrorToFailed" xml:space="preserve"><value>No se pudo espejar la tarjeta.</value></data>
   <data name="MirrorToLoadFailed" xml:space="preserve"><value>No se pudo cargar el diálogo de espejado.</value></data>
-  <data name="MirrorToNoBoards" xml:space="preserve"><value>Este workspace no tiene tableros disponibles para espejar.</value></data>
+  <data name="MirrorToNoBoards" xml:space="preserve"><value>Este espacio de trabajo no tiene tableros disponibles para espejar.</value></data>
   <data name="SettingsTwoFactor" xml:space="preserve"><value>Autenticación de dos factores</value></data>
-  <data name="SettingsTwoFactorProtectTitle" xml:space="preserve"><value>Protegé tu cuenta con 2FA</value></data>
-  <data name="SettingsTwoFactorProtectBlurb" xml:space="preserve"><value>Escaneá un código QR con tu app autenticadora (Authy, 1Password, Google Authenticator, …) y confirmá un código para activar la autenticación de dos factores.</value></data>
+  <data name="SettingsTwoFactorProtectTitle" xml:space="preserve"><value>Protege tu cuenta con 2FA</value></data>
+  <data name="SettingsTwoFactorProtectBlurb" xml:space="preserve"><value>Escanea un código QR con tu app autenticadora (Authy, 1Password, Google Authenticator, …) y confirma un código para activar la autenticación de dos factores.</value></data>
   <data name="SettingsTwoFactorEnrol" xml:space="preserve"><value>Activar</value></data>
-  <data name="SettingsTwoFactorPending" xml:space="preserve"><value>La configuración anterior no fue confirmada. Comenzá nuevamente para rotar el secreto y los códigos de recuperación.</value></data>
-  <data name="SettingsTwoFactorConfirmSetupTitle" xml:space="preserve"><value>3. Confirmá tu autenticador</value></data>
-  <data name="SettingsTwoFactorConfirmSetupBlurb" xml:space="preserve"><value>Ingresá el código actual de seis dígitos. La autenticación en dos pasos seguirá desactivada hasta que sea válido.</value></data>
+  <data name="SettingsTwoFactorPending" xml:space="preserve"><value>La configuración anterior no fue confirmada. Comienza nuevamente para rotar el secreto y los códigos de recuperación.</value></data>
+  <data name="SettingsTwoFactorConfirmSetupTitle" xml:space="preserve"><value>3. Confirma tu autenticador</value></data>
+  <data name="SettingsTwoFactorConfirmSetupBlurb" xml:space="preserve"><value>Ingresa el código actual de seis dígitos. La autenticación en dos pasos seguirá desactivada hasta que sea válido.</value></data>
   <data name="SettingsTwoFactorConfirmSetup" xml:space="preserve"><value>Confirmar y activar</value></data>
   <data name="SettingsTwoFactorConfirmSetupInvalid" xml:space="preserve"><value>El código del autenticador es inválido o venció.</value></data>
-  <data name="SettingsTwoFactorCodeRequired" xml:space="preserve"><value>Ingresá el código de seis dígitos del autenticador.</value></data>
-  <data name="SettingsTwoFactorScanTitle" xml:space="preserve"><value>1. Escaneá este código QR con tu autenticador</value></data>
-  <data name="SettingsTwoFactorOpenUri" xml:space="preserve"><value>Abrí el URI otpauth://</value></data>
-  <data name="SettingsTwoFactorOrCopy" xml:space="preserve"><value> o copiá el secreto de abajo y cargalo manualmente:</value></data>
+  <data name="SettingsTwoFactorCodeRequired" xml:space="preserve"><value>Ingresa el código de seis dígitos del autenticador.</value></data>
+  <data name="SettingsTwoFactorScanTitle" xml:space="preserve"><value>1. Escanea este código QR con tu autenticador</value></data>
+  <data name="SettingsTwoFactorOpenUri" xml:space="preserve"><value>Abre el URI otpauth://</value></data>
+  <data name="SettingsTwoFactorOrCopy" xml:space="preserve"><value> o copia el secreto de abajo y cárgalo manualmente:</value></data>
   <data name="SettingsTwoFactorSecretAria" xml:space="preserve"><value>Secreto de activación de 2FA</value></data>
-  <data name="SettingsTwoFactorRecoveryTitle" xml:space="preserve"><value>2. Guardá tus códigos de recuperación</value></data>
-  <data name="SettingsTwoFactorRecoveryBlurb" xml:space="preserve"><value>Cada código se puede usar una sola vez si perdés acceso a tu autenticador. No se vuelven a mostrar.</value></data>
+  <data name="SettingsTwoFactorRecoveryTitle" xml:space="preserve"><value>2. Guarda tus códigos de recuperación</value></data>
+  <data name="SettingsTwoFactorRecoveryBlurb" xml:space="preserve"><value>Cada código se puede usar una sola vez si pierdes acceso a tu autenticador. No se vuelven a mostrar.</value></data>
   <data name="SettingsTwoFactorRecoveryAria" xml:space="preserve"><value>Código de recuperación</value></data>
   <data name="SettingsTwoFactorOn" xml:space="preserve"><value>2FA está activado</value></data>
   <data name="SettingsTwoFactorEnrolledAt" xml:space="preserve"><value>Activado el {0}.</value></data>
@@ -572,29 +572,29 @@
   <data name="SettingsTwoFactorDisable" xml:space="preserve"><value>Desactivar 2FA</value></data>
   <data name="SettingsTwoFactorConfirmTitle" xml:space="preserve"><value>Confirmar código de 2FA</value></data>
   <data name="SettingsTwoFactorCurrentCode" xml:space="preserve"><value>Código actual de 2FA</value></data>
-  <data name="SettingsTwoFactorConfirmBlurb" xml:space="preserve"><value>Ingresá tu código actual de 2FA para desactivar 2FA:</value></data>
+  <data name="SettingsTwoFactorConfirmBlurb" xml:space="preserve"><value>Ingresa tu código actual de 2FA para desactivar 2FA:</value></data>
   <data name="SettingsTwoFactorDisableInvalidCode" xml:space="preserve"><value>No se pudo desactivar 2FA: código inválido.</value></data>
   <data name="SettingsTwoFactorLoadError" xml:space="preserve"><value>No se pudo cargar el estado de 2FA: {0}</value></data>
   <data name="SettingsTwoFactorEnrolError" xml:space="preserve"><value>Falló la activación: {0}</value></data>
   <data name="SettingsTwoFactorDisableError" xml:space="preserve"><value>No se pudo desactivar 2FA: {0}</value></data>
-  <data name="ImportBlurb" xml:space="preserve"><value>Subí un export JSON de Kanban para crear un tablero nuevo con listas y tarjetas.</value></data>
+  <data name="ImportBlurb" xml:space="preserve"><value>Sube un export JSON de Kanban para crear un tablero nuevo con listas y tarjetas.</value></data>
   <data name="ImportKanbanFile" xml:space="preserve"><value>Archivo JSON de Kanban</value></data>
   <data name="ImportTitle" xml:space="preserve"><value>Importar un tablero de Kanban</value></data>
 <data name="NavToggleSidebar" xml:space="preserve"><value>Mostrar/ocultar panel de navegación</value></data>  <data name="CardNotFoundTitle" xml:space="preserve"><value>No se encontró esta tarjeta</value></data>
-  <data name="CardNotFoundBody" xml:space="preserve"><value>Puede haber sido eliminada, archivada o no tenés acceso. El id de la tarjeta se conserva en la URL — volvé a la lista de espacios de trabajo y elegí otra tarjeta de un tablero donde seas miembro.</value></data>
+  <data name="CardNotFoundBody" xml:space="preserve"><value>Puede haber sido eliminada, archivada o no tienes acceso. El id de la tarjeta se conserva en la URL — vuelve a la lista de espacios de trabajo y elige otra tarjeta de un tablero donde seas miembro.</value></data>
   <data name="CardNotFoundBack" xml:space="preserve"><value>Volver a los espacios de trabajo</value></data>
   <data name="CardEditTitle" xml:space="preserve"><value>Editar título</value></data>
   <data name="BoardAddList" xml:space="preserve"><value>Agregar lista</value></data>
   <data name="BoardAddCard" xml:space="preserve"><value>Agregar tarjeta</value></data>
   <data name="BoardAddItem" xml:space="preserve"><value>Agregar</value></data>
   <data name="WebhooksTitle" xml:space="preserve"><value>Webhooks</value></data>
-  <data name="WebhooksBlurb" xml:space="preserve"><value>Enviá eventos de tarjetas a una URL que controles. Cada webhook recibe un POST firmado por cada evento al que te suscribiste.</value></data>
+  <data name="WebhooksBlurb" xml:space="preserve"><value>Envía eventos de tarjetas a una URL que controles. Cada webhook recibe un POST firmado por cada evento al que te suscribiste.</value></data>
   <data name="WebhooksNew" xml:space="preserve"><value>Nuevo webhook</value></data>
   <data name="WebhooksUrl" xml:space="preserve"><value>URL</value></data>
   <data name="WebhooksEvents" xml:space="preserve"><value>Eventos (separados por coma)</value></data>
   <data name="WebhooksActive" xml:space="preserve"><value>Activo</value></data>
   <data name="WebhooksNoWebhooks" xml:space="preserve"><value>Aún no hay webhooks.</value></data>
-  <data name="WebhooksCreated" xml:space="preserve"><value>Webhook creado. Tu secreto se muestra abajo — copialo ahora, el servidor solo guarda el hash.</value></data>
+  <data name="WebhooksCreated" xml:space="preserve"><value>Webhook creado. Tu secreto se muestra abajo — cópialo ahora, el servidor solo guarda el hash.</value></data>
   <data name="WebhooksSecretLabel" xml:space="preserve"><value>Secreto (una vez)</value></data>
   <data name="WebhooksDeliveries" xml:space="preserve"><value>Entregas recientes</value></data>
   <data name="WebhooksDeliveryStatus" xml:space="preserve"><value>Estado</value></data>
@@ -651,7 +651,7 @@
   <data name="CardDownload" xml:space="preserve"><value>Descargar</value></data>
   <data name="CardComments" xml:space="preserve"><value>Comentarios</value></data>
   <data name="CardLoadingComments" xml:space="preserve"><value>Cargando comentarios…</value></data>
-  <data name="CardWriteComment" xml:space="preserve"><value>Escribí un comentario…</value></data>
+  <data name="CardWriteComment" xml:space="preserve"><value>Escribe un comentario…</value></data>
   <data name="CardRecurrence" xml:space="preserve"><value>Recurrencia</value></data>
   <data name="CardRecurrenceSummary" xml:space="preserve"><value>Se repite cada {0} día(s). Próxima: {1}</value></data>
   <data name="CardRecurrenceStop" xml:space="preserve"><value>Detener</value></data>
@@ -709,7 +709,7 @@
   <data name="CardVotesLabel" xml:space="preserve"><value>Votos</value></data>
   <data name="CardSectionLoadFailed" xml:space="preserve"><value>No se pudo cargar {0}.</value></data>
   <data name="CardActionFailed" xml:space="preserve"><value>No se pudo completar la acción: {0}.</value></data>
-  <data name="CardSnoozeFuture" xml:space="preserve"><value>Elegí una fecha y hora futuras.</value></data>
+  <data name="CardSnoozeFuture" xml:space="preserve"><value>Elige una fecha y hora futuras.</value></data>
   <data name="CardRefresh" xml:space="preserve"><value>Actualizar tarjeta</value></data>
   <data name="CardUpdateChecklistItem" xml:space="preserve"><value>Actualizar elemento de la lista</value></data>
   <data name="CardAiChecklistTitle" xml:space="preserve"><value>Sugerencias de IA</value></data>
@@ -723,7 +723,7 @@
   <data name="CommonSave" xml:space="preserve"><value>Guardar</value></data>
   <data name="CommonError" xml:space="preserve"><value>Algo salió mal.</value></data>
   <data name="ListRenameTitle" xml:space="preserve"><value>Renombrar lista</value></data>
-  <data name="ListRenameBlurb" xml:space="preserve"><value>Dale un nombre nuevo a esta lista. Las tarjetas se quedan donde están.</value></data>
+  <data name="ListRenameBlurb" xml:space="preserve"><value>Da un nombre nuevo a esta lista. Las tarjetas se quedan donde están.</value></data>
   <data name="ListRenamePlaceholder" xml:space="preserve"><value>Nombre de la lista</value></data>
   <data name="ImportPreviewing" xml:space="preserve"><value>Leyendo el archivo…</value></data>
   <data name="ImportApplying" xml:space="preserve"><value>Importando…</value></data>
@@ -742,9 +742,9 @@
   <data name="ImportResultTitle" xml:space="preserve"><value>Importación terminada</value></data>
   <data name="ImportResultSummary" xml:space="preserve"><value>Los tableros, listas y tarjetas se crearon en este espacio de trabajo.</value></data>
   <data name="ImportPreviewFailed" xml:space="preserve"><value>No se pudo leer el archivo</value></data>
-  <data name="ImportNoFile" xml:space="preserve"><value>Primero elegí un archivo para importar.</value></data>
+  <data name="ImportNoFile" xml:space="preserve"><value>Primero elige un archivo para importar.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>La importación falló</value></data>
-  <data name="MirrorToNoOtherBoards" xml:space="preserve"><value>El único tablero de este espacio es el de la tarjeta original. Creá otro tablero primero.</value></data>
+  <data name="MirrorToNoOtherBoards" xml:space="preserve"><value>El único tablero de este espacio es el de la tarjeta original. Crea otro tablero primero.</value></data>
   <data name="ActionArchive" xml:space="preserve"><value>Archivar</value></data>
   <data name="ActionRestore" xml:space="preserve"><value>Restaurar</value></data>
   <data name="CardCompletedBadge" xml:space="preserve"><value>Completada</value></data>
@@ -844,7 +844,7 @@
   <data name="BoardRemoveColor" xml:space="preserve"><value>Quitar color de fondo</value></data>
   <data name="ListCopy" xml:space="preserve"><value>Copiar lista</value></data>
   <data name="ListCopyTitle" xml:space="preserve"><value>Copiar lista</value></data>
-  <data name="ListCopyBlurb" xml:space="preserve"><value>Se añade justo después una lista nueva con copias de las tarjetas abiertas de esta lista.</value></data>
+  <data name="ListCopyBlurb" xml:space="preserve"><value>Se añade una lista nueva justo después de esta.</value></data>
   <data name="ListCopyConfirm" xml:space="preserve"><value>Crear lista</value></data>
   <data name="CardCopy" xml:space="preserve"><value>Copiar</value></data>
   <data name="CardCopyTitle" xml:space="preserve"><value>Título de la copia</value></data>
@@ -905,7 +905,7 @@
   <data name="SettingsAiApiKey" xml:space="preserve"><value>Clave de API</value></data>
   <data name="SettingsSecretStored" xml:space="preserve"><value>(guardada)</value></data>
   <data name="SettingsSecretNotSet" xml:space="preserve"><value>Sin configurar</value></data>
-  <data name="SettingsAiKeyKept" xml:space="preserve"><value>Hay una clave guardada y cifrada. Escribí una nueva para reemplazarla.</value></data>
+  <data name="SettingsAiKeyKept" xml:space="preserve"><value>Hay una clave guardada y cifrada. Escribe una nueva para reemplazarla.</value></data>
   <data name="SettingsAiKeyOptional" xml:space="preserve"><value>Opcional para modelos locales como Ollama.</value></data>
   <data name="SettingsAiKeyWillBeReplaced" xml:space="preserve"><value>La clave guardada se reemplazará al guardar.</value></data>
   <data name="SettingsAiKeyWillBeRemoved" xml:space="preserve"><value>La clave guardada se eliminará al guardar.</value></data>
@@ -913,7 +913,7 @@
   <data name="SettingsAiTimeout" xml:space="preserve"><value>Tiempo de espera (segundos)</value></data>
   <data name="SettingsAiMaxTokens" xml:space="preserve"><value>Máximo de tokens por respuesta</value></data>
   <data name="SettingsAiTest" xml:space="preserve"><value>Probar conexión</value></data>
-  <data name="SettingsAiTestSaveFirst" xml:space="preserve"><value>Guardá los cambios primero; la prueba usa la configuración guardada.</value></data>
+  <data name="SettingsAiTestSaveFirst" xml:space="preserve"><value>Guarda los cambios primero; la prueba usa la configuración guardada.</value></data>
   <data name="SettingsEmailTitle" xml:space="preserve"><value>Correo saliente (SMTP)</value></data>
   <data name="SettingsEmailDescription" xml:space="preserve"><value>Se usa para enviar por correo las invitaciones a espacios de trabajo y los enlaces para restablecer la contraseña. Mientras esté apagado, quien invita ve el enlace y lo comparte a mano.</value></data>
   <data name="SettingsEmailEnabled" xml:space="preserve"><value>Enviar correos</value></data>
@@ -925,27 +925,27 @@
   <data name="SettingsEmailSecuritySsl" xml:space="preserve"><value>SSL/TLS (normalmente puerto 465)</value></data>
   <data name="SettingsEmailSecurityNone" xml:space="preserve"><value>Ninguna (solo servidores locales)</value></data>
   <data name="SettingsEmailUsername" xml:space="preserve"><value>Usuario</value></data>
-  <data name="SettingsEmailUsernameHelp" xml:space="preserve"><value>Dejalo vacío si el servidor no pide iniciar sesión.</value></data>
+  <data name="SettingsEmailUsernameHelp" xml:space="preserve"><value>Déjalo vacío si el servidor no pide iniciar sesión.</value></data>
   <data name="SettingsEmailPassword" xml:space="preserve"><value>Contraseña</value></data>
   <data name="SettingsEmailRemovePassword" xml:space="preserve"><value>Quitar contraseña</value></data>
-  <data name="SettingsEmailPasswordKept" xml:space="preserve"><value>Hay una contraseña guardada y cifrada. Escribí una nueva para reemplazarla.</value></data>
-  <data name="SettingsEmailPasswordOptional" xml:space="preserve"><value>Solo hace falta si indicás un usuario.</value></data>
+  <data name="SettingsEmailPasswordKept" xml:space="preserve"><value>Hay una contraseña guardada y cifrada. Escribe una nueva para reemplazarla.</value></data>
+  <data name="SettingsEmailPasswordOptional" xml:space="preserve"><value>Solo hace falta si indicas un usuario.</value></data>
   <data name="SettingsEmailPasswordWillBeReplaced" xml:space="preserve"><value>La contraseña guardada se va a reemplazar al guardar.</value></data>
   <data name="SettingsEmailPasswordWillBeRemoved" xml:space="preserve"><value>La contraseña guardada se va a quitar al guardar.</value></data>
   <data name="SettingsEmailFromAddress" xml:space="preserve"><value>Dirección del remitente</value></data>
   <data name="SettingsEmailFromName" xml:space="preserve"><value>Nombre del remitente</value></data>
   <data name="SettingsEmailPublicBaseUrl" xml:space="preserve"><value>Dirección pública de este sitio</value></data>
-  <data name="SettingsEmailPublicBaseUrlHelp" xml:space="preserve"><value>Se usa en los enlaces de los correos. Dejala vacía para usar la dirección por la que llegó la solicitud; completala si Cardscape está detrás de un proxy.</value></data>
+  <data name="SettingsEmailPublicBaseUrlHelp" xml:space="preserve"><value>Se usa en los enlaces de los correos. Déjala vacía para usar la dirección por la que llegó la solicitud; complétala si Cardscape está detrás de un proxy.</value></data>
   <data name="SettingsEmailTest" xml:space="preserve"><value>Enviar correo de prueba</value></data>
   <data name="SettingsEmailTestHint" xml:space="preserve"><value>Envía un mensaje a tu propia dirección con la configuración guardada.</value></data>
-  <data name="SettingsEmailTestSaveFirst" xml:space="preserve"><value>Guardá los cambios primero; la prueba usa la configuración guardada.</value></data>
-  <data name="SettingsEmailTestNeedsConfig" xml:space="preserve"><value>Activá el envío e indicá el servidor y el remitente para probarlo.</value></data>
-  <data name="SettingsEmailTestSent" xml:space="preserve"><value>Correo de prueba enviado a {0}. Revisá la bandeja de entrada (y la de spam).</value></data>
+  <data name="SettingsEmailTestSaveFirst" xml:space="preserve"><value>Guarda los cambios primero; la prueba usa la configuración guardada.</value></data>
+  <data name="SettingsEmailTestNeedsConfig" xml:space="preserve"><value>Activa el envío e indica el servidor y el remitente para probarlo.</value></data>
+  <data name="SettingsEmailTestSent" xml:space="preserve"><value>Correo de prueba enviado a {0}. Revisa la bandeja de entrada (y la de spam).</value></data>
   <data name="SettingsEmailTestFailed" xml:space="preserve"><value>No se pudo enviar el correo: {0}</value></data>
   <data name="SettingsSeederTitle" xml:space="preserve"><value>Generador de datos de demo</value></data>
   <data name="SettingsSeederDescription" xml:space="preserve"><value>Llena la base con una empresa de demo realista. Para desarrollo y demos, nunca con datos de producción.</value></data>
   <data name="SettingsSeederEnabled" xml:space="preserve"><value>Activar el generador</value></data>
-  <data name="SettingsSeederEnabledHelp" xml:space="preserve"><value>Muestra la pestaña Seeder, desde donde se cargan o borran los datos de demo. Guardá para aplicar.</value></data>
+  <data name="SettingsSeederEnabledHelp" xml:space="preserve"><value>Muestra la pestaña Seeder, desde donde se cargan o borran los datos de demo. Guarda para aplicar.</value></data>
   <data name="SettingsSeederWipe" xml:space="preserve"><value>Borrar la base antes de generar, por defecto</value></data>
   <data name="SettingsSeederWipeHelp" xml:space="preserve"><value>Elimina todas las filas, incluidos los usuarios, antes de cargar los datos de demo.</value></data>
   <data name="SettingsDiagnosticsTitle" xml:space="preserve"><value>Diagnóstico</value></data>
@@ -961,7 +961,7 @@
   <data name="SettingsDiagThreads" xml:space="preserve"><value>Hilos</value></data>
   <data name="SettingsDiagUnknown" xml:space="preserve"><value>desconocido</value></data>
   <data name="SettingsRuntimeTitle" xml:space="preserve"><value>Configuración del servidor</value></data>
-  <data name="SettingsRuntimeDescription" xml:space="preserve"><value>Se lee al arrancar el servidor desde appsettings o variables de entorno. Para cambiar un valor, modificá la variable y reiniciá.</value></data>
+  <data name="SettingsRuntimeDescription" xml:space="preserve"><value>Se lee al arrancar el servidor desde appsettings o variables de entorno. Para cambiar un valor, modifica la variable y reinicia.</value></data>
   <data name="SettingsRuntimeCategory" xml:space="preserve"><value>Categoría</value></data>
   <data name="SettingsRuntimeName" xml:space="preserve"><value>Ajuste</value></data>
   <data name="SettingsRuntimeValue" xml:space="preserve"><value>Valor</value></data>
@@ -969,7 +969,7 @@
   <data name="SettingsConfigured" xml:space="preserve"><value>Configurado</value></data>
   <data name="SettingsNotConfigured" xml:space="preserve"><value>Sin configurar</value></data>
   <data name="SettingsBuiltInDefault" xml:space="preserve"><value>(valor por defecto)</value></data>
-  <data name="SettingsUnsavedChanges" xml:space="preserve"><value>Tenés cambios sin guardar.</value></data>
+  <data name="SettingsUnsavedChanges" xml:space="preserve"><value>Tienes cambios sin guardar.</value></data>
   <data name="SettingsAllSaved" xml:space="preserve"><value>Todos los cambios están guardados.</value></data>
   <data name="SettingsResetDefaults" xml:space="preserve"><value>Restablecer valores</value></data>
   <data name="SettingsResetConfirm" xml:space="preserve"><value>Todos los ajustes de esta página vuelven a su valor por defecto y se elimina la clave de IA guardada. ¿Continuar?</value></data>
@@ -982,20 +982,20 @@
   <data name="NoticeSeveritySuccess" xml:space="preserve"><value>Éxito</value></data>
   <data name="NoticeSeverityWarning" xml:space="preserve"><value>Advertencia</value></data>
   <data name="NoticeSeverityDanger" xml:space="preserve"><value>Crítico</value></data>
-  <data name="SeederReseedConfirm" xml:space="preserve"><value>Esto borra TODOS los datos, incluidas todas las cuentas de usuario (también la tuya), y los reemplaza por la empresa de demo. Después iniciá sesión con {0} / {1}. ¿Continuar?</value></data>
+  <data name="SeederReseedConfirm" xml:space="preserve"><value>Esto borra TODOS los datos, incluidas todas las cuentas de usuario (también la tuya), y los reemplaza por la empresa de demo. Después inicia sesión con {0} / {1}. ¿Continuar?</value></data>
   <data name="SeederDemoAccountTitle" xml:space="preserve"><value>Cuenta de administrador de demo</value></data>
-  <data name="SeederDemoAccountMessage" xml:space="preserve"><value>El seeder crea este administrador. Si generás con borrado, se eliminan todas las cuentas existentes (incluida la tuya) y esta es la única forma de volver a entrar.</value></data>
-  <data name="SeederReseededTitle" xml:space="preserve"><value>Datos de demo listos: volvé a iniciar sesión</value></data>
-  <data name="SeederReseededMessage" xml:space="preserve"><value>Se eliminaron todas las cuentas anteriores, incluida la que estás usando. Iniciá sesión con el administrador de demo:</value></data>
+  <data name="SeederDemoAccountMessage" xml:space="preserve"><value>El seeder crea este administrador. Si generas con borrado, se eliminan todas las cuentas existentes (incluida la tuya) y esta es la única forma de volver a entrar.</value></data>
+  <data name="SeederReseededTitle" xml:space="preserve"><value>Datos de demo listos: vuelve a iniciar sesión</value></data>
+  <data name="SeederReseededMessage" xml:space="preserve"><value>Se eliminaron todas las cuentas anteriores, incluida la que estás usando. Inicia sesión con el administrador de demo:</value></data>
   <data name="SeederSignInAsDemo" xml:space="preserve"><value>Entrar como admin de demo</value></data>
   <data name="SeederWipedTitle" xml:space="preserve"><value>Base de datos borrada</value></data>
-  <data name="SeederWipedMessage" xml:space="preserve"><value>Se eliminaron todas las cuentas, incluida la tuya. Creá un nuevo administrador en el asistente de configuración inicial.</value></data>
+  <data name="SeederWipedMessage" xml:space="preserve"><value>Se eliminaron todas las cuentas, incluida la tuya. Crea un nuevo administrador en el asistente de configuración inicial.</value></data>
   <data name="SeederGoToSetup" xml:space="preserve"><value>Ir al asistente de configuración</value></data>
   <data name="SeederDemoEmail" xml:space="preserve"><value>E-mail</value></data>
   <data name="SeederDemoPassword" xml:space="preserve"><value>Contraseña</value></data>
   <data name="SeederCopyEmail" xml:space="preserve"><value>Copiar e-mail</value></data>
   <data name="SeederCopyPassword" xml:space="preserve"><value>Copiar contraseña</value></data>
-  <data name="SeederDemoSharedPassword" xml:space="preserve"><value>Todas las personas generadas (p. ej. linus.pauling@nexora.example) usan la misma contraseña, así podés recorrer la app con distintos roles.</value></data>
+  <data name="SeederDemoSharedPassword" xml:space="preserve"><value>Todas las personas generadas (p. ej. linus.pauling@nexora.example) usan la misma contraseña, así puedes recorrer la app con distintos roles.</value></data>
   <data name="NavUsers" xml:space="preserve"><value>Usuarios</value></data>
   <data name="AdminUsersTitle" xml:space="preserve"><value>Usuarios</value></data>
   <data name="AdminUsersSubtitle" xml:space="preserve"><value>Todas las personas con cuenta en esta instancia</value></data>
@@ -1007,7 +1007,7 @@
   <data name="AdminUsersFilterDeactivated" xml:space="preserve"><value>Desactivados</value></data>
   <data name="AdminUsersFilterDeleted" xml:space="preserve"><value>Eliminados</value></data>
   <data name="AdminUsersEmpty" xml:space="preserve"><value>Ningún usuario coincide con estos filtros.</value></data>
-  <data name="AdminUsersYou" xml:space="preserve"><value>Vos</value></data>
+  <data name="AdminUsersYou" xml:space="preserve"><value>Tú</value></data>
   <data name="AdminUsersCreated" xml:space="preserve"><value>Creado</value></data>
   <data name="AdminUsersLastLogin" xml:space="preserve"><value>Último ingreso</value></data>
   <data name="AdminUsersNever" xml:space="preserve"><value>Nunca</value></data>
@@ -1028,33 +1028,33 @@
   <data name="AdminUsersRevokeAdminConfirm" xml:space="preserve"><value>¿Quitarle los permisos de administración a {0}? El cambio se aplica en su próxima solicitud.</value></data>
   <data name="AdminUsersDeactivateConfirm" xml:space="preserve"><value>¿Desactivar a {0}? Se cierra su sesión y no puede ingresar hasta que lo reactives. Conserva sus membresías.</value></data>
   <data name="AdminUsersReactivateConfirm" xml:space="preserve"><value>¿Reactivar a {0}? Va a poder ingresar de nuevo.</value></data>
-  <data name="AdminUsersDeleteConfirm" xml:space="preserve"><value>¿Eliminar a {0}? Se cierra su sesión, sale de los workspaces que no le pertenecen y se borra definitivamente tras un período de gracia de 30 días. Hasta entonces lo podés restaurar.</value></data>
-  <data name="AdminUsersRestoreConfirm" xml:space="preserve"><value>¿Restaurar a {0}? Va a poder ingresar de nuevo, pero hay que volver a invitarlo a los workspaces.</value></data>
+  <data name="AdminUsersDeleteConfirm" xml:space="preserve"><value>¿Eliminar a {0}? Se cierra su sesión, sale de los espacios de trabajo que no le pertenecen y se borra definitivamente tras un período de gracia de 30 días. Hasta entonces lo puedes restaurar.</value></data>
+  <data name="AdminUsersRestoreConfirm" xml:space="preserve"><value>¿Restaurar a {0}? Va a poder ingresar de nuevo, pero hay que volver a invitarlo a los espacios de trabajo.</value></data>
   <data name="AdminUsersActionDone" xml:space="preserve"><value>Listo.</value></data>
   <data name="AdminUsersActionFailed" xml:space="preserve"><value>La acción falló.</value></data>
   <data name="AdminUsersLoadFailed" xml:space="preserve"><value>No se pudieron cargar los usuarios.</value></data>
   <data name="MembersOwner" xml:space="preserve"><value>Propietario</value></data>
-  <data name="MembersRemove" xml:space="preserve"><value>Quitar del workspace</value></data>
-  <data name="MembersRemoveAria" xml:space="preserve"><value>Quitar a {0} del workspace</value></data>
+  <data name="MembersRemove" xml:space="preserve"><value>Quitar del espacio de trabajo</value></data>
+  <data name="MembersRemoveAria" xml:space="preserve"><value>Quitar a {0} del espacio de trabajo</value></data>
   <data name="MembersRemoveConfirm" xml:space="preserve"><value>¿Quitar a {0} de {1}? Pierde el acceso a sus tableros hasta que lo vuelvan a invitar.</value></data>
   <data name="MembersChangeRoleAria" xml:space="preserve"><value>Rol de {0}</value></data>
   <data name="MembersInvitationLink" xml:space="preserve"><value>Enlace de invitación</value></data>
   <data name="MembersInvitationLinkHint" xml:space="preserve"><value>Con este enlace se puede entrar con el email invitado, aunque el registro público esté cerrado. Se muestra una sola vez.</value></data>
   <data name="MembersInvitationCopyLink" xml:space="preserve"><value>Copiar enlace</value></data>
   <data name="MembersInvitationLinkCopied" xml:space="preserve"><value>Copiado</value></data>
-  <data name="MembersInvitationEmailed" xml:space="preserve"><value>Enviamos la invitación por correo a {0}. También podés compartir este enlace.</value></data>
-  <data name="MembersInvitationEmailOff" xml:space="preserve"><value>El correo no está configurado en este sitio: enviale vos este enlace de un solo uso a {0}.</value></data>
-  <data name="MembersInvitationEmailFailed" xml:space="preserve"><value>No se pudo enviar el correo a {0}. Enviale vos este enlace de un solo uso.</value></data>
+  <data name="MembersInvitationEmailed" xml:space="preserve"><value>Enviamos la invitación por correo a {0}. También puedes compartir este enlace.</value></data>
+  <data name="MembersInvitationEmailOff" xml:space="preserve"><value>El correo no está configurado en este sitio: envíale tú este enlace de un solo uso a {0}.</value></data>
+  <data name="MembersInvitationEmailFailed" xml:space="preserve"><value>No se pudo enviar el correo a {0}. Envíale tú este enlace de un solo uso.</value></data>
   <data name="MembersInvitationDone" xml:space="preserve"><value>Listo</value></data>
   <data name="InvitationsAccept" xml:space="preserve"><value>Aceptar</value></data>
   <data name="InvitationsAcceptAria" xml:space="preserve"><value>Aceptar la invitación a {0}</value></data>
-  <data name="RegisterInvitedTo" xml:space="preserve"><value>Te invitaron a {0}. Creá tu cuenta con {1} para unirte.</value></data>
+  <data name="RegisterInvitedTo" xml:space="preserve"><value>Te invitaron a {0}. Crea tu cuenta con {1} para unirte.</value></data>
   <data name="SetupTitle" xml:space="preserve"><value>Configuración inicial</value></data>
   <data name="SetupChecking" xml:space="preserve"><value>Verificando el estado del sistema…</value></data>
   <data name="SetupAlreadyInitialized" xml:space="preserve"><value>El sistema ya está configurado. Redirigiendo…</value></data>
   <data name="SetupEngine" xml:space="preserve"><value>Motor: {0}</value></data>
   <data name="SetupEngineUnknown" xml:space="preserve"><value>Desconocido</value></data>
-  <data name="SetupWelcome" xml:space="preserve"><value>Bienvenido a Cardscape. Creá la cuenta de administrador principal para inicializar la plataforma.</value></data>
+  <data name="SetupWelcome" xml:space="preserve"><value>Bienvenido a Cardscape. Crea la cuenta de administrador principal para inicializar la plataforma.</value></data>
   <data name="SetupAdminName" xml:space="preserve"><value>Nombre del administrador</value></data>
   <data name="SetupAdminNamePlaceholder" xml:space="preserve"><value>Ej. Administrador</value></data>
   <data name="SetupAdminNameRequired" xml:space="preserve"><value>El nombre del administrador es obligatorio.</value></data>
@@ -1064,7 +1064,7 @@
   <data name="SetupInitialWorkspaceDefault" xml:space="preserve"><value>Espacio principal</value></data>
   <data name="SetupSubmit" xml:space="preserve"><value>Inicializar sistema</value></data>
   <data name="SetupSubmitting" xml:space="preserve"><value>Inicializando…</value></data>
-  <data name="SetupInvalidForm" xml:space="preserve"><value>Verificá los datos ingresados y que las contraseñas coincidan.</value></data>
+  <data name="SetupInvalidForm" xml:space="preserve"><value>Verifica los datos ingresados y que las contraseñas coincidan.</value></data>
   <data name="SetupFailed" xml:space="preserve"><value>No se pudo inicializar el sistema.</value></data>
   <data name="ActionConfirm" xml:space="preserve"><value>Confirmar</value></data>
   <data name="AppearancePreviewPrimary" xml:space="preserve"><value>Primario</value></data>
@@ -1090,24 +1090,24 @@
   <data name="DashboardChipLabel" xml:space="preserve"><value>Etiqueta: {0}</value></data>
   <data name="DashboardChipMember" xml:space="preserve"><value>Persona: {0}</value></data>
   <data name="DashboardChipDeleted" xml:space="preserve"><value>eliminada</value></data>
-  <data name="VerifyEmailTitle" xml:space="preserve"><value>Confirmá tu correo</value></data>
+  <data name="VerifyEmailTitle" xml:space="preserve"><value>Confirma tu correo</value></data>
   <data name="VerifyEmailWorking" xml:space="preserve"><value>Confirmando tu correo…</value></data>
   <data name="VerifyEmailDone" xml:space="preserve"><value>Tu dirección de correo quedó confirmada. ¡Gracias!</value></data>
   <data name="VerifyEmailExpired" xml:space="preserve"><value>Este enlace venció.</value></data>
   <data name="VerifyEmailInvalid" xml:space="preserve"><value>Este enlace no es válido o ya se usó.</value></data>
-  <data name="VerifyEmailResendHint" xml:space="preserve"><value>Iniciá sesión y usá «Reenviar el enlace» en el aviso de arriba para recibir uno nuevo.</value></data>
+  <data name="VerifyEmailResendHint" xml:space="preserve"><value>Inicia sesión y usa «Reenviar el enlace» en el aviso de arriba para recibir uno nuevo.</value></data>
   <data name="VerifyEmailContinue" xml:space="preserve"><value>Ir a Cardscape</value></data>
-  <data name="VerifyBannerText" xml:space="preserve"><value>Confirmá tu dirección de correo ({0}): te enviamos un enlace.</value></data>
+  <data name="VerifyBannerText" xml:space="preserve"><value>Confirma tu dirección de correo ({0}): te enviamos un enlace.</value></data>
   <data name="VerifyBannerSent" xml:space="preserve"><value>Te enviamos un enlace nuevo a {0}.</value></data>
   <data name="VerifyBannerResend" xml:space="preserve"><value>Reenviar el enlace</value></data>
   <data name="AdminUsersBadgeUnverified" xml:space="preserve"><value>Correo sin verificar</value></data>
   <data name="AdminUsersVerifyEmail" xml:space="preserve"><value>Marcar el correo como verificado</value></data>
-  <data name="AdminUsersVerifyEmailConfirm" xml:space="preserve"><value>¿Marcar {1} como verificado para {0}? Hacelo solo si confirmaste que la dirección es suya.</value></data>
+  <data name="AdminUsersVerifyEmailConfirm" xml:space="preserve"><value>¿Marcar {1} como verificado para {0}? Hazlo solo si confirmaste que la dirección es suya.</value></data>
   <data name="MembersTransferOwnership" xml:space="preserve"><value>Transferir la propiedad</value></data>
-  <data name="MembersTransferOwnershipAria" xml:space="preserve"><value>Hacer a {0} propietario del workspace</value></data>
-  <data name="MembersTransferOwnershipConfirm" xml:space="preserve"><value>¿Hacer a {0} propietario de {1}? El propietario actual sigue en el workspace como Admin; solo el nuevo propietario (o un administrador de la instancia) puede volver a transferir la propiedad.</value></data>
-  <data name="AdminUsersOwnsWorkspaces" xml:space="preserve"><value>Esta cuenta es propietaria de workspaces que otros miembros siguen usando: {0}. Primero transfiere la propiedad de cada uno a otro miembro (Workspace › Miembros).</value></data>
-  <data name="AdminUsersOwnsWorkspacesUnknown" xml:space="preserve"><value>uno o más workspaces</value></data>
+  <data name="MembersTransferOwnershipAria" xml:space="preserve"><value>Hacer a {0} propietario del espacio de trabajo</value></data>
+  <data name="MembersTransferOwnershipConfirm" xml:space="preserve"><value>¿Hacer a {0} propietario de {1}? El propietario actual sigue en el espacio de trabajo como Admin; solo el nuevo propietario (o un administrador de la instancia) puede volver a transferir la propiedad.</value></data>
+  <data name="AdminUsersOwnsWorkspaces" xml:space="preserve"><value>Esta cuenta es propietaria de espacios de trabajo que otros miembros siguen usando: {0}. Primero transfiere la propiedad de cada uno a otro miembro (Espacio de trabajo › Miembros).</value></data>
+  <data name="AdminUsersOwnsWorkspacesUnknown" xml:space="preserve"><value>uno o más espacios de trabajo</value></data>
   <data name="SettingsAllowedDomains" xml:space="preserve"><value>Dominios de correo permitidos</value></data>
   <data name="SettingsAllowedDomainsHelp" xml:space="preserve"><value>Uno por línea (incluye subdominios). Vacío permite todos. Se aplica al registro público y al primer ingreso con Google, Microsoft o Apple; las invitaciones y las cuentas que crea un administrador no se limitan.</value></data>
   <data name="RegisterAllowedDomains" xml:space="preserve"><value>El registro está abierto para direcciones de: {0}</value></data>
@@ -1119,20 +1119,20 @@
   <data name="BoardMembersChangeRoleAria" xml:space="preserve"><value>Rol de {0} en el tablero</value></data>
   <data name="BoardMembersRemove" xml:space="preserve"><value>Quitar del tablero</value></data>
   <data name="BoardMembersRemoveAria" xml:space="preserve"><value>Quitar a {0} del tablero</value></data>
-  <data name="BoardMembersRemoveConfirm" xml:space="preserve"><value>¿Quitar a {0} de “{1}”? Conserva su acceso al workspace.</value></data>
-  <data name="BoardMembersLastAdminHint" xml:space="preserve"><value>Un tablero necesita al menos un administrador. Primero haz administrador a otra persona.</value></data>
-  <data name="BoardMembersAddHeading" xml:space="preserve"><value>Agregar un miembro del workspace</value></data>
-  <data name="BoardMembersPickPerson" xml:space="preserve"><value>Elige un miembro del workspace</value></data>
+  <data name="BoardMembersRemoveConfirm" xml:space="preserve"><value>¿Quitar a {0} de “{1}”? Conserva su acceso al espacio de trabajo.</value></data>
+  <data name="BoardMembersLastAdminHint" xml:space="preserve"><value>Un tablero necesita al menos un administrador. Primero haz administradora a otra persona.</value></data>
+  <data name="BoardMembersAddHeading" xml:space="preserve"><value>Agregar un miembro del espacio de trabajo</value></data>
+  <data name="BoardMembersPickPerson" xml:space="preserve"><value>Elige un miembro del espacio de trabajo</value></data>
   <data name="BoardMembersAdd" xml:space="preserve"><value>Agregar al tablero</value></data>
-  <data name="BoardMembersNoCandidates" xml:space="preserve"><value>Todos los miembros del workspace ya están en este tablero.</value></data>
+  <data name="BoardMembersNoCandidates" xml:space="preserve"><value>Todos los miembros del espacio de trabajo ya están en este tablero.</value></data>
   <data name="BoardMembersLeave" xml:space="preserve"><value>Abandonar tablero</value></data>
   <data name="BoardMembersLeaveConfirm" xml:space="preserve"><value>¿Abandonar “{0}”? Pierdes el acceso hasta que alguien vuelva a agregarte.</value></data>
   <data name="BoardRoleAdmin" xml:space="preserve"><value>Administrador</value></data>
   <data name="BoardRoleMember" xml:space="preserve"><value>Miembro</value></data>
   <data name="BoardRoleObserver" xml:space="preserve"><value>Observador</value></data>
-  <data name="ChangePasswordTitle" xml:space="preserve"><value>Cambiá tu contraseña</value></data>
-  <data name="ChangePasswordIntro" xml:space="preserve"><value>Elegí una contraseña nueva para tu cuenta.</value></data>
-  <data name="ChangePasswordRequiredIntro" xml:space="preserve"><value>Un administrador te asignó una contraseña temporal. Elegí la tuya para continuar.</value></data>
+  <data name="ChangePasswordTitle" xml:space="preserve"><value>Cambia tu contraseña</value></data>
+  <data name="ChangePasswordIntro" xml:space="preserve"><value>Elige una contraseña nueva para tu cuenta.</value></data>
+  <data name="ChangePasswordRequiredIntro" xml:space="preserve"><value>Un administrador te asignó una contraseña temporal. Elige la tuya para continuar.</value></data>
   <data name="ChangePasswordTemporary" xml:space="preserve"><value>Contraseña temporal</value></data>
   <data name="ChangePasswordCurrent" xml:space="preserve"><value>Contraseña actual</value></data>
   <data name="ChangePasswordNew" xml:space="preserve"><value>Contraseña nueva</value></data>
@@ -1146,24 +1146,24 @@
   <data name="AdminUsersResetPassword" xml:space="preserve"><value>Restablecer contraseña</value></data>
   <data name="AdminUsersResetPasswordConfirm" xml:space="preserve"><value>¿Restablecer la contraseña de {0}? Su contraseña actual deja de funcionar y tiene que elegir una nueva.</value></data>
   <data name="AdminAccountEmailSent" xml:space="preserve"><value>Le enviamos a {0} un enlace para elegir su contraseña.</value></data>
-  <data name="AdminAccountNoEmail" xml:space="preserve"><value>El correo no está configurado: compartí vos la contraseña temporal.</value></data>
-  <data name="AdminAccountEmailFailed" xml:space="preserve"><value>No se pudo enviar el correo. Compartí vos la contraseña temporal.</value></data>
+  <data name="AdminAccountNoEmail" xml:space="preserve"><value>El correo no está configurado: comparte tú la contraseña temporal.</value></data>
+  <data name="AdminAccountEmailFailed" xml:space="preserve"><value>No se pudo enviar el correo. Comparte tú la contraseña temporal.</value></data>
   <data name="AdminAccountTemporaryPassword" xml:space="preserve"><value>Contraseña temporal de {0}:</value></data>
   <data name="AdminAccountTemporaryPasswordAria" xml:space="preserve"><value>Contraseña temporal</value></data>
   <data name="AdminAccountTemporaryPasswordHint" xml:space="preserve"><value>Se muestra solo ahora. Al ingresar se le va a pedir que la reemplace.</value></data>
   <data name="WorkspaceRoleGuest" xml:space="preserve"><value>Invitado</value></data>
   <data name="WorkspaceGuestHint" xml:space="preserve"><value>Los invitados solo ven los tableros a los que fueron agregados.</value></data>
-  <data name="WorkspaceGuestBoardsNotice" xml:space="preserve"><value>Eres invitado en este workspace: solo ves los tableros a los que te agregaron.</value></data>
+  <data name="WorkspaceGuestBoardsNotice" xml:space="preserve"><value>Eres invitado en este espacio de trabajo: solo ves los tableros a los que te agregaron.</value></data>
   <data name="MembersGuestRosterNotice" xml:space="preserve"><value>Como invitado solo ves a las personas de los tableros que compartes.</value></data>
   <data name="MembersGuestInviteHint" xml:space="preserve"><value>Los invitados solo ven los tableros a los que se los agrega y como máximo pueden ser miembros de un tablero. Agrégalos a cada tablero desde su panel de Miembros.</value></data>
   <data name="MembersMakeGuest" xml:space="preserve"><value>Convertir en invitado</value></data>
-  <data name="MembersMakeGuestConfirm" xml:space="preserve"><value>¿Convertir a {0} en invitado? Conserva solo los tableros en los que está, pierde el acceso a los tableros visibles para el workspace y cualquier rol de administrador de tablero pasa a miembro.</value></data>
+  <data name="MembersMakeGuestConfirm" xml:space="preserve"><value>¿Convertir a {0} en invitado? Conserva solo los tableros en los que está, pierde el acceso a los tableros visibles para el espacio de trabajo y cualquier rol de administrador de tablero pasa a miembro.</value></data>
   <data name="BoardMembersInviteGuestHeading" xml:space="preserve"><value>Invitar a un invitado por correo</value></data>
-  <data name="BoardMembersInviteGuestHint" xml:space="preserve"><value>La persona entra al workspace como invitado y a este tablero apenas acepta. Los invitados solo ven los tableros a los que se los suma.</value></data>
+  <data name="BoardMembersInviteGuestHint" xml:space="preserve"><value>La persona entra al espacio de trabajo como invitado y a este tablero apenas acepta. Los invitados solo ven los tableros a los que se los suma.</value></data>
   <data name="BoardMembersInviteGuestEmailAria" xml:space="preserve"><value>Correo de la persona a invitar como invitado</value></data>
   <data name="BoardMembersInviteGuest" xml:space="preserve"><value>Invitar como invitado</value></data>
-  <data name="BoardMembersGuestInvitedEmailed" xml:space="preserve"><value>Invitación enviada a {0}. Cuando acepte, agrégala a este tablero desde la lista de arriba.</value></data>
-  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitación creada para {0}. Comparte este enlace; cuando acepte, agrégala a este tablero desde la lista de arriba.</value></data>
+  <data name="BoardMembersGuestInvitedEmailed" xml:space="preserve"><value>Invitación enviada a {0}. Apenas la acepte, va a entrar a este tablero como invitado.</value></data>
+  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitación creada para {0}. Comparte este enlace: apenas la acepte, va a entrar a este tablero como invitado.</value></data>
   <data name="BoardMembersInviteAnotherGuest" xml:space="preserve"><value>Invitar a otra persona</value></data>
   <data name="BoardMembersGuestCandidate" xml:space="preserve"><value>{0} ({1}) · Invitado</value></data>
   <data name="NavAuditLog" xml:space="preserve"><value>Registro de auditoría</value></data>
@@ -1213,7 +1213,7 @@
   <data name="AuditBoardMemberRemoved" xml:space="preserve"><value>{0} quitó a {1} del tablero {3}</value></data>
   <data name="BoardMembersInviteGuestRoleAria" xml:space="preserve"><value>Rol del invitado en el tablero</value></data>
   <data name="MembersInvitationToBoard" xml:space="preserve"><value>y el tablero {0}</value></data>
-  <data name="RegisterInvitedToBoard" xml:space="preserve"><value>Te invitaron al tablero {0} de {1}. Creá tu cuenta con {2} para unirte.</value></data>
+  <data name="RegisterInvitedToBoard" xml:space="preserve"><value>Te invitaron al tablero {0} de {1}. Crea tu cuenta con {2} para unirte.</value></data>
   <data name="AuditWorkspaceCreated" xml:space="preserve"><value>{0} creó el espacio {1}</value></data>
   <data name="AuditWorkspaceRenamed" xml:space="preserve"><value>{0} renombró el espacio {8} a {1}</value></data>
   <data name="AuditWorkspaceArchived" xml:space="preserve"><value>{0} archivó el espacio {1}</value></data>
@@ -1225,7 +1225,7 @@
   <data name="AuditTwoFactorOff" xml:space="preserve"><value>dejó de exigir la verificación en dos pasos</value></data>
   <data name="AuditExportCsv" xml:space="preserve"><value>Exportar CSV</value></data>
   <data name="AuditExporting" xml:space="preserve"><value>Exportando…</value></data>
-  <data name="AuditExportTruncated" xml:space="preserve"><value>Solo se exportaron las {0} entradas más recientes. Acotá los filtros para exportar las anteriores.</value></data>
+  <data name="AuditExportTruncated" xml:space="preserve"><value>Solo se exportaron las {0} entradas más recientes. Acota los filtros para exportar las anteriores.</value></data>
   <data name="AuditCsvDate" xml:space="preserve"><value>Fecha</value></data>
   <data name="AuditCsvArea" xml:space="preserve"><value>Área</value></data>
   <data name="AuditCsvAction" xml:space="preserve"><value>Código de acción</value></data>
@@ -1233,21 +1233,21 @@
   <data name="AuditCsvWorkspace" xml:space="preserve"><value>Espacio</value></data>
   <data name="AuditCsvBoard" xml:space="preserve"><value>Tablero</value></data>
   <data name="SetupDemoTitle" xml:space="preserve"><value>Explorar con datos de demo</value></data>
-  <data name="SetupDemoBlurb" xml:space="preserve"><value>Llena Cardscape con una empresa de ejemplo (personas, tableros, tarjetas) y te deja entrar como su administrador. Después podés borrarla desde Configuración del sistema.</value></data>
+  <data name="SetupDemoBlurb" xml:space="preserve"><value>Llena Cardscape con una empresa de ejemplo (personas, tableros, tarjetas) y te deja entrar como su administrador. Después puedes borrarla desde Configuración del sistema.</value></data>
   <data name="SetupDemoStart" xml:space="preserve"><value>Cargar datos de demo</value></data>
-  <data name="SetupOrCreateAdmin" xml:space="preserve"><value>O creá tu cuenta de administrador</value></data>
+  <data name="SetupOrCreateAdmin" xml:space="preserve"><value>O crea tu cuenta de administrador</value></data>
   <data name="SetupDemoStarting" xml:space="preserve"><value>Preparando los datos de demo…</value></data>
   <data name="SetupDemoProgress" xml:space="preserve"><value>Cargando datos de demo · paso {0} de {1}: {2}</value></data>
   <data name="SetupDemoReady" xml:space="preserve"><value>La empresa de demo está lista.</value></data>
   <data name="SetupDemoAccount" xml:space="preserve"><value>Administrador de demo: {0} · contraseña {1}. Todas las personas de la demo usan la misma contraseña.</value></data>
   <data name="SetupDemoSignIn" xml:space="preserve"><value>Entrar a la demo</value></data>
-  <data name="SetupDemoFailed" xml:space="preserve"><value>No se pudieron cargar los datos de demo ({0}). Revisá el log del servidor, o creá el administrador.</value></data>
+  <data name="SetupDemoFailed" xml:space="preserve"><value>No se pudieron cargar los datos de demo ({0}). Revisa el log del servidor, o crea el administrador.</value></data>
   <data name="NavAiAgents" xml:space="preserve"><value>Agentes IA</value></data>
-  <data name="AgentsBlurb" xml:space="preserve"><value>Conectá tu propio asistente de IA (Claude, Cursor, …) a Cardscape. Tu agente actúa como vos, con tus permisos y nunca más, y lo que permitas abajo lo limita todavía más. Todo lo que cambie queda registrado como “tu nombre · IA”, así cualquiera distingue lo que hiciste vos de lo que hizo tu agente.</value></data>
-  <data name="AgentsMcpDisabled" xml:space="preserve"><value>El servidor MCP está apagado en esta instancia, así que los agentes no pueden conectarse. Pedí a un administrador que lo active en Configuración &gt; IA.</value></data>
+  <data name="AgentsBlurb" xml:space="preserve"><value>Conecta tu propio asistente de IA (Claude, Cursor, …) a Cardscape. Tu agente actúa como tú, con tus permisos y nunca más, y lo que permitas abajo lo limita todavía más. Todo lo que cambie queda registrado como “tu nombre · IA”, así cualquiera distingue lo que hiciste tú de lo que hizo tu agente.</value></data>
+  <data name="AgentsMcpDisabled" xml:space="preserve"><value>El servidor MCP está apagado en esta instancia, así que los agentes no pueden conectarse. Pide a un administrador que lo active en Configuración &gt; IA.</value></data>
   <data name="AgentsReadOnlyByAdmin" xml:space="preserve"><value>Un administrador limitó todos los agentes a solo lectura. Los permisos de escritura que elijas se aplican si se levanta ese límite.</value></data>
   <data name="AgentsConnectTitle" xml:space="preserve"><value>Conectar un agente</value></data>
-  <data name="AgentsConnectHelp" xml:space="preserve"><value>Agregá Cardscape como servidor MCP remoto (Streamable HTTP) en tu cliente de IA, con una de tus claves de agente como token bearer.</value></data>
+  <data name="AgentsConnectHelp" xml:space="preserve"><value>Agrega Cardscape como servidor MCP remoto (Streamable HTTP) en tu cliente de IA, con una de tus claves de agente como token bearer.</value></data>
   <data name="AgentsServerUrl" xml:space="preserve"><value>URL del servidor MCP</value></data>
   <data name="AgentsCopy" xml:space="preserve"><value>Copiar</value></data>
   <data name="AgentsCopied" xml:space="preserve"><value>Copiado</value></data>
@@ -1256,7 +1256,7 @@
   <data name="AgentsName" xml:space="preserve"><value>Nombre del agente</value></data>
   <data name="AgentsNamePlaceholder" xml:space="preserve"><value>Por ejemplo, Claude Desktop en mi notebook</value></data>
   <data name="AgentsPermissions" xml:space="preserve"><value>¿Qué puede hacer este agente?</value></data>
-  <data name="AgentsPermissionsHelp" xml:space="preserve"><value>Estos permisos solo recortan los tuyos: el agente nunca puede hacer algo que vos no puedas hacer en un tablero o espacio de trabajo.</value></data>
+  <data name="AgentsPermissionsHelp" xml:space="preserve"><value>Estos permisos solo recortan los tuyos: el agente nunca puede hacer algo que tú no puedas hacer en un tablero o espacio de trabajo.</value></data>
   <data name="AgentsPermRead" xml:space="preserve"><value>Leer</value></data>
   <data name="AgentsPermReadHelp" xml:space="preserve"><value>Ver tus espacios de trabajo, tableros, tarjetas, comentarios y actividad.</value></data>
   <data name="AgentsPermCards" xml:space="preserve"><value>Trabajar en tarjetas</value></data>
@@ -1284,4 +1284,526 @@
   <data name="SettingsAgentsEndpoint" xml:space="preserve"><value>Endpoint MCP</value></data>
   <data name="SettingsAgentsEndpointHelp" xml:space="preserve"><value>Los usuarios apuntan su cliente de IA acá, con su propia clave de agente como token bearer.</value></data>
   <data name="SettingsAgentsAttributionNote" xml:space="preserve"><value>Un agente siempre actúa como su dueño, nunca por encima de los roles que le diste a esa persona. Sus cambios quedan en la actividad de los tableros y en el registro de auditoría como “nombre · IA”.</value></data>
+  <data name="BoardNotFoundTitle" xml:space="preserve"><value>No se encontró este tablero</value></data>
+  <data name="BoardNotFoundBody" xml:space="preserve"><value>Puede haber sido archivado o eliminado, o no eres miembro. Pídele a alguien del tablero que te agregue, o elige otro tablero.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>No tienes acceso a esta página</value></data>
+  <data name="AccessDeniedBody" xml:space="preserve"><value>Esta página es sólo para administradores o para personas con el rol necesario.</value></data>
+  <data name="AccessDeniedHome" xml:space="preserve"><value>Ir al inicio</value></data>
+  <data name="ApiError_auth_admin_required" xml:space="preserve"><value>Sólo un administrador puede otorgar o quitar permisos de administrador.</value></data>
+  <data name="ApiError_auth_required" xml:space="preserve"><value>Vuelve a iniciar sesión.</value></data>
+  <data name="ApiError_members_user_current_password_invalid" xml:space="preserve"><value>La contraseña actual no es correcta.</value></data>
+  <data name="ApiError_members_user_email_already_verified" xml:space="preserve"><value>Este email ya está verificado.</value></data>
+  <data name="ApiError_members_user_email_not_verified" xml:space="preserve"><value>Primero verifica tu email.</value></data>
+  <data name="ApiError_members_user_email_taken" xml:space="preserve"><value>Ya existe una cuenta con este email.</value></data>
+  <data name="ApiError_members_user_email_verification_expired" xml:space="preserve"><value>El enlace de verificación venció.</value></data>
+  <data name="ApiError_members_user_email_verification_invalid" xml:space="preserve"><value>El enlace de verificación no es válido.</value></data>
+  <data name="ApiError_members_user_inactive" xml:space="preserve"><value>Esta cuenta está desactivada.</value></data>
+  <data name="ApiError_members_user_invalid_credentials" xml:space="preserve"><value>Email o contraseña incorrectos.</value></data>
+  <data name="ApiError_members_user_not_found" xml:space="preserve"><value>No se encontró el usuario.</value></data>
+  <data name="ApiError_password_reset_already_used" xml:space="preserve"><value>Este enlace de restablecimiento ya se usó. Pide uno nuevo.</value></data>
+  <data name="ApiError_password_reset_expired" xml:space="preserve"><value>Este enlace de restablecimiento venció. Pide uno nuevo.</value></data>
+  <data name="ApiError_password_reset_not_found" xml:space="preserve"><value>Este enlace de restablecimiento no es válido.</value></data>
+  <data name="ApiError_password_reset_weak_password" xml:space="preserve"><value>La contraseña debe tener al menos 8 caracteres.</value></data>
+  <data name="ApiError_workspaces_invitation_expired" xml:space="preserve"><value>Esta invitación venció.</value></data>
+  <data name="ApiError_workspaces_invitation_not_found" xml:space="preserve"><value>No se encontró esta invitación.</value></data>
+  <data name="ApiError_ai_disabled" xml:space="preserve"><value>El administrador desactivó el asistente IA.</value></data>
+  <data name="ApiError_ai_empty_response" xml:space="preserve"><value>El proveedor de IA devolvió una respuesta vacía.</value></data>
+  <data name="ApiError_ai_endpoint_invalid" xml:space="preserve"><value>El endpoint de IA no es una URL HTTP(S) válida.</value></data>
+  <data name="ApiError_ai_invalid_response" xml:space="preserve"><value>El proveedor de IA devolvió una respuesta inválida.</value></data>
+  <data name="ApiError_attachments_not_found" xml:space="preserve"><value>No se encontró el adjunto.</value></data>
+  <data name="ApiError_automation_not_found" xml:space="preserve"><value>No se encontró la regla.</value></data>
+  <data name="ApiError_board_not_found" xml:space="preserve"><value>No se encontró el tablero.</value></data>
+  <data name="ApiError_boards_not_found" xml:space="preserve"><value>No se encontró el tablero.</value></data>
+  <data name="ApiError_boards_already_member" xml:space="preserve"><value>Esta persona ya es miembro del tablero.</value></data>
+  <data name="ApiError_boards_archived" xml:space="preserve"><value>El tablero está archivado y no se puede modificar.</value></data>
+  <data name="ApiError_boards_forbidden" xml:space="preserve"><value>No tienes permiso para hacer esto en este tablero.</value></data>
+  <data name="ApiError_boards_not_member" xml:space="preserve"><value>No eres miembro de este tablero.</value></data>
+  <data name="ApiError_boards_members_last_admin" xml:space="preserve"><value>El tablero tiene que tener al menos un administrador.</value></data>
+  <data name="ApiError_boards_members_not_found" xml:space="preserve"><value>Esta persona no es miembro del tablero.</value></data>
+  <data name="ApiError_cards_already_assigned" xml:space="preserve"><value>Esta persona ya está en la tarjeta.</value></data>
+  <data name="ApiError_cards_archived" xml:space="preserve"><value>La tarjeta está archivada y no se puede modificar.</value></data>
+  <data name="ApiError_cards_not_assigned" xml:space="preserve"><value>Esta persona no está en la tarjeta.</value></data>
+  <data name="ApiError_cards_not_found" xml:space="preserve"><value>No se encontró la tarjeta.</value></data>
+  <data name="ApiError_checklists_not_found" xml:space="preserve"><value>No se encontró la lista de verificación.</value></data>
+  <data name="ApiError_comments_forbidden" xml:space="preserve"><value>No puedes modificar este comentario.</value></data>
+  <data name="ApiError_comments_not_found" xml:space="preserve"><value>No se encontró el comentario.</value></data>
+  <data name="ApiError_email_not_configured" xml:space="preserve"><value>El correo saliente no está configurado en Configuración del sistema.</value></data>
+  <data name="ApiError_labels_not_found" xml:space="preserve"><value>No se encontró la etiqueta.</value></data>
+  <data name="ApiError_list_not_found" xml:space="preserve"><value>No se encontró la lista.</value></data>
+  <data name="ApiError_lists_not_found" xml:space="preserve"><value>No se encontró la lista.</value></data>
+  <data name="ApiError_lists_archived" xml:space="preserve"><value>La lista está archivada y no se puede modificar.</value></data>
+  <data name="ApiError_seeder_already_running" xml:space="preserve"><value>Ya hay una operación de datos de demo en curso.</value></data>
+  <data name="ApiError_setup_already_initialized" xml:space="preserve"><value>Esta instancia ya fue configurada.</value></data>
+  <data name="ApiError_users_not_found" xml:space="preserve"><value>No se encontró el usuario.</value></data>
+  <data name="ApiError_webhooks_not_found" xml:space="preserve"><value>No se encontró el webhook.</value></data>
+  <data name="ApiError_workspaces_already_member" xml:space="preserve"><value>Esta persona ya es miembro del espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_cannot_remove_owner" xml:space="preserve"><value>No se puede quitar al propietario del espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_forbidden" xml:space="preserve"><value>No tienes permiso para hacer esto en este espacio de trabajo.</value></data>
+  <data name="AuthResetPasswordBlurbLinked" xml:space="preserve"><value>Elige una contraseña nueva para tu cuenta.</value></data>
+  <data name="NavChangePassword" xml:space="preserve"><value>Cambiar contraseña</value></data>
+  <data name="McpSubscriptionsUriCount" xml:space="preserve"><value>{0} URI</value></data>
+  <data name="McpSubscriptionsSessionCount" xml:space="preserve"><value>{0} sesiones</value></data>
+  <data name="McpSubscriptionsEventCount" xml:space="preserve"><value>{0} / {1} eventos</value></data>
+  <data name="McpSubscriptionsKindSubscribed" xml:space="preserve"><value>Suscripción</value></data>
+  <data name="McpSubscriptionsKindUnsubscribed" xml:space="preserve"><value>Baja</value></data>
+  <data name="McpSubscriptionsKindBroadcast" xml:space="preserve"><value>Difusión</value></data>
+  <data name="HomeWorkspaceMembersOne" xml:space="preserve"><value>{0} miembro</value></data>
+  <data name="BoardFilterMatchesOne" xml:space="preserve"><value>{0} tarjeta coincide</value></data>
+  <data name="DashboardOpenCardsOne" xml:space="preserve"><value>{0} tarjeta abierta</value></data>
+  <data name="InboxUnreadCountOne" xml:space="preserve"><value>{0} notificación sin leer</value></data>
+  <data name="SettingsTwoFactorRecoveryCodesRemainingOne" xml:space="preserve"><value>Queda {0} código de recuperación.</value></data>
+  <data name="ListCopyDefaultName" xml:space="preserve"><value>{0} (copia)</value></data>
+  <data name="ApiError_ai_network_error" xml:space="preserve"><value>No se pudo conectar con el proveedor de IA. Revisa la configuración de IA o prueba más tarde.</value></data>
+  <data name="ApiError_ai_provider_error" xml:space="preserve"><value>El proveedor de IA devolvió un error. Prueba más tarde.</value></data>
+  <data name="ApiError_ai_response_too_large" xml:space="preserve"><value>La respuesta de la IA fue demasiado grande para usarla.</value></data>
+  <data name="ApiError_ai_timeout" xml:space="preserve"><value>El proveedor de IA tardó demasiado en responder. Prueba de nuevo.</value></data>
+  <data name="ApiError_attachments_file_name_required" xml:space="preserve"><value>Se requiere un nombre de archivo.</value></data>
+  <data name="ApiError_attachments_file_required" xml:space="preserve"><value>Selecciona un archivo para subir.</value></data>
+  <data name="ApiError_attachments_mime_blocked" xml:space="preserve"><value>Este tipo de archivo no está permitido.</value></data>
+  <data name="ApiError_attachments_mime_type_required" xml:space="preserve"><value>Se requiere el tipo de archivo.</value></data>
+  <data name="ApiError_attachments_multipart_required" xml:space="preserve"><value>La subida debe enviarse como formulario multipart.</value></data>
+  <data name="ApiError_attachments_name_invalid" xml:space="preserve"><value>El nombre del archivo es obligatorio y debe contener al menos un carácter permitido.</value></data>
+  <data name="ApiError_attachments_size_invalid" xml:space="preserve"><value>El tamaño del archivo no es válido.</value></data>
+  <data name="ApiError_attachments_storage_key_required" xml:space="preserve"><value>Se requiere una ubicación de almacenamiento para el adjunto.</value></data>
+  <data name="ApiError_attachments_too_large" xml:space="preserve"><value>El archivo supera el límite permitido.</value></data>
+  <data name="ApiError_attachments_uploader_required" xml:space="preserve"><value>Se requiere quien subió el adjunto.</value></data>
+  <data name="ApiError_auth_agent_scope_forbidden" xml:space="preserve"><value>Esta clave de agente no tiene permiso para esta acción.</value></data>
+  <data name="ApiError_auth_external_email_required" xml:space="preserve"><value>El inicio de sesión externo no proporcionó una dirección de correo.</value></data>
+  <data name="ApiError_auth_external_failed" xml:space="preserve"><value>El inicio de sesión externo falló. Inténtalo de nuevo.</value></data>
+  <data name="ApiError_auth_external_not_linked" xml:space="preserve"><value>Esta cuenta externa no está vinculada a ningún usuario.</value></data>
+  <data name="ApiError_auth_external_provider_mismatch" xml:space="preserve"><value>Esta cuenta externa está vinculada a otro proveedor de inicio de sesión.</value></data>
+  <data name="ApiError_auth_external_subject_length" xml:space="preserve"><value>El identificador de la cuenta externa es demasiado largo.</value></data>
+  <data name="ApiError_auth_external_subject_missing" xml:space="preserve"><value>El inicio de sesión externo no proporcionó un identificador de cuenta.</value></data>
+  <data name="ApiError_auth_external_subject_required" xml:space="preserve"><value>Se requiere un identificador de la cuenta externa.</value></data>
+  <data name="ApiError_auth_external_unknown_provider" xml:space="preserve"><value>Este proveedor de inicio de sesión no es compatible.</value></data>
+  <data name="ApiError_auth_invalid_token" xml:space="preserve"><value>El token de API no es válido. Revisa el token e inténtalo de nuevo.</value></data>
+  <data name="ApiError_auth_revoke_expiry_in_past" xml:space="preserve"><value>La fecha de expiración debe ser posterior a la fecha actual.</value></data>
+  <data name="ApiError_auth_revoke_jti_required" xml:space="preserve"><value>Se requiere el identificador del token.</value></data>
+  <data name="ApiError_auth_revoke_not_a_jwt" xml:space="preserve"><value>El token no es un JWT válido.</value></data>
+  <data name="ApiError_auth_revoke_reason_too_long" xml:space="preserve"><value>El motivo de la revocación es demasiado largo.</value></data>
+  <data name="ApiError_auth_token_inactive" xml:space="preserve"><value>Este token ya no está activo.</value></data>
+  <data name="ApiError_auth_totp_already_enrolled" xml:space="preserve"><value>La autenticación de dos factores ya está configurada en esta cuenta.</value></data>
+  <data name="ApiError_auth_totp_enrollment_required" xml:space="preserve"><value>Configura la autenticación de dos factores antes de usar esta acción.</value></data>
+  <data name="ApiError_auth_totp_invalid_code" xml:space="preserve"><value>El código de verificación no es válido. Inténtalo de nuevo.</value></data>
+  <data name="ApiError_auth_totp_invalid_recovery_code" xml:space="preserve"><value>El código de recuperación no es válido.</value></data>
+  <data name="ApiError_auth_totp_not_pending_enrollment" xml:space="preserve"><value>No hay una configuración de dos factores pendiente por confirmar.</value></data>
+  <data name="ApiError_auth_totp_recovery_required" xml:space="preserve"><value>Se requiere un código de recuperación.</value></data>
+  <data name="ApiError_auth_totp_secret_required" xml:space="preserve"><value>Se requiere la clave secreta de dos factores.</value></data>
+  <data name="ApiError_auth_totp_workspace_enrollment_incomplete" xml:space="preserve"><value>Tu espacio de trabajo requiere autenticación de dos factores. Termina de configurarla para continuar.</value></data>
+  <data name="ApiError_auth_user_missing" xml:space="preserve"><value>No se encontró el usuario que inició sesión.</value></data>
+  <data name="ApiError_automation_action_invalid" xml:space="preserve"><value>La acción de automatización no es válida.</value></data>
+  <data name="ApiError_automation_move_target_required" xml:space="preserve"><value>Se requiere una lista de destino para este movimiento automático.</value></data>
+  <data name="ApiError_automation_name_required" xml:space="preserve"><value>El nombre de la regla es obligatorio.</value></data>
+  <data name="ApiError_automation_name_too_long" xml:space="preserve"><value>El nombre de la regla es demasiado largo.</value></data>
+  <data name="ApiError_automation_trigger_invalid" xml:space="preserve"><value>El disparador de la automatización no es válido.</value></data>
+  <data name="ApiError_automation_trigger_list_required" xml:space="preserve"><value>Se requiere al menos un disparador para la automatización.</value></data>
+  <data name="ApiError_background_jobs_max_attempts_out_of_range" xml:space="preserve"><value>El número de intentos está fuera del rango permitido.</value></data>
+  <data name="ApiError_background_jobs_payload_too_large" xml:space="preserve"><value>Los datos de la tarea son demasiado grandes.</value></data>
+  <data name="ApiError_background_jobs_type_required" xml:space="preserve"><value>El tipo de tarea es obligatorio.</value></data>
+  <data name="ApiError_background_jobs_type_too_long" xml:space="preserve"><value>El tipo de tarea es demasiado largo.</value></data>
+  <data name="ApiError_boards_card_not_in_board" xml:space="preserve"><value>Esta tarjeta no pertenece a este tablero.</value></data>
+  <data name="ApiError_boards_color_invalid" xml:space="preserve"><value>El color del tablero no es válido.</value></data>
+  <data name="ApiError_boards_creator_required" xml:space="preserve"><value>Se requiere el creador del tablero.</value></data>
+  <data name="ApiError_boards_deleter_required" xml:space="preserve"><value>Se requiere el usuario que elimina el tablero.</value></data>
+  <data name="ApiError_boards_description_too_long" xml:space="preserve"><value>La descripción del tablero es demasiado larga.</value></data>
+  <data name="ApiError_boards_members_guest_cannot_be_admin" xml:space="preserve"><value>Los invitados no pueden ser administradores del tablero.</value></data>
+  <data name="ApiError_boards_members_invalid_role" xml:space="preserve"><value>El rol del tablero no es válido.</value></data>
+  <data name="ApiError_boards_members_not_in_workspace" xml:space="preserve"><value>Este usuario no es miembro del espacio de trabajo.</value></data>
+  <data name="ApiError_boards_name_length" xml:space="preserve"><value>El nombre del tablero no tiene una longitud válida.</value></data>
+  <data name="ApiError_boards_name_required" xml:space="preserve"><value>El nombre del tablero es obligatorio.</value></data>
+  <data name="ApiError_boards_quota_reached" xml:space="preserve"><value>Has alcanzado el límite de tableros de este espacio de trabajo.</value></data>
+  <data name="ApiError_boards_visibility_invalid" xml:space="preserve"><value>La visibilidad del tablero no es válida.</value></data>
+  <data name="ApiError_broadcast_board_unresolved" xml:space="preserve"><value>No se pudo determinar el tablero de esta difusión.</value></data>
+  <data name="ApiError_broadcast_body_required" xml:space="preserve"><value>El cuerpo de la difusión es obligatorio.</value></data>
+  <data name="ApiError_broadcast_invalid_json" xml:space="preserve"><value>El cuerpo de la solicitud no es JSON válido.</value></data>
+  <data name="ApiError_broadcast_method_required" xml:space="preserve"><value>El método de difusión es obligatorio.</value></data>
+  <data name="ApiError_broadcast_method_unknown" xml:space="preserve"><value>El método de difusión no es compatible.</value></data>
+  <data name="ApiError_broadcast_payload_invalid" xml:space="preserve"><value>El contenido de la difusión no es válido.</value></data>
+  <data name="ApiError_broadcast_payload_too_large" xml:space="preserve"><value>El contenido de la difusión es demasiado grande.</value></data>
+  <data name="ApiError_broadcast_unavailable" xml:space="preserve"><value>La difusión no está disponible en este momento. Inténtalo más tarde.</value></data>
+  <data name="ApiError_calendar_invalid_range" xml:space="preserve"><value>La fecha de inicio debe ser anterior o igual a la fecha de fin.</value></data>
+  <data name="ApiError_card_aging_stale_after_days_out_of_range" xml:space="preserve"><value>El número de días para considerar inactiva una tarjeta está fuera del rango permitido.</value></data>
+  <data name="ApiError_card_mirror_same_card" xml:space="preserve"><value>Una tarjeta no puede reflejarse a sí misma.</value></data>
+  <data name="ApiError_cards_aging_mode_invalid" xml:space="preserve"><value>El modo de antigüedad de la tarjeta no es válido.</value></data>
+  <data name="ApiError_cards_assignee_not_found" xml:space="preserve"><value>No se encontró a la persona asignada.</value></data>
+  <data name="ApiError_cards_copy_to_archived_list" xml:space="preserve"><value>No se pueden copiar tarjetas a una lista archivada.</value></data>
+  <data name="ApiError_cards_cover_invalid" xml:space="preserve"><value>La portada de la tarjeta no es válida.</value></data>
+  <data name="ApiError_cards_creator_required" xml:space="preserve"><value>Se requiere el creador de la tarjeta.</value></data>
+  <data name="ApiError_cards_description_too_long" xml:space="preserve"><value>La descripción de la tarjeta es demasiado larga.</value></data>
+  <data name="ApiError_cards_invalid_copy" xml:space="preserve"><value>Esta tarjeta no se puede copiar.</value></data>
+  <data name="ApiError_cards_invalid_move" xml:space="preserve"><value>Esta tarjeta no se puede mover allí.</value></data>
+  <data name="ApiError_card_snooze_not_found" xml:space="preserve"><value>Esta tarjeta no está pospuesta.</value></data>
+  <data name="ApiError_card_snooze_until_in_past" xml:space="preserve"><value>La hora para posponer debe ser posterior a la actual.</value></data>
+  <data name="ApiError_cards_nothing_to_update" xml:space="preserve"><value>Indica al menos un cambio para actualizar la tarjeta.</value></data>
+  <data name="ApiError_cards_title_length" xml:space="preserve"><value>El título de la tarjeta no tiene una longitud válida.</value></data>
+  <data name="ApiError_cards_title_required" xml:space="preserve"><value>El título de la tarjeta es obligatorio.</value></data>
+  <data name="ApiError_checklist_items_not_found" xml:space="preserve"><value>No se encontró el elemento de la checklist.</value></data>
+  <data name="ApiError_checklists_creator_required" xml:space="preserve"><value>Se requiere el creador de la checklist.</value></data>
+  <data name="ApiError_checklists_item_not_found" xml:space="preserve"><value>No se encontró el elemento de la checklist.</value></data>
+  <data name="ApiError_checklists_item_text_too_long" xml:space="preserve"><value>El texto del elemento de la checklist es demasiado largo.</value></data>
+  <data name="ApiError_checklists_title_length" xml:space="preserve"><value>El título de la checklist no tiene una longitud válida.</value></data>
+  <data name="ApiError_checklists_title_required" xml:space="preserve"><value>El título de la checklist es obligatorio.</value></data>
+  <data name="ApiError_comments_author_required" xml:space="preserve"><value>Se requiere el autor del comentario.</value></data>
+  <data name="ApiError_comments_body_length" xml:space="preserve"><value>El comentario no tiene una longitud válida.</value></data>
+  <data name="ApiError_comments_body_required" xml:space="preserve"><value>El texto del comentario es obligatorio.</value></data>
+  <data name="ApiError_comments_empty" xml:space="preserve"><value>Se requiere al menos un comentario.</value></data>
+  <data name="ApiError_common_color_invalid" xml:space="preserve"><value>El color no es válido.</value></data>
+  <data name="ApiError_common_color_required" xml:space="preserve"><value>Se requiere un color.</value></data>
+  <data name="ApiError_custom_fields_dropdown_option_blank" xml:space="preserve"><value>Las opciones del menú desplegable no pueden estar vacías.</value></data>
+  <data name="ApiError_custom_fields_dropdown_options_duplicate" xml:space="preserve"><value>Las opciones del menú desplegable deben ser únicas.</value></data>
+  <data name="ApiError_custom_fields_dropdown_options_required" xml:space="preserve"><value>Un campo desplegable necesita al menos una opción.</value></data>
+  <data name="ApiError_custom_fields_dropdown_value_unknown" xml:space="preserve"><value>El valor seleccionado no es una de las opciones del campo.</value></data>
+  <data name="ApiError_custom_fields_kind_unknown" xml:space="preserve"><value>Este tipo de campo personalizado no es compatible.</value></data>
+  <data name="ApiError_custom_fields_name_required" xml:space="preserve"><value>El nombre del campo es obligatorio.</value></data>
+  <data name="ApiError_custom_fields_name_too_long" xml:space="preserve"><value>El nombre del campo es demasiado largo.</value></data>
+  <data name="ApiError_custom_fields_not_found" xml:space="preserve"><value>No se encontró el campo personalizado.</value></data>
+  <data name="ApiError_custom_fields_text_too_long" xml:space="preserve"><value>El texto es demasiado largo.</value></data>
+  <data name="ApiError_custom_fields_value_not_bool" xml:space="preserve"><value>El valor de la casilla debe ser verdadero o falso.</value></data>
+  <data name="ApiError_custom_fields_value_not_date" xml:space="preserve"><value>La fecha no es válida.</value></data>
+  <data name="ApiError_custom_fields_value_not_dropdown" xml:space="preserve"><value>El valor del menú desplegable no es válido.</value></data>
+  <data name="ApiError_custom_fields_value_not_iso8601" xml:space="preserve"><value>La fecha debe usar el formato ISO 8601.</value></data>
+  <data name="ApiError_custom_fields_value_not_number" xml:space="preserve"><value>El número no es válido.</value></data>
+  <data name="ApiError_custom_fields_value_not_text" xml:space="preserve"><value>El texto no es válido.</value></data>
+  <data name="ApiError_dashboards_configuration_invalid_json" xml:space="preserve"><value>La configuración del panel no es JSON válido.</value></data>
+  <data name="ApiError_dashboards_configuration_not_object" xml:space="preserve"><value>La configuración del panel debe ser un objeto.</value></data>
+  <data name="ApiError_dashboards_kind_invalid" xml:space="preserve"><value>El tipo de panel no es válido.</value></data>
+  <data name="ApiError_dashboards_title_required" xml:space="preserve"><value>El título de la tarjeta del panel es obligatorio.</value></data>
+  <data name="ApiError_dashcards_config_too_large" xml:space="preserve"><value>La configuración de la tarjeta del panel es demasiado grande.</value></data>
+  <data name="ApiError_dashcards_not_found" xml:space="preserve"><value>No se encontró la tarjeta del panel.</value></data>
+  <data name="ApiError_email_send_failed" xml:space="preserve"><value>No se pudo enviar el correo. Inténtalo más tarde.</value></data>
+  <data name="ApiError_extension_already_disabled" xml:space="preserve"><value>Esta extensión ya está desactivada.</value></data>
+  <data name="ApiError_extension_config_not_json" xml:space="preserve"><value>La configuración de la extensión no es JSON válido.</value></data>
+  <data name="ApiError_extension_config_too_large" xml:space="preserve"><value>La configuración de la extensión es demasiado grande.</value></data>
+  <data name="ApiError_extension_not_found" xml:space="preserve"><value>No se encontró la extensión.</value></data>
+  <data name="ApiError_extensions_kind_invalid" xml:space="preserve"><value>El tipo de extensión no es válido.</value></data>
+  <data name="ApiError_extensions_not_found" xml:space="preserve"><value>No se encontró la extensión.</value></data>
+  <data name="ApiError_extension_unknown_kind" xml:space="preserve"><value>Este tipo de extensión no es compatible.</value></data>
+  <data name="ApiError_github_create_empty" xml:space="preserve"><value>GitHub devolvió una respuesta vacía al crear el elemento.</value></data>
+  <data name="ApiError_github_link_not_found" xml:space="preserve"><value>No se encontró el vínculo con el repositorio de GitHub.</value></data>
+  <data name="ApiError_github_pr_number_invalid" xml:space="preserve"><value>El número de la solicitud de cambios debe ser mayor que cero.</value></data>
+  <data name="ApiError_github_repo_malformed" xml:space="preserve"><value>El nombre del repositorio de GitHub no es válido. Usa el formato propietario/nombre.</value></data>
+  <data name="ApiError_github_repo_not_linked" xml:space="preserve"><value>Este repositorio no está vinculado al tablero.</value></data>
+  <data name="ApiError_github_repo_required" xml:space="preserve"><value>El nombre del repositorio de GitHub es obligatorio.</value></data>
+  <data name="ApiError_github_repo_too_long" xml:space="preserve"><value>El nombre del repositorio de GitHub es demasiado largo.</value></data>
+  <data name="ApiError_github_response_invalid" xml:space="preserve"><value>GitHub devolvió una respuesta no válida.</value></data>
+  <data name="ApiError_github_token_missing" xml:space="preserve"><value>No hay un token de GitHub configurado. Conecta GitHub e inténtalo de nuevo.</value></data>
+  <data name="ApiError_github_transport_error" xml:space="preserve"><value>La solicitud a GitHub falló. Inténtalo más tarde.</value></data>
+  <data name="ApiError_google_calendar_email_missing" xml:space="preserve"><value>Google no devolvió una dirección de correo para esta cuenta.</value></data>
+  <data name="ApiError_google_calendar_email_required" xml:space="preserve"><value>Se requiere una dirección de correo para la conexión con Google Calendar.</value></data>
+  <data name="ApiError_google_calendar_event_id_missing" xml:space="preserve"><value>Google Calendar no devolvió un identificador de evento.</value></data>
+  <data name="ApiError_google_calendar_invalid_response" xml:space="preserve"><value>Google Calendar devolvió una respuesta no válida.</value></data>
+  <data name="ApiError_google_calendar_missing_code" xml:space="preserve"><value>A la respuesta de Google le falta el código de autorización. Intenta conectar de nuevo.</value></data>
+  <data name="ApiError_google_calendar_missing_state" xml:space="preserve"><value>A la respuesta de Google le falta el estado de la sesión. Intenta conectar de nuevo.</value></data>
+  <data name="ApiError_google_calendar_not_configured" xml:space="preserve"><value>Google Calendar no está configurado en este servidor.</value></data>
+  <data name="ApiError_google_calendar_not_connected" xml:space="preserve"><value>Google Calendar no está conectado en esta cuenta.</value></data>
+  <data name="ApiError_google_calendar_refresh_token_missing" xml:space="preserve"><value>Google no proporcionó un token de actualización. Vuelve a conectar Google Calendar y aprueba el acceso.</value></data>
+  <data name="ApiError_google_calendar_refresh_token_required" xml:space="preserve"><value>Se requiere un token de actualización para la conexión con Google Calendar.</value></data>
+  <data name="ApiError_google_calendar_response_too_large" xml:space="preserve"><value>La respuesta de Google Calendar es demasiado grande.</value></data>
+  <data name="ApiError_google_calendar_state_invalid" xml:space="preserve"><value>El estado del inicio de sesión con Google no es válido. Intenta conectar de nuevo.</value></data>
+  <data name="ApiError_google_calendar_token_exchange_failed" xml:space="preserve"><value>Google Calendar no pudo completar el inicio de sesión. Inténtalo de nuevo.</value></data>
+  <data name="ApiError_google_calendar_user_required" xml:space="preserve"><value>Se requiere un usuario para la conexión con Google Calendar.</value></data>
+  <data name="ApiError_google_calendar_workspace_required" xml:space="preserve"><value>Se requiere un espacio de trabajo para la conexión con Google Calendar.</value></data>
+  <data name="ApiError_idempotency_key_already_completed" xml:space="preserve"><value>Esta solicitud ya se completó.</value></data>
+  <data name="ApiError_idempotency_key_hash_invalid" xml:space="preserve"><value>La clave de idempotencia no es válida.</value></data>
+  <data name="ApiError_idempotency_key_length" xml:space="preserve"><value>La clave de idempotencia no tiene una longitud válida.</value></data>
+  <data name="ApiError_idempotency_key_required" xml:space="preserve"><value>Se requiere una clave de idempotencia.</value></data>
+  <data name="ApiError_idempotency_key_response_required" xml:space="preserve"><value>Se requiere una respuesta guardada para esta clave de idempotencia.</value></data>
+  <data name="ApiError_idempotency_key_status_invalid" xml:space="preserve"><value>El estado de la solicitud no es válido.</value></data>
+  <data name="ApiError_imports_empty_archive" xml:space="preserve"><value>El archivo de importación está vacío.</value></data>
+  <data name="ApiError_imports_invalid_content_type" xml:space="preserve"><value>La importación debe enviarse en un tipo de archivo compatible.</value></data>
+  <data name="ApiError_imports_invalid_json" xml:space="preserve"><value>El archivo de importación no es JSON válido.</value></data>
+  <data name="ApiError_imports_invalid_workspace" xml:space="preserve"><value>El espacio de trabajo de esta importación no es válido.</value></data>
+  <data name="ApiError_imports_no_file" xml:space="preserve"><value>Selecciona un archivo para importar.</value></data>
+  <data name="ApiError_imports_payload_too_large" xml:space="preserve"><value>El archivo de importación es demasiado grande.</value></data>
+  <data name="ApiError_imports_workspace_not_found" xml:space="preserve"><value>No se encontró el espacio de trabajo de esta importación.</value></data>
+  <data name="ApiError_inbound_email_address_malformed" xml:space="preserve"><value>La dirección de correo entrante no es válida.</value></data>
+  <data name="ApiError_inbound_email_address_required" xml:space="preserve"><value>Se requiere una dirección de correo entrante.</value></data>
+  <data name="ApiError_inbound_email_address_too_long" xml:space="preserve"><value>La dirección de correo entrante es demasiado larga.</value></data>
+  <data name="ApiError_inbound_email_body_empty" xml:space="preserve"><value>El cuerpo del correo está vacío.</value></data>
+  <data name="ApiError_inbound_email_body_required" xml:space="preserve"><value>El cuerpo del correo es obligatorio.</value></data>
+  <data name="ApiError_inbound_email_label_required" xml:space="preserve"><value>La etiqueta es obligatoria.</value></data>
+  <data name="ApiError_inbound_email_label_too_long" xml:space="preserve"><value>La etiqueta es demasiado larga.</value></data>
+  <data name="ApiError_inbound_email_not_found" xml:space="preserve"><value>No se encontró la dirección de correo entrante.</value></data>
+  <data name="ApiError_inbound_email_not_registered" xml:space="preserve"><value>Esta dirección de correo entrante no está registrada.</value></data>
+  <data name="ApiError_inbound_email_payload_too_large" xml:space="preserve"><value>El correo es demasiado grande para procesarlo.</value></data>
+  <data name="ApiError_inbound_email_recipient_missing" xml:space="preserve"><value>El correo no incluye una dirección de destinatario.</value></data>
+  <data name="ApiError_inbound_email_target_list_workspace_mismatch" xml:space="preserve"><value>La lista de destino no pertenece a este espacio de trabajo.</value></data>
+  <data name="ApiError_inbound_email_unavailable" xml:space="preserve"><value>El correo entrante no está disponible en este momento. Inténtalo más tarde.</value></data>
+  <data name="ApiError_inbound_email_unrecognised" xml:space="preserve"><value>No se reconoció la dirección de correo.</value></data>
+  <data name="ApiError_integrations_email_invalid_address" xml:space="preserve"><value>La dirección de correo no es válida.</value></data>
+  <data name="ApiError_integrations_github_board_required" xml:space="preserve"><value>Se requiere un tablero para conectar GitHub.</value></data>
+  <data name="ApiError_labels_creator_required" xml:space="preserve"><value>Se requiere el creador de la etiqueta.</value></data>
+  <data name="ApiError_labels_name_length" xml:space="preserve"><value>El nombre de la etiqueta no tiene una longitud válida.</value></data>
+  <data name="ApiError_labels_name_required" xml:space="preserve"><value>El nombre de la etiqueta es obligatorio.</value></data>
+  <data name="ApiError_labels_wrong_board" xml:space="preserve"><value>Esta etiqueta pertenece a otro tablero.</value></data>
+  <data name="ApiError_lists_creator_required" xml:space="preserve"><value>Se requiere el creador de la lista.</value></data>
+  <data name="ApiError_lists_hard_limit_below_soft_limit" xml:space="preserve"><value>El límite máximo no puede ser menor que el límite recomendado.</value></data>
+  <data name="ApiError_lists_invalid_limit" xml:space="preserve"><value>El límite de la lista no es válido.</value></data>
+  <data name="ApiError_lists_name_length" xml:space="preserve"><value>El nombre de la lista no tiene una longitud válida.</value></data>
+  <data name="ApiError_lists_name_required" xml:space="preserve"><value>El nombre de la lista es obligatorio.</value></data>
+  <data name="ApiError_mcp_disabled" xml:space="preserve"><value>El servidor MCP está desactivado.</value></data>
+  <data name="ApiError_mcp_idempotency_key_invalid" xml:space="preserve"><value>La clave de idempotencia de esta solicitud MCP no es válida.</value></data>
+  <data name="ApiError_mcp_scope_forbidden" xml:space="preserve"><value>Esta clave no tiene el alcance necesario para esta herramienta.</value></data>
+  <data name="ApiError_mcp_scope_unclassified" xml:space="preserve"><value>Esta herramienta no tiene configurado un alcance de permisos.</value></data>
+  <data name="ApiError_mcp_subscription_forbidden" xml:space="preserve"><value>No tienes acceso a esta suscripción.</value></data>
+  <data name="ApiError_mcp_subscription_resource_invalid" xml:space="preserve"><value>El recurso de la suscripción no es válido.</value></data>
+  <data name="ApiError_mcp_subscriptions_unavailable" xml:space="preserve"><value>Las suscripciones de MCP no están disponibles en este momento.</value></data>
+  <data name="ApiError_members_display_name_length" xml:space="preserve"><value>El nombre para mostrar no tiene una longitud válida.</value></data>
+  <data name="ApiError_members_display_name_required" xml:space="preserve"><value>El nombre para mostrar es obligatorio.</value></data>
+  <data name="ApiError_members_email_invalid" xml:space="preserve"><value>La dirección de correo no es válida.</value></data>
+  <data name="ApiError_members_email_required" xml:space="preserve"><value>El correo electrónico es obligatorio.</value></data>
+  <data name="ApiError_members_email_too_long" xml:space="preserve"><value>La dirección de correo es demasiado larga.</value></data>
+  <data name="ApiError_members_password_empty" xml:space="preserve"><value>La contraseña es obligatoria.</value></data>
+  <data name="ApiError_members_user_id_required" xml:space="preserve"><value>Se requiere el identificador del usuario.</value></data>
+  <data name="ApiError_members_user_invalid_password" xml:space="preserve"><value>La contraseña no cumple con los requisitos.</value></data>
+  <data name="ApiError_members_user_preferences_already_exists" xml:space="preserve"><value>Las preferencias de este usuario ya existen.</value></data>
+  <data name="ApiError_members_user_preferences_invalid_mode" xml:space="preserve"><value>El modo de visualización no es válido.</value></data>
+  <data name="ApiError_members_user_preferences_invalid_theme_name" xml:space="preserve"><value>El nombre del tema no es válido.</value></data>
+  <data name="ApiError_members_user_preferences_not_found" xml:space="preserve"><value>No se encontraron las preferencias del usuario.</value></data>
+  <data name="ApiError_members_user_preferences_theme_required" xml:space="preserve"><value>Se requiere un tema.</value></data>
+  <data name="ApiError_members_user_preferences_user_required" xml:space="preserve"><value>Se requiere un usuario para estas preferencias.</value></data>
+  <data name="ApiError_notifications_forbidden" xml:space="preserve"><value>No puedes modificar esta notificación.</value></data>
+  <data name="ApiError_notifications_not_found" xml:space="preserve"><value>No se encontró la notificación.</value></data>
+  <data name="ApiError_oauth_app_revoked" xml:space="preserve"><value>Esta aplicación OAuth fue revocada.</value></data>
+  <data name="ApiError_oauth_client_id_required" xml:space="preserve"><value>Se requiere el identificador del cliente.</value></data>
+  <data name="ApiError_oauth_client_secret_prefix_required" xml:space="preserve"><value>Se requiere el prefijo de la clave secreta del cliente.</value></data>
+  <data name="ApiError_oauth_client_secret_required" xml:space="preserve"><value>Se requiere la clave secreta del cliente.</value></data>
+  <data name="ApiError_oauth_code_already_consumed" xml:space="preserve"><value>Este código de autorización ya se utilizó.</value></data>
+  <data name="ApiError_oauth_code_already_used" xml:space="preserve"><value>Este código de autorización ya se utilizó.</value></data>
+  <data name="ApiError_oauth_code_expired" xml:space="preserve"><value>El código de autorización expiró.</value></data>
+  <data name="ApiError_oauth_invalid_client_secret" xml:space="preserve"><value>La clave secreta del cliente no es válida.</value></data>
+  <data name="ApiError_oauth_invalid_scope" xml:space="preserve"><value>El alcance de permisos solicitado no es válido.</value></data>
+  <data name="ApiError_oauth_name_required" xml:space="preserve"><value>El nombre de la aplicación es obligatorio.</value></data>
+  <data name="ApiError_oauth_not_owner" xml:space="preserve"><value>Solo el propietario de la aplicación puede hacer esto.</value></data>
+  <data name="ApiError_oauth_owner_required" xml:space="preserve"><value>Se requiere un propietario para la aplicación.</value></data>
+  <data name="ApiError_oauth_redirect_uri_invalid" xml:space="preserve"><value>La URI de redirección no es válida.</value></data>
+  <data name="ApiError_oauth_redirect_uri_mismatch" xml:space="preserve"><value>La URI de redirección no coincide con la registrada para esta aplicación.</value></data>
+  <data name="ApiError_oauth_redirect_uri_required" xml:space="preserve"><value>Se requiere al menos una URI de redirección.</value></data>
+  <data name="ApiError_oauth_scope_not_granted" xml:space="preserve"><value>Este alcance de permisos no fue concedido a la aplicación.</value></data>
+  <data name="ApiError_oauth_token_expired" xml:space="preserve"><value>El token de acceso expiró.</value></data>
+  <data name="ApiError_oauth_token_revoked" xml:space="preserve"><value>El token de acceso fue revocado.</value></data>
+  <data name="ApiError_password_reset_email_required" xml:space="preserve"><value>El correo electrónico es obligatorio.</value></data>
+  <data name="ApiError_password_reset_invalid_lifetime" xml:space="preserve"><value>La duración del enlace de restablecimiento no es válida.</value></data>
+  <data name="ApiError_password_reset_token_required" xml:space="preserve"><value>Se requiere el token de restablecimiento.</value></data>
+  <data name="ApiError_recurrence_creator_required" xml:space="preserve"><value>Se requiere el creador de la recurrencia.</value></data>
+  <data name="ApiError_recurrence_interval_invalid" xml:space="preserve"><value>El intervalo de recurrencia no es válido.</value></data>
+  <data name="ApiError_recurrence_interval_too_long" xml:space="preserve"><value>El intervalo de recurrencia es demasiado largo.</value></data>
+  <data name="ApiError_recurrence_not_found" xml:space="preserve"><value>No se encontró la regla de recurrencia.</value></data>
+  <data name="ApiError_saml_acs_failed" xml:space="preserve"><value>No se pudo completar el inicio de sesión único. Inténtalo de nuevo o contacta a tu administrador.</value></data>
+  <data name="ApiError_saml_display_name_required" xml:space="preserve"><value>El nombre para mostrar es obligatorio.</value></data>
+  <data name="ApiError_saml_handler_error" xml:space="preserve"><value>El inicio de sesión único falló. Inténtalo de nuevo.</value></data>
+  <data name="ApiError_saml_idp_entity_id_required" xml:space="preserve"><value>Se requiere el identificador de entidad del proveedor de identidad.</value></data>
+  <data name="ApiError_saml_idp_metadata_required" xml:space="preserve"><value>Se requieren los metadatos del proveedor de identidad.</value></data>
+  <data name="ApiError_saml_idp_metadata_url_invalid" xml:space="preserve"><value>La URL de los metadatos del proveedor de identidad no es válida.</value></data>
+  <data name="ApiError_saml_no_name_id" xml:space="preserve"><value>El proveedor de identidad no devolvió un identificador de usuario.</value></data>
+  <data name="ApiError_saml_no_principal" xml:space="preserve"><value>El inicio de sesión único no devolvió un usuario.</value></data>
+  <data name="ApiError_saml_not_configured" xml:space="preserve"><value>El inicio de sesión único no está configurado en este espacio de trabajo.</value></data>
+  <data name="ApiError_saml_not_owner" xml:space="preserve"><value>Solo el propietario del espacio de trabajo puede cambiar la configuración del inicio de sesión único.</value></data>
+  <data name="ApiError_saml_signin_no_location" xml:space="preserve"><value>El proveedor de identidad no devolvió una ubicación de inicio de sesión. Inténtalo de nuevo.</value></data>
+  <data name="ApiError_saml_slug_required" xml:space="preserve"><value>Se requiere un identificador para la URL.</value></data>
+  <data name="ApiError_saml_slug_taken" xml:space="preserve"><value>Este identificador de URL ya lo usa otro espacio de trabajo. Elige otro.</value></data>
+  <data name="ApiError_saml_sp_entity_id_required" xml:space="preserve"><value>Se requiere el identificador de entidad del proveedor de servicio.</value></data>
+  <data name="ApiError_saml_unknown_action" xml:space="preserve"><value>Esta acción de inicio de sesión único no se reconoce.</value></data>
+  <data name="ApiError_saml_workspace_not_found" xml:space="preserve"><value>No se encontró el espacio de trabajo de esta configuración de inicio de sesión único.</value></data>
+  <data name="ApiError_scim_group_not_found" xml:space="preserve"><value>No se encontró el grupo.</value></data>
+  <data name="ApiError_scim_invalid_path" xml:space="preserve"><value>La ruta del atributo no es compatible.</value></data>
+  <data name="ApiError_scim_invalid_syntax" xml:space="preserve"><value>La solicitud de aprovisionamiento no es válida.</value></data>
+  <data name="ApiError_scim_invalid_value" xml:space="preserve"><value>El valor de la solicitud de aprovisionamiento no es válido.</value></data>
+  <data name="ApiError_scim_mutability" xml:space="preserve"><value>Este atributo no se puede modificar.</value></data>
+  <data name="ApiError_scim_no_target" xml:space="preserve"><value>Esta operación necesita un atributo de destino.</value></data>
+  <data name="ApiError_scim_owner_required" xml:space="preserve"><value>Solo el propietario del espacio de trabajo puede gestionar los tokens SCIM.</value></data>
+  <data name="ApiError_scim_token_not_found" xml:space="preserve"><value>No se encontró el token SCIM.</value></data>
+  <data name="ApiError_scim_user_name_required" xml:space="preserve"><value>El nombre de usuario es obligatorio.</value></data>
+  <data name="ApiError_scim_workspace_not_found" xml:space="preserve"><value>No se encontró el espacio de trabajo.</value></data>
+  <data name="ApiError_search_kind_invalid" xml:space="preserve"><value>El tipo de búsqueda no es válido.</value></data>
+  <data name="ApiError_search_query_too_long" xml:space="preserve"><value>La búsqueda es demasiado larga.</value></data>
+  <data name="ApiError_security_api_token_already_revoked" xml:space="preserve"><value>Este token de API ya fue revocado.</value></data>
+  <data name="ApiError_security_api_token_burst_size_invalid" xml:space="preserve"><value>El tamaño de ráfaga no es válido.</value></data>
+  <data name="ApiError_security_api_token_expires_in_past" xml:space="preserve"><value>La fecha de expiración debe ser posterior a la actual.</value></data>
+  <data name="ApiError_security_api_token_hash_required" xml:space="preserve"><value>Se requiere el hash del token.</value></data>
+  <data name="ApiError_security_api_token_name_length" xml:space="preserve"><value>El nombre del token no tiene una longitud válida.</value></data>
+  <data name="ApiError_security_api_token_name_required" xml:space="preserve"><value>El nombre del token es obligatorio.</value></data>
+  <data name="ApiError_security_api_token_not_found" xml:space="preserve"><value>No se encontró el token de API.</value></data>
+  <data name="ApiError_security_api_token_prefix_invalid" xml:space="preserve"><value>El prefijo del token no es válido.</value></data>
+  <data name="ApiError_security_api_token_rate_limit_invalid" xml:space="preserve"><value>El límite de solicitudes no es válido.</value></data>
+  <data name="ApiError_security_api_token_revoker_required" xml:space="preserve"><value>Se requiere el usuario que revoca el token.</value></data>
+  <data name="ApiError_security_api_token_scopes_required" xml:space="preserve"><value>El token necesita al menos un alcance de permisos.</value></data>
+  <data name="ApiError_security_api_token_unknown_scope" xml:space="preserve"><value>Uno de los alcances de permisos no se reconoce.</value></data>
+  <data name="ApiError_seeder_disabled" xml:space="preserve"><value>El seeder está desactivado en este servidor.</value></data>
+  <data name="ApiError_settings_invalid" xml:space="preserve"><value>Algunos ajustes del sistema no son válidos.</value></data>
+  <data name="ApiError_slack_api_error" xml:space="preserve"><value>Slack devolvió un error. Inténtalo más tarde.</value></data>
+  <data name="ApiError_slack_board_workspace_mismatch" xml:space="preserve"><value>Este tablero no pertenece al espacio de trabajo de Slack.</value></data>
+  <data name="ApiError_slack_bot_token_invalid" xml:space="preserve"><value>El token del bot de Slack no es válido.</value></data>
+  <data name="ApiError_slack_bot_token_protected_invalid" xml:space="preserve"><value>No se pudo leer el token del bot de Slack guardado. Vuelve a ingresarlo.</value></data>
+  <data name="ApiError_slack_bot_token_required" xml:space="preserve"><value>El token del bot de Slack es obligatorio.</value></data>
+  <data name="ApiError_slack_channel_id_required" xml:space="preserve"><value>El identificador del canal de Slack es obligatorio.</value></data>
+  <data name="ApiError_slack_channel_id_too_long" xml:space="preserve"><value>El identificador del canal de Slack es demasiado largo.</value></data>
+  <data name="ApiError_slack_channel_name_required" xml:space="preserve"><value>El nombre del canal de Slack es obligatorio.</value></data>
+  <data name="ApiError_slack_channel_name_too_long" xml:space="preserve"><value>El nombre del canal de Slack es demasiado largo.</value></data>
+  <data name="ApiError_slack_channel_not_found" xml:space="preserve"><value>No se encontró el vínculo con el canal de Slack.</value></data>
+  <data name="ApiError_slack_response_empty" xml:space="preserve"><value>Slack devolvió una respuesta vacía.</value></data>
+  <data name="ApiError_slack_response_invalid" xml:space="preserve"><value>Slack devolvió una respuesta no válida.</value></data>
+  <data name="ApiError_slack_team_id_required" xml:space="preserve"><value>El identificador del espacio de trabajo de Slack es obligatorio.</value></data>
+  <data name="ApiError_slack_team_id_too_long" xml:space="preserve"><value>El identificador del espacio de trabajo de Slack es demasiado largo.</value></data>
+  <data name="ApiError_slack_team_name_required" xml:space="preserve"><value>El nombre del espacio de trabajo de Slack es obligatorio.</value></data>
+  <data name="ApiError_slack_team_name_too_long" xml:space="preserve"><value>El nombre del espacio de trabajo de Slack es demasiado largo.</value></data>
+  <data name="ApiError_slack_transport_error" xml:space="preserve"><value>La solicitud a Slack falló. Inténtalo más tarde.</value></data>
+  <data name="ApiError_slack_workspace_not_found" xml:space="preserve"><value>No se encontró la conexión con el espacio de trabajo de Slack.</value></data>
+  <data name="ApiError_slack_workspace_required" xml:space="preserve"><value>Se requiere un espacio de trabajo de Slack.</value></data>
+  <data name="ApiError_translations_culture_required" xml:space="preserve"><value>Se requiere un idioma.</value></data>
+  <data name="ApiError_translations_culture_unsupported" xml:space="preserve"><value>Este idioma no es compatible.</value></data>
+  <data name="ApiError_users_deleted" xml:space="preserve"><value>Este usuario fue eliminado.</value></data>
+  <data name="ApiError_users_last_admin" xml:space="preserve"><value>No se puede quitar ni desactivar al último administrador.</value></data>
+  <data name="ApiError_users_owns_workspaces" xml:space="preserve"><value>Este usuario es propietario de uno o más espacios de trabajo y no se puede eliminar. Transfiere primero la propiedad.</value></data>
+  <data name="ApiError_users_self_deactivation" xml:space="preserve"><value>No puedes desactivar tu propia cuenta.</value></data>
+  <data name="ApiError_votes_user_required" xml:space="preserve"><value>Se requiere el usuario que vota.</value></data>
+  <data name="ApiError_webhooks_delivery_required" xml:space="preserve"><value>Se requiere una entrega.</value></data>
+  <data name="ApiError_webhooks_endpoint_required" xml:space="preserve"><value>Se requiere un endpoint.</value></data>
+  <data name="ApiError_webhooks_events_required" xml:space="preserve"><value>Se requiere al menos un tipo de evento.</value></data>
+  <data name="ApiError_webhooks_event_type_required" xml:space="preserve"><value>El tipo de evento es obligatorio.</value></data>
+  <data name="ApiError_webhooks_event_unknown" xml:space="preserve"><value>Uno de los tipos de evento no se reconoce.</value></data>
+  <data name="ApiError_webhooks_payload_required" xml:space="preserve"><value>El contenido del webhook es obligatorio.</value></data>
+  <data name="ApiError_webhooks_payload_too_large" xml:space="preserve"><value>El contenido del webhook es demasiado grande.</value></data>
+  <data name="ApiError_webhooks_secret_protected_invalid" xml:space="preserve"><value>No se pudo leer el secreto del webhook guardado. Vuelve a ingresarlo.</value></data>
+  <data name="ApiError_webhooks_secret_required" xml:space="preserve"><value>Se requiere un secreto para el webhook.</value></data>
+  <data name="ApiError_webhooks_secret_too_short" xml:space="preserve"><value>El secreto del webhook es demasiado corto.</value></data>
+  <data name="ApiError_webhooks_url_host_internal" xml:space="preserve"><value>La URL del webhook no puede apuntar a una dirección interna.</value></data>
+  <data name="ApiError_webhooks_url_host_required" xml:space="preserve"><value>La URL del webhook debe incluir un nombre de host.</value></data>
+  <data name="ApiError_webhooks_url_host_unresolvable" xml:space="preserve"><value>No se pudo resolver el host de la URL del webhook.</value></data>
+  <data name="ApiError_webhooks_url_internal" xml:space="preserve"><value>La URL del webhook no puede apuntar a una dirección interna.</value></data>
+  <data name="ApiError_webhooks_url_invalid" xml:space="preserve"><value>La URL del webhook debe ser una URL http o https absoluta.</value></data>
+  <data name="ApiError_webhooks_url_required" xml:space="preserve"><value>La URL del webhook es obligatoria.</value></data>
+  <data name="ApiError_webhooks_url_too_long" xml:space="preserve"><value>La URL del webhook es demasiado larga.</value></data>
+  <data name="ApiError_workspaces_guest_forbidden" xml:space="preserve"><value>Los invitados no pueden realizar esta acción en el espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_guest_last_board_admin" xml:space="preserve"><value>Un invitado no puede ser el último administrador de un tablero.</value></data>
+  <data name="ApiError_workspaces_invitation_already_accepted" xml:space="preserve"><value>Esta invitación ya fue aceptada.</value></data>
+  <data name="ApiError_workspaces_invitation_already_revoked" xml:space="preserve"><value>Esta invitación ya fue revocada.</value></data>
+  <data name="ApiError_workspaces_invitation_board_role_without_board" xml:space="preserve"><value>Un rol de tablero necesita un tablero asignado.</value></data>
+  <data name="ApiError_workspaces_invitation_email_invalid" xml:space="preserve"><value>La dirección de correo de la invitación no es válida.</value></data>
+  <data name="ApiError_workspaces_invitation_email_mismatch" xml:space="preserve"><value>Esta invitación se envió a otra dirección de correo.</value></data>
+  <data name="ApiError_workspaces_invitation_email_required" xml:space="preserve"><value>Se requiere una dirección de correo para la invitación.</value></data>
+  <data name="ApiError_workspaces_invitation_lifetime_invalid" xml:space="preserve"><value>La vigencia de la invitación no es válida.</value></data>
+  <data name="ApiError_workspaces_invitation_link_required" xml:space="preserve"><value>Se requiere un enlace de invitación.</value></data>
+  <data name="ApiError_workspaces_invitation_revoked" xml:space="preserve"><value>Esta invitación fue revocada.</value></data>
+  <data name="ApiError_workspaces_invitation_token_hash_invalid" xml:space="preserve"><value>El token de la invitación no es válido.</value></data>
+  <data name="ApiError_workspaces_invitation_token_prefix_invalid" xml:space="preserve"><value>El token de la invitación no es válido.</value></data>
+  <data name="ApiError_workspaces_invitation_token_required" xml:space="preserve"><value>El token de la invitación es obligatorio.</value></data>
+  <data name="ApiError_workspaces_last_admin" xml:space="preserve"><value>El espacio de trabajo debe conservar al menos un administrador.</value></data>
+  <data name="ApiError_workspaces_name_length" xml:space="preserve"><value>El nombre del espacio de trabajo no tiene una longitud válida.</value></data>
+  <data name="ApiError_workspaces_name_required" xml:space="preserve"><value>El nombre del espacio de trabajo es obligatorio.</value></data>
+  <data name="ApiError_workspaces_not_found" xml:space="preserve"><value>No se encontró el espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_not_manager" xml:space="preserve"><value>Solo el propietario o un administrador del espacio de trabajo puede hacer esto.</value></data>
+  <data name="ApiError_workspaces_not_member" xml:space="preserve"><value>No eres miembro de este espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_not_owner" xml:space="preserve"><value>Solo el propietario del espacio de trabajo puede hacer esto.</value></data>
+  <data name="ApiError_workspaces_owner_required" xml:space="preserve"><value>Se requiere un propietario para el espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_ownership_inactive_user" xml:space="preserve"><value>El nuevo propietario debe ser un usuario activo.</value></data>
+  <data name="ApiError_workspaces_ownership_not_member" xml:space="preserve"><value>El nuevo propietario debe ser miembro de este espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_ownership_same_owner" xml:space="preserve"><value>Este usuario ya es el propietario del espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_quota_reached" xml:space="preserve"><value>Has alcanzado el límite de espacios de trabajo de tu cuenta.</value></data>
+  <data name="ApiError_workspaces_region_change_forbidden" xml:space="preserve"><value>No se puede cambiar la región del espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_region_invalid" xml:space="preserve"><value>La región del espacio de trabajo no es válida.</value></data>
+  <data name="ApiError_workspaces_region_mismatch" xml:space="preserve"><value>Esta acción no coincide con la región del espacio de trabajo.</value></data>
+  <data name="SettingsTabDisplay" xml:space="preserve"><value>Visualización</value></data>
+  <data name="SettingsDisplayContentTitle" xml:space="preserve"><value>Contenido</value></data>
+  <data name="SettingsDisplayContentDescription" xml:space="preserve"><value>Cómo se muestran las descripciones, los comentarios y la actividad a todos los usuarios.</value></data>
+  <data name="SettingsAllowHtmlInMarkdown" xml:space="preserve"><value>Permitir HTML en Markdown</value></data>
+  <data name="SettingsAllowHtmlInMarkdownHelp" xml:space="preserve"><value>Desactivado por defecto. Si lo activas, el HTML de descripciones y comentarios se sanea: se quitan scripts, manejadores de eventos, marcos y enlaces inseguros.</value></data>
+  <data name="SettingsShowActivityIds" xml:space="preserve"><value>Mostrar ids técnicos en la actividad</value></data>
+  <data name="SettingsShowActivityIdsHelp" xml:space="preserve"><value>Agrega el id corto de la tarjeta junto a su título. Útil para depurar integraciones.</value></data>
+  <data name="SettingsMobileTitle" xml:space="preserve"><value>Teléfonos</value></data>
+  <data name="SettingsMobileDescription" xml:space="preserve"><value>Diseño de la página de la tarjeta en pantallas angostas.</value></data>
+  <data name="SettingsMobileCardLayout" xml:space="preserve"><value>Tarjeta en teléfonos</value></data>
+  <data name="SettingsMobileCardLayoutContentFirst" xml:space="preserve"><value>Contenido primero y acciones después</value></data>
+  <data name="SettingsMobileCardLayoutActionsCollapsed" xml:space="preserve"><value>Contenido primero y acciones en un panel plegable</value></data>
+  <data name="SettingsMobileCardLayoutActionsFirst" xml:space="preserve"><value>Acciones primero</value></data>
+  <data name="SettingsShowOpenRegistrationNotice" xml:space="preserve"><value>Recordar a los administradores que el registro está abierto</value></data>
+  <data name="SettingsShowOpenRegistrationNoticeHelp" xml:space="preserve"><value>Muestra un aviso a los administradores mientras cualquiera pueda crear una cuenta.</value></data>
+  <data name="OpenRegistrationNoticeTitle" xml:space="preserve"><value>El registro público está abierto</value></data>
+  <data name="OpenRegistrationNoticeBody" xml:space="preserve"><value>Cualquier persona que llegue a este sitio puede crear una cuenta.</value></data>
+  <data name="OpenRegistrationNoticeReview" xml:space="preserve"><value>Revisar en Configuración del sistema</value></data>
+  <data name="OpenRegistrationNoticeDontShow" xml:space="preserve"><value>No volver a mostrar</value></data>
+  <data name="MarkdownToolbar" xml:space="preserve"><value>Formato</value></data>
+  <data name="MarkdownMode" xml:space="preserve"><value>Modo del editor</value></data>
+  <data name="MarkdownWrite" xml:space="preserve"><value>Escribir</value></data>
+  <data name="MarkdownPreview" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="MarkdownMention" xml:space="preserve"><value>Mencionar…</value></data>
+  <data name="MarkdownHint" xml:space="preserve"><value>Admite Markdown: **negrita**, _cursiva_, listas, `código`, enlaces</value></data>
+  <data name="MarkdownPreviewEmpty" xml:space="preserve"><value>Todavía no hay nada para previsualizar.</value></data>
+  <data name="CardOpenFullPage" xml:space="preserve"><value>Abrir como página</value></data>
+  <data name="CardClosePanel" xml:space="preserve"><value>Cerrar tarjeta</value></data>
+  <data name="CardShowActions" xml:space="preserve"><value>Acciones de la tarjeta</value></data>
+  <data name="CardHideActions" xml:space="preserve"><value>Ocultar acciones</value></data>
+  <data name="ActivityCardFilter" xml:space="preserve"><value>Tarjeta</value></data>
+  <data name="ActivityDeletedCard" xml:space="preserve"><value>tarjeta eliminada</value></data>
+  <data name="SearchSeeAll" xml:space="preserve"><value>Ver todos los resultados</value></data>
+  <data name="SearchResultsTitle" xml:space="preserve"><value>Búsqueda</value></data>
+  <data name="SearchAllKinds" xml:space="preserve"><value>Todo</value></data>
+  <data name="SearchKindFilter" xml:space="preserve"><value>Tipo de resultado</value></data>
+  <data name="SearchAction" xml:space="preserve"><value>Buscar</value></data>
+  <data name="SearchSearching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SearchTypeSomething" xml:space="preserve"><value>Escribe lo que buscas: títulos de tarjetas, descripciones, comentarios, elementos de checklist o etiquetas.</value></data>
+  <data name="SearchResultCount" xml:space="preserve"><value>{0} resultados para «{1}»</value></data>
+  <data name="SearchResultCountOne" xml:space="preserve"><value>1 resultado para «{1}»</value></data>
+  <data name="SearchCardDetails" xml:space="preserve"><value>Detalles de la tarjeta</value></data>
+  <data name="SearchOpenCard" xml:space="preserve"><value>Abrir tarjeta</value></data>
+  <data name="SearchCardUnavailable" xml:space="preserve"><value>La tarjeta ya no está disponible.</value></data>
+  <data name="SearchCardCompleted" xml:space="preserve"><value>Completada</value></data>
+  <data name="IntegrationScimCardBlurb" xml:space="preserve"><value>Da de alta y de baja usuarios automáticamente desde tu proveedor de identidad (Okta, Azure AD, Google Workspace) con SCIM v2.</value></data>
+  <data name="OAuthAppsDocsLink" xml:space="preserve"><value>la guía de OAuth (se abre en una pestaña nueva)</value></data>
+  <data name="PlannerToday" xml:space="preserve"><value>Hoy es {0}</value></data>
+  <data name="PlannerTodayChip" xml:space="preserve"><value>Hoy</value></data>
+  <data name="CustomFieldSaving" xml:space="preserve"><value>Guardando…</value></data>
+  <data name="CustomFieldSaved" xml:space="preserve"><value>Guardado</value></data>
+  <data name="BoardFilterDueThisWeek" xml:space="preserve"><value>Vencen esta semana</value></data>
+  <data name="BoardQuickMyCards" xml:space="preserve"><value>Mis tarjetas</value></data>
+  <data name="BoardQuickThisWeek" xml:space="preserve"><value>Esta semana</value></data>
+  <data name="ShortcutsTitle" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="ShortcutSearch" xml:space="preserve"><value>Buscar</value></data>
+  <data name="ShortcutNewCard" xml:space="preserve"><value>Nueva tarjeta en la primera lista (tablero)</value></data>
+  <data name="ShortcutEditDescription" xml:space="preserve"><value>Editar la descripción (tarjeta abierta)</value></data>
+  <data name="ShortcutClose" xml:space="preserve"><value>Cerrar el panel o el diálogo</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Mostrar esta ayuda</value></data>
+  <data name="ActionUndo" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="UndoCardArchived" xml:space="preserve"><value>Tarjeta archivada</value></data>
+  <data name="UndoListArchived" xml:space="preserve"><value>Lista archivada</value></data>
+  <data name="ListCopyIncludeCards" xml:space="preserve"><value>Copiar las tarjetas abiertas</value></data>
+  <data name="ListCopyIncludeChecklists" xml:space="preserve"><value>Con sus checklists</value></data>
+  <data name="ListCopyIncludeLabelsAndMembers" xml:space="preserve"><value>Con sus etiquetas y miembros</value></data>
+  <data name="ListCopyNotCopied" xml:space="preserve"><value>Los comentarios y el historial quedan en las tarjetas originales.</value></data>
+  <data name="ListWipLimit" xml:space="preserve"><value>Límite WIP</value></data>
+  <data name="ListWipBlurb" xml:space="preserve"><value>El contador de tarjetas se pone en rojo cuando la lista supera este número.</value></data>
+  <data name="ListWipNone" xml:space="preserve"><value>Sin límite</value></data>
+  <data name="ListWipClear" xml:space="preserve"><value>Quitar límite</value></data>
+  <data name="ListWipCount" xml:space="preserve"><value>{0} de {1} tarjetas (límite WIP)</value></data>
+  <data name="ListSortBy" xml:space="preserve"><value>Ordenar por…</value></data>
+  <data name="ListSortTitle" xml:space="preserve"><value>Título (A–Z)</value></data>
+  <data name="ListSortDueDate" xml:space="preserve"><value>Fecha de vencimiento</value></data>
+  <data name="ListSortNewest" xml:space="preserve"><value>Más recientes primero</value></data>
+  <data name="ListSortOldest" xml:space="preserve"><value>Más antiguas primero</value></data>
+  <data name="ListArchiveAllCards" xml:space="preserve"><value>Archivar todas las tarjetas</value></data>
+  <data name="UndoCardsArchived" xml:space="preserve"><value>Tarjetas archivadas</value></data>
+  <data name="UndoCardsArchivedCount" xml:space="preserve"><value>{0} tarjetas</value></data>
+  <data name="UndoCardsArchivedCountOne" xml:space="preserve"><value>1 tarjeta</value></data>
+  <data name="BoardTemplate" xml:space="preserve"><value>Plantilla</value></data>
+  <data name="BoardTemplateKanban" xml:space="preserve"><value>Kanban básico</value></data>
+  <data name="BoardTemplateScrum" xml:space="preserve"><value>Sprint de Scrum</value></data>
+  <data name="BoardTemplateBugs" xml:space="preserve"><value>Seguimiento de errores</value></data>
+  <data name="BoardTemplateEmpty" xml:space="preserve"><value>Tablero vacío</value></data>
+  <data name="TemplateListTodo" xml:space="preserve"><value>Por hacer</value></data>
+  <data name="TemplateListDoing" xml:space="preserve"><value>En curso</value></data>
+  <data name="TemplateListDone" xml:space="preserve"><value>Hecho</value></data>
+  <data name="TemplateListBacklog" xml:space="preserve"><value>Backlog</value></data>
+  <data name="TemplateListReview" xml:space="preserve"><value>En revisión</value></data>
+  <data name="TemplateListReported" xml:space="preserve"><value>Reportado</value></data>
+  <data name="TemplateListConfirmed" xml:space="preserve"><value>Confirmado</value></data>
+  <data name="TemplateListResolved" xml:space="preserve"><value>Resuelto</value></data>
+  <data name="CustomFieldsShowOnCard" xml:space="preserve"><value>Mostrar en la tarjeta</value></data>
+  <data name="CardFieldYes" xml:space="preserve"><value>Sí</value></data>
+  <data name="CardCoverBadge" xml:space="preserve"><value>Portada</value></data>
+  <data name="CardUseAsCover" xml:space="preserve"><value>Usar como portada</value></data>
+  <data name="CardRemoveCoverImage" xml:space="preserve"><value>Quitar imagen de portada</value></data>
+  <data name="ListCopyIncludeAttachments" xml:space="preserve"><value>Con sus adjuntos (se duplican los archivos)</value></data>
+  <data name="ApiError_cards_cover_not_image" xml:space="preserve"><value>Solo una imagen puede ser la portada de la tarjeta.</value></data>
+  <data name="ApiError_cards_cover_too_large" xml:space="preserve"><value>La imagen de portada debe pesar 8 MB o menos.</value></data>
+  <data name="ApiError_lists_invalid_sort" xml:space="preserve"><value>Orden desconocido.</value></data>
 </root>

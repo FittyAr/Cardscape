@@ -119,6 +119,14 @@ public static class CardEndpoints
             return result.ToOk();
         }).Produces<CardDto>();
 
+        // "Use as cover" for an image attachment; null clears it.
+        group.MapPost("/{cardId:guid}/cover-image", async (Guid cardId, CoverImageBody body, IMessageBus bus, CancellationToken ct) =>
+        {
+            var result = await bus.InvokeAsync<Result<CardDto>>(
+                new SetCardCoverImageCommand(cardId, body.AttachmentId), ct);
+            return result.ToOk();
+        }).Produces<CardDto>();
+
         // Trello-style copy: title, description, cover, labels, members
         // and checklists into a list of the same board.
         group.MapPost("/{cardId:guid}/copy", async (Guid cardId, CopyBody body, IMessageBus bus, CancellationToken ct) =>
@@ -237,5 +245,6 @@ public static class CardEndpoints
     public sealed record SnoozeBody(DateTimeOffset Until);
     public sealed record SnoozeResult(DateTimeOffset Until);
     public sealed record CoverBody(string? Color);
+    public sealed record CoverImageBody(Guid? AttachmentId);
     public sealed record CopyBody(Guid TargetListId, string? Title, double? Position);
 }

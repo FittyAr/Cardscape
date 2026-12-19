@@ -126,7 +126,8 @@ public sealed class InvitationEmailHandlerTests
     }
 
     [Theory]
-    [InlineData("es-AR", "en", "es")]
+    [InlineData("es-AR", "en", "es-ar")]
+    [InlineData("es-MX", "en", "es")]
     [InlineData("EN", "es", "en")]
     [InlineData("fr", "es", "es")]
     [InlineData(null, "en", "en")]

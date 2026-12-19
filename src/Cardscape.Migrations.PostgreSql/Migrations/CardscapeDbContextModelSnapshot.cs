@@ -17,7 +17,7 @@ namespace Cardscape.Migrations.PostgreSql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -883,6 +883,9 @@ namespace Cardscape.Migrations.PostgreSql.Migrations
                         .HasColumnType("bigint")
                         .HasDefaultValue(0L);
 
+                    b.Property<bool>("ShowOnCard")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -948,6 +951,9 @@ namespace Cardscape.Migrations.PostgreSql.Migrations
             modelBuilder.Entity("Cardscape.Domain.Cards.Card", b =>
                 {
                     b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CoverAttachmentId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("CoverColor")

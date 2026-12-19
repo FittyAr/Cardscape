@@ -27,7 +27,7 @@
             <RadzenAlert AlertStyle="AlertStyle.Danger" ShowIcon="true">
                 <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.H3">@L["McpSubscriptionsLoadError"]</RadzenText>
                 <RadzenText TextStyle="TextStyle.Body2">@_error</RadzenText>
-                <RadzenButton Text="@L["CommonRetry"]" ButtonStyle="ButtonStyle.Secondary" Click="@LoadAsync" />
+                <RadzenButton Text="@L["CommonRetry"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@LoadAsync" />
             </RadzenAlert>
         </RadzenCard>
     }
@@ -43,8 +43,8 @@
             <RadzenStack Gap="0.5rem">
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
                     <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H3">@L["McpSubscriptionsCurrentHeader"]</RadzenText>
-                    <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@($"{_snapshot.Subscribers.Count} URIs")" />
-                    <RadzenBadge BadgeStyle="BadgeStyle.Secondary" Text="@($"{TotalSubscriberCount()} sessions")" />
+                    <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@L["McpSubscriptionsUriCount", _snapshot.Subscribers.Count]" />
+                    <RadzenBadge BadgeStyle="BadgeStyle.Secondary" Text="@L["McpSubscriptionsSessionCount", TotalSubscriberCount()]" />
                 </RadzenStack>
                 <RadzenText TextStyle="TextStyle.Body2" class="rz-color-text-secondary">
                     @L["McpSubscriptionsCapturedAt"]: @_snapshot.CapturedAt.ToString("yyyy-MM-dd HH:mm:ss UTC")
@@ -80,19 +80,19 @@
             <RadzenStack Gap="0.5rem">
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
                     <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H3">@L["McpSubscriptionsEventLogHeader"]</RadzenText>
-                    <RadzenBadge BadgeStyle="BadgeStyle.Light" Text="@($"{FilteredEvents.Count} / {_snapshot.Events.Count} events")" />
+                    <RadzenBadge BadgeStyle="BadgeStyle.Light" Text="@L["McpSubscriptionsEventCount", FilteredEvents.Count, _snapshot.Events.Count]" />
                 </RadzenStack>
 
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
-                    <RadzenDropDown TValue="string" @bind-Value="@_kindFilter" Data="@_kindOptions"
+                    <RadzenDropDown TValue="string" @bind-Value="@_kindFilter" Data="@KindOptions" TextProperty="Label" ValueProperty="Value"
                                     Placeholder="@L["McpSubscriptionsFilterKindAll"]" Style="min-width: 12rem;" />
                     <RadzenTextBox @bind-Value="@_uriFilter" Placeholder="@L["McpSubscriptionsFilterUri"]" Style="min-width: 18rem;" />
-                    <RadzenDropDown TValue="string" @bind-Value="@_rangeFilter" Data="@_rangeOptions"
+                    <RadzenDropDown TValue="string" @bind-Value="@_rangeFilter" Data="@RangeOptions" TextProperty="Label" ValueProperty="Value"
                                     Placeholder="@L["McpSubscriptionsFilterRange"]" Style="min-width: 12rem;" />
-                    <RadzenDropDown TValue="int" @bind-Value="@_refreshSeconds" Data="@_refreshOptions"
+                    <RadzenDropDown TValue="int" @bind-Value="@_refreshSeconds" Data="@RefreshOptions" TextProperty="Label" ValueProperty="Value"
                                     Placeholder="@L["McpSubscriptionsRefreshInterval"]" Style="min-width: 10rem;" />
-                    <RadzenButton Text="@L["McpSubscriptionsExportCsv"]" ButtonStyle="ButtonStyle.Secondary" Click="@ExportCsvAsync" Disabled="@(FilteredEvents.Count == 0)" />
-                    <RadzenButton Text="@L["McpSubscriptionsExportJson"]" ButtonStyle="ButtonStyle.Secondary" Click="@ExportJsonAsync" Disabled="@(FilteredEvents.Count == 0)" />
+                    <RadzenButton Text="@L["McpSubscriptionsExportCsv"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@ExportCsvAsync" Disabled="@(FilteredEvents.Count == 0)" />
+                    <RadzenButton Text="@L["McpSubscriptionsExportJson"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@ExportJsonAsync" Disabled="@(FilteredEvents.Count == 0)" />
                 </RadzenStack>
 
                 <RadzenText TextStyle="TextStyle.Body2" class="rz-color-text-secondary">
@@ -108,7 +108,7 @@
                         </RadzenDataGridColumn>
                         <RadzenDataGridColumn TItem="McpSubscriptionEventDto" Property="EventKind" Title="@L["McpSubscriptionsEventKindColumn"]" Width="9rem">
                             <Template Context="row">
-                                <RadzenBadge BadgeStyle="@KindStyle(row.EventKind)" Text="@row.EventKind" />
+                                <RadzenBadge BadgeStyle="@KindStyle(row.EventKind)" Text="@KindLabel(row.EventKind)" />
                             </Template>
                         </RadzenDataGridColumn>
                         <RadzenDataGridColumn TItem="McpSubscriptionEventDto" Property="Uri" Title="@L["McpSubscriptionsUriColumn"]" Width="22rem">
@@ -140,9 +140,38 @@
     private const int DefaultRefreshSeconds = 5;
     private const int OffRefreshSeconds = 0;
 
-    private readonly List<string> _kindOptions = new() { "All", "Subscribed", "Unsubscribed", "Broadcast" };
-    private readonly List<string> _rangeOptions = new() { "LastHour", "LastDay", "All" };
-    private readonly List<int> _refreshOptions = new() { 0, 5, 15, 30 };
+    private sealed record FilterOption<T>(T Value, string Label);
+
+    private string KindLabel(string kind) => kind switch
+    {
+        "Subscribed" or "Unsubscribed" or "Broadcast" => L[$"McpSubscriptionsKind{kind}"],
+        _ => kind,
+    };
+
+    // Filter values stay as the invariant tokens the filtering code
+    // compares against; only the labels are localized.
+    private IReadOnlyList<FilterOption<string>> KindOptions =>
+    [
+        new("All", L["McpSubscriptionsFilterKindAll"]),
+        new("Subscribed", L["McpSubscriptionsKindSubscribed"]),
+        new("Unsubscribed", L["McpSubscriptionsKindUnsubscribed"]),
+        new("Broadcast", L["McpSubscriptionsKindBroadcast"]),
+    ];
+
+    private IReadOnlyList<FilterOption<string>> RangeOptions =>
+    [
+        new("LastHour", L["McpSubscriptionsFilterRangeLastHour"]),
+        new("LastDay", L["McpSubscriptionsFilterRangeLastDay"]),
+        new("All", L["McpSubscriptionsFilterRangeAll"]),
+    ];
+
+    private IReadOnlyList<FilterOption<int>> RefreshOptions =>
+    [
+        new(0, L["McpSubscriptionsRefreshOff"]),
+        new(5, L["McpSubscriptionsRefresh5s"]),
+        new(15, L["McpSubscriptionsRefresh15s"]),
+        new(30, L["McpSubscriptionsRefresh30s"]),
+    ];
 
     private McpSubscriptionsSnapshotDto? _snapshot;
     private string? _error;

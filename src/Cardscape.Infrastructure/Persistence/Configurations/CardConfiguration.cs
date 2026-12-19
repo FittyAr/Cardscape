@@ -31,6 +31,7 @@ public sealed class CardConfiguration : IEntityTypeConfiguration<Card>
                 c => c == null ? null : c.Value,
                 v => v == null ? null : Color.Create(v).Value)
             .HasMaxLength(7);
+        builder.Property(x => x.CoverAttachmentId);
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt);
         builder.Property(x => x.CreatedBy);

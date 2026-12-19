@@ -58,7 +58,7 @@ public static class TranslationEndpoint
     }
 
     private static bool IsSupportedCulture(string culture) =>
-        culture is "en" or "es";
+        culture is "en" or "es" or "es-ar";
 
     /// <summary>
     /// Reads the per-culture <c>SharedResource.{culture}.resx</c>
@@ -91,6 +91,24 @@ public static class TranslationEndpoint
 
     private static Dictionary<string, string> LoadFromDisk(string culture)
     {
+        // Regional variants ship only the strings that differ from their
+        // parent language (es-AR keeps the Rioplatense voseo, es is
+        // neutral tuteo): start from the parent and layer the overrides.
+        if (culture == "es-ar")
+        {
+            Dictionary<string, string> merged = LoadFromDisk("es");
+            string regional = Path.Combine(AppContext.BaseDirectory, "Resources", "SharedResource.es-AR.resx");
+            if (File.Exists(regional))
+            {
+                foreach ((string key, string value) in ParseResx(regional))
+                {
+                    merged[key] = value;
+                }
+            }
+
+            return merged;
+        }
+
         string path = Path.Combine(AppContext.BaseDirectory, "Resources", $"SharedResource.{culture}.resx");
         if (File.Exists(path))
         {

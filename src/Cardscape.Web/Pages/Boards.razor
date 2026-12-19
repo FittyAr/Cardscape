@@ -6,6 +6,7 @@
 @using Cardscape.Web.Resources
 @using Microsoft.Extensions.Localization
 @inject IBoardsApiClient BoardsApi
+@inject IListsApiClient ListsApi
 @inject IWorkspacesApiClient WorkspacesApi
 @inject IStringLocalizer<SharedResource> L
 
@@ -17,7 +18,7 @@
 </RadzenBreadCrumb>
 
 <PageHeader Title="@(workspace?.Name ?? L["WorkspaceBadge"])"
-            Subtitle="@(workspace is null ? null : L["HomeWorkspaceMembers", workspace.MemberCount].Value)">
+            Subtitle="@(workspace is null ? null : L.Plural("HomeWorkspaceMembers", workspace.MemberCount).Value)">
     <Actions>
         <RadzenButton Text="@L["WorkspaceTabMembers"]" Icon="group" ButtonStyle="@ButtonStyle.Base" Variant="@Variant.Text"
                       Click="@(() => Nav.NavigateTo($"workspaces/{WorkspaceId}/members"))" />
@@ -53,10 +54,25 @@
             <LabeledField Text="@L["WorkspacesName"]" Component="b-name">
                 <RadzenTextBox @bind-Value="createModel.Name" Name="b-name" Style="width:100%" />
             </LabeledField>
-            <RadzenRequiredValidator Component="b-name" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="b-name" Text="@L["ValidationRequired"]" />
 
             <LabeledField Text="@L["BoardsDescription"]" Component="b-desc">
                 <RadzenTextArea @bind-Value="createModel.Description" Name="b-desc" Style="width:100%" Rows="2" />
+            </LabeledField>
+
+            <LabeledField Text="@L["BoardTemplate"]" Component="b-template">
+                <RadzenDropDown @bind-Value="createModel.Template" Name="b-template" Style="width:100%"
+                                Data="@BoardTemplates.All" TextProperty="@nameof(BoardTemplate.LabelKey)" ValueProperty="@nameof(BoardTemplate.Key)">
+                    <Template Context="option">
+                        @{ var t = (BoardTemplate)option; }
+                        <span>@L[t.LabelKey]</span>
+                        @if (t.ListKeys.Count > 0)
+                        {
+                            <span class="cs-template-lists">@string.Join(" · ", t.ListKeys.Select(k => L[k].Value))</span>
+                        }
+                    </Template>
+                    <ValueTemplate Context="option">@L[((BoardTemplate)option).LabelKey]</ValueTemplate>
+                </RadzenDropDown>
             </LabeledField>
 
             <LabeledField Text="@L["BoardsVisibility"]" Component="b-vis">
@@ -120,8 +136,13 @@ else
     [Parameter] public Guid WorkspaceId { get; set; }
 
     /// <summary>`?create=1` (used by the "New board" tile on Home)
-    /// opens the create form straight away.</summary>
-    [SupplyParameterFromQuery(Name = "create")] public bool OpenCreate { get; set; }
+    /// opens the create form straight away. Read as a string: a
+    /// <c>bool</c> query parameter only parses "true"/"false", and the
+    /// Home tile's "1" crashed the renderer.</summary>
+    [SupplyParameterFromQuery(Name = "create")] public string? CreateQuery { get; set; }
+
+    private bool OpenCreate => CreateQuery is not null
+        && (CreateQuery == "1" || CreateQuery.Equals("true", StringComparison.OrdinalIgnoreCase));
 
     [Inject] private NavigationManager Nav { get; set; } = default!;
 
@@ -187,6 +208,17 @@ else
             }
 
             BoardDto dto = result.Value!;
+            // Template lists, in order. A failure leaves the board with the
+            // lists created so far; the board itself is already usable.
+            foreach (string listKey in BoardTemplates.Find(createModel.Template).ListKeys)
+            {
+                ApiResult<BoardListDto> list = await ListsApi.CreateAsync(dto.Id, L[listKey]);
+                if (!list.IsSuccess)
+                {
+                    break;
+                }
+            }
+
             boards = [.. (boards ?? Array.Empty<BoardSummaryDto>()),
                 new BoardSummaryDto(dto.Id, dto.Name, dto.Visibility, dto.IsArchived, dto.IsStarred, dto.CreatedAt)];
 
@@ -210,6 +242,7 @@ else
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public BoardVisibility Visibility { get; set; }
+        public string Template { get; set; } = BoardTemplates.DefaultKey;
     }
 
     private sealed record VisibilityOption(BoardVisibility Value, string Label);

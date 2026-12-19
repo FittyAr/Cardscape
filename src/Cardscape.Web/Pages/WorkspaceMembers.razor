@@ -37,7 +37,7 @@
                 <LabeledField Text="@L["MembersEmail"]" Component="invite-email">
                     <RadzenTextBox @bind-Value="inviteModel.Email" Name="invite-email" Style="width:100%" />
                 </LabeledField>
-                <RadzenRequiredValidator Component="invite-email" Text="@L["ValidationRequired"]" />
+                <RequiredValidator Component="invite-email" Text="@L["ValidationRequired"]" />
                 <RadzenEmailValidator Component="invite-email" Text="@L["ValidationEmail"]" />
 
                 <LabeledField Text="@L["MembersRole"]" Component="invite-role">
@@ -64,7 +64,7 @@
                             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" Wrap="FlexWrap.Wrap">
                                 <RadzenButton Text="@(linkCopied ? L["MembersInvitationLinkCopied"] : L["MembersInvitationCopyLink"])"
                                               Icon="@(linkCopied ? "check" : "content_copy")"
-                                              ButtonStyle="ButtonStyle.Secondary" Click="@CopyLinkAsync" />
+                                              ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@CopyLinkAsync" />
                                 <RadzenButton Text="@(issuedEmailStatus == EmailDeliveryStatus.Sent ? L["MembersInvitationDone"] : L["MembersInvitationSent"])"
                                               ButtonStyle="ButtonStyle.Primary" Click="@DismissIssuedToken" />
                             </RadzenStack>
@@ -150,7 +150,7 @@
                         <Template Context="m">
                             @if (!IsOwner(m) && canTransferOwnership)
                             {
-                                <RadzenButton Icon="key" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Text" Size="ButtonSize.Small"
+                                <RadzenButton Icon="key" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                                               Disabled="@(pendingUserId is not null)"
                                               title="@L["MembersTransferOwnership"]" aria-label="@L["MembersTransferOwnershipAria", m.DisplayName]"
                                               Click="@(() => TransferOwnershipAsync(m))" />

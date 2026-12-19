@@ -75,7 +75,7 @@ public sealed partial class BoardDetail
         _openAddCardFor = null;
     }
 
-    private void OpenCard(CardSummaryDto card) => Nav.NavigateTo($"cards/{card.Id}/{BoardId}");
+    private void OpenCard(CardSummaryDto card) => Nav.NavigateTo($"boards/{BoardId}?card={card.Id}");
 
     private void OnCardKeyDown(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs e, CardSummaryDto card)
     {
@@ -87,16 +87,20 @@ public sealed partial class BoardDetail
 
     private async Task AddListAsync()
     {
-        if (string.IsNullOrWhiteSpace(_addListModel.Name)) return;
+        // Enter fires both the TextBox keydown handler and the form's
+        // native submit; the guard keeps that from creating the list twice.
+        if (_addingList || string.IsNullOrWhiteSpace(_addListModel.Name)) return;
         _addingList = true;
         try
         {
-            ApiResult<BoardListDto> result = await ListsApi.CreateAsync(BoardId, _addListModel.Name);
+            ApiResult<BoardListDto> result = await ListsApi.CreateAsync(BoardId, _addListModel.Name.Trim());
             if (result.IsSuccess)
             {
                 _lists = [.. (_lists ?? []), result.Value!];
                 _addListModel.Name = string.Empty;
-                _showAddList = false;
+                // The composer stays open (Trello-style) so several lists
+                // can be typed in a row; Escape or × closes it.
+                _focusTarget = () => _listComposerBox;
             }
         }
         finally
@@ -125,8 +129,17 @@ public sealed partial class BoardDetail
 
     private async Task ConfirmAddCardAsync(Guid listId)
     {
-        if (string.IsNullOrWhiteSpace(_newCardTitle)) return;
-        ApiResult<CardDto> result = await CardsApi.CreateAsync(listId, _newCardTitle, null);
+        if (_addingCard || string.IsNullOrWhiteSpace(_newCardTitle)) return;
+        _addingCard = true;
+        ApiResult<CardDto> result;
+        try
+        {
+            result = await CardsApi.CreateAsync(listId, _newCardTitle.Trim(), null);
+        }
+        finally
+        {
+            _addingCard = false;
+        }
         if (result.IsSuccess)
         {
             // The composer stays open (Trello-style) so several
@@ -143,7 +156,7 @@ public sealed partial class BoardDetail
     private async Task PromptRenameListAsync(Guid listId, string currentName)
     {
         object? result = await DialogService.OpenAsync<RenameListDialog>(
-            L["CustomFieldsRename"],
+            L["ListRenameTitle"],
             new Dictionary<string, object?> { { "CurrentName", currentName } },
             new DialogOptions { Width = "420px", Height = "auto", CloseDialogOnOverlayClick = true });
 
@@ -171,12 +184,19 @@ public sealed partial class BoardDetail
         }
     }
 
+    [Microsoft.AspNetCore.Components.Inject] private NotificationService Notifications { get; set; } = default!;
+
     private async Task ArchiveListAsync(Guid listId)
     {
         ApiResult<BoardListDto> result = await ListsApi.ArchiveAsync(listId);
         if (result.IsSuccess)
         {
             await ReloadListsAndCardsAsync();
+            Notifications.ShowUndo(L["UndoListArchived"], result.Value?.Name ?? string.Empty, async () =>
+            {
+                await RestoreListAsync(listId);
+                await InvokeAsync(StateHasChanged);
+            });
         }
     }
 

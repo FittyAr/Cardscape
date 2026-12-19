@@ -203,6 +203,8 @@ builder.Services.AddScoped<IAuditApiClient, AuditApiClient>();
 builder.Services.AddScoped<IEmailVerificationApiClient, EmailVerificationApiClient>();
 builder.Services.AddScoped<IAccountApiClient, AccountApiClient>();
 builder.Services.AddSingleton<PasswordChangeGate>();
+builder.Services.AddSingleton<Cardscape.Web.Services.KeyboardShortcuts>();
+builder.Services.AddScoped<Cardscape.Web.Services.AttachmentImageCache>();
 // Seeder admin surface — the page lives in
 // Cardscape.Web (this project), the JSON endpoints it
 // polls live in Cardscape.Api. The page itself is
@@ -236,4 +238,15 @@ builder.Services.AddSingleton<InstanceSettingsState>();
 // ── Real-time (SignalR client) ──────────────────────────────
 builder.Services.AddScoped<BoardHubClient>();
 
-await builder.Build().RunAsync();
+WebAssemblyHost host = builder.Build();
+
+// Server errors carry a machine code; show them in the UI language.
+Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> errorLocalizer =
+    host.Services.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>>();
+ApiErrorTranslator.Lookup = key =>
+{
+    Microsoft.Extensions.Localization.LocalizedString text = errorLocalizer[key];
+    return text.ResourceNotFound ? null : text.Value;
+};
+
+await host.RunAsync();

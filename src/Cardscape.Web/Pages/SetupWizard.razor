@@ -79,7 +79,7 @@
                         <RadzenText Text="@L["SetupDemoTitle"]" TextStyle="@TextStyle.Subtitle1" TagName="@TagName.H2" class="rz-m-0" />
                         <RadzenText Text="@L["SetupDemoBlurb"]" TextStyle="@TextStyle.Caption" class="rz-color-text-secondary rz-m-0" />
                     </RadzenStack>
-                    <RadzenButton Text="@L["SetupDemoStart"]" Icon="auto_awesome" ButtonStyle="@ButtonStyle.Secondary"
+                    <RadzenButton Text="@L["SetupDemoStart"]" Icon="auto_awesome" ButtonStyle="@ButtonStyle.Base" Variant="Variant.Outlined"
                                   IsBusy="@_busy" Click="@StartDemoAsync" />
                 </RadzenStack>
             </RadzenCard>
@@ -94,32 +94,34 @@
                         <RadzenTextBox @bind-Value="_model.AdminDisplayName" Name="adminDisplayName" Style="width:100%"
                                        autocomplete="name" Placeholder="@L["SetupAdminNamePlaceholder"]" />
                     </RadzenFormField>
-                    <RadzenRequiredValidator Component="adminDisplayName" Text="@L["SetupAdminNameRequired"]" />
+                    <RequiredValidator Component="adminDisplayName" Text="@L["SetupAdminNameRequired"]" />
 
                     <RadzenFormField Text="@L["AuthEmail"]" Component="adminEmail">
-                        <RadzenTextBox @bind-Value="_model.AdminEmail" Name="adminEmail" Style="width:100%"
-                                       autocomplete="email" Placeholder="admin@cardscape.local" />
+                        <RadzenTextBox @bind-Value="_model.AdminEmail" Name="adminEmail" Style="width:100%" Immediate="true"
+                                       type="email" autocomplete="email" Placeholder="admin@cardscape.local" />
                     </RadzenFormField>
-                    <RadzenRequiredValidator Component="adminEmail" Text="@L["AuthEmailRequired"]" />
+                    <RequiredValidator Component="adminEmail" Text="@L["AuthEmailRequired"]" />
                     <RadzenEmailValidator Component="adminEmail" Text="@L["ValidationEmail"]" />
 
                     <RadzenFormField Text="@L["AuthPassword"]" Component="adminPassword">
-                        <RadzenPassword @bind-Value="_model.AdminPassword" Name="adminPassword" Style="width:100%"
-                                        autocomplete="new-password" />
-                        <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="@TextStyle.Caption" Class="rz-color-text-secondary" />
+                        <ChildContent>
+                            <RadzenPassword @bind-Value="_model.AdminPassword" Name="adminPassword" Style="width:100%" Immediate="true"
+                                            autocomplete="new-password" />
+                        </ChildContent>
+                        <Helper>
+                            <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="@TextStyle.Caption" Class="rz-color-text-secondary" />
+                        </Helper>
                     </RadzenFormField>
-                    <RadzenRequiredValidator Component="adminPassword" Text="@L["ValidationRequired"]" />
+                    <RequiredValidator Component="adminPassword" Text="@L["ValidationRequired"]" />
 
                     <RadzenFormField Text="@L["AuthConfirmPassword"]" Component="confirmPassword">
-                        <RadzenPassword @bind-Value="_model.ConfirmPassword" Name="confirmPassword" Style="width:100%"
-                                        autocomplete="new-password" />
-                        @if (!string.IsNullOrEmpty(_model.ConfirmPassword) && _model.AdminPassword != _model.ConfirmPassword)
-                        {
-                            <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="@TextStyle.Caption"
-                                        Style="color: var(--rz-danger);" />
-                        }
+                        <ChildContent>
+                            <RadzenPassword @bind-Value="_model.ConfirmPassword" Name="confirmPassword" Style="width:100%" Immediate="true"
+                                            autocomplete="new-password" />
+                        </ChildContent>
                     </RadzenFormField>
-                    <RadzenRequiredValidator Component="confirmPassword" Text="@L["ValidationRequired"]" />
+                    <RequiredValidator Component="confirmPassword" Text="@L["ValidationRequired"]" />
+                    <RadzenCompareValidator Component="confirmPassword" Value="@_model.AdminPassword" Text="@L["AuthPasswordsDoNotMatch"]" />
 
                     <RadzenCard Variant="@Variant.Filled" Class="rz-p-3 rz-my-2">
                         <RadzenStack Gap="0.75rem">

@@ -49,6 +49,26 @@ public static class CustomFieldEndpoints
             return result.ToOk();
         }).Produces<CustomFieldDefinitionDto>();
 
+        group.MapPost("/{fieldId:guid}/show-on-card", async (
+            Guid boardId,
+            Guid fieldId,
+            ShowOnCardBody body,
+            IMessageBus bus,
+            CancellationToken ct) =>
+        {
+            var result = await bus.InvokeAsync<Result<CustomFieldDefinitionDto>>(
+                new SetCustomFieldShowOnCardCommand(fieldId, body.ShowOnCard), ct);
+            return result.ToOk();
+        }).Produces<CustomFieldDefinitionDto>();
+
+        // Values of the "show on card" fields for every card of the board.
+        group.MapGet("/card-values", async (Guid boardId, IMessageBus bus, CancellationToken ct) =>
+        {
+            var result = await bus.InvokeAsync<Result<IReadOnlyList<CustomFieldValueDto>>>(
+                new ListCardFrontFieldValuesQuery(boardId), ct);
+            return result.ToOk();
+        }).Produces<CustomFieldValueDto[]>();
+
         group.MapDelete("/{fieldId:guid}", async (
             Guid boardId,
             Guid fieldId,
@@ -99,6 +119,7 @@ public static class CustomFieldEndpoints
         int Position = 0);
 
     public sealed record RenameFieldBody(string NewName);
+    public sealed record ShowOnCardBody(bool ShowOnCard);
 
     public sealed record SetValueBody(string? ValueJson);
 }

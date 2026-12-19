@@ -70,6 +70,22 @@ public sealed partial class CardDetail
         finally
         {
             _uploadingAttachment = false;
+            // The picker kept showing the last file ("nota.txt 0 KB ×")
+            // after it had already been uploaded and listed below.
+            _attachmentUpload?.ClearFiles();
+        }
+    }
+
+    private Radzen.Blazor.RadzenUpload? _attachmentUpload;
+
+    // M4 — "Use as cover" for an image attachment (null removes it).
+    private async Task SetCoverImageAsync(Guid? attachmentId)
+    {
+        ApiResult<CardDto> result = await Cards.SetCoverImageAsync(CardId, attachmentId);
+        CaptureCommandOutcome(result, attachmentId is null ? L["CardRemoveCoverImage"] : L["CardUseAsCover"]);
+        if (result.IsSuccess)
+        {
+            _card = result.Value;
         }
     }
 

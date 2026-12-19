@@ -70,6 +70,12 @@ public sealed partial class CardDetail
             _focusTitle = false;
             await _titleBox.Element.FocusAsync();
         }
+
+        if (_focusDescription && _descriptionEditor is not null)
+        {
+            _focusDescription = false;
+            await _descriptionEditor.FocusAsync();
+        }
     }
 
     private Guid EffectiveBoardId => BoardId != Guid.Empty ? BoardId : _boardId;
@@ -110,10 +116,12 @@ public sealed partial class CardDetail
         Task<ApiResult<IReadOnlyList<LabelDto>>> labelsTask = LabelsApi.ListForBoardAsync(_boardId);
         Task<ApiResult<IReadOnlyList<BoardListDto>>> listsTask = ListsApi.ListForBoardAsync(_boardId);
         Task<ApiResult<BoardDto>> boardTask = BoardsApi.GetAsync(_boardId);
-        await Task.WhenAll(labelsTask, listsTask, boardTask);
+        Task fieldsTask = LoadFieldDefinitionsAsync();
+        await Task.WhenAll(labelsTask, listsTask, boardTask, fieldsTask);
 
         ApiResult<IReadOnlyList<LabelDto>> labels = await labelsTask;
         _boardLabels = labels.IsSuccess ? labels.Value ?? [] : [];
+        _newLabelColor = SuggestLabelColor();
         ApiResult<IReadOnlyList<BoardListDto>> lists = await listsTask;
         _boardLists = lists.IsSuccess ? (lists.Value ?? []).Where(list => !list.IsArchived).OrderBy(list => list.Position).ToList() : [];
 
@@ -192,6 +200,18 @@ public sealed partial class CardDetail
         ApplyCard(result, L["CardLabels"]);
     }
 
+    // Pre-selects the first palette colour no board label uses yet
+    // (cycling once every colour is taken), so labels created in a row
+    // are told apart on the card without picking a colour each time.
+    private string SuggestLabelColor()
+    {
+        HashSet<string> used = _boardLabels
+            .Select(label => label.Color)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        CardPalette.Swatch? free = CardPalette.All.FirstOrDefault(swatch => !used.Contains(swatch.Hex));
+        return free?.Hex ?? CardPalette.All[_boardLabels.Count % CardPalette.All.Count].Hex;
+    }
+
     private async Task CreateLabelAsync()
     {
         string name = (_newLabelName ?? string.Empty).Trim();
@@ -206,6 +226,7 @@ public sealed partial class CardDetail
         {
             _boardLabels = [.. _boardLabels, created.Value];
             _newLabelName = string.Empty;
+            _newLabelColor = SuggestLabelColor();
             await ToggleLabelAsync(created.Value.Id);
         }
     }

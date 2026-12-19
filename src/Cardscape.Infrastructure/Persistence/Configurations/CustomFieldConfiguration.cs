@@ -20,6 +20,7 @@ public sealed class CustomFieldDefinitionConfiguration : IEntityTypeConfiguratio
         builder.Property(x => x.Kind).HasConversion<int>().IsRequired();
         builder.Property(x => x.OptionsJson);
         builder.Property(x => x.Position).IsRequired();
+        builder.Property(x => x.ShowOnCard).IsRequired();
 
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt);

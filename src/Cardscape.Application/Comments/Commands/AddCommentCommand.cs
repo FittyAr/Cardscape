@@ -22,6 +22,7 @@ public static class AddCommentCommandHandler
         IBoardListRepository lists,
         ICommentRepository comments,
         IUserRepository users,
+        INotificationRepository notifications,
         IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
         IClock clock,
@@ -97,6 +98,15 @@ public static class AddCommentCommandHandler
                 ActivityKind.CommentAdded,
                 clock.UtcNow,
                 new { commentId = commentResult.Value.Id.Value }), cancellationToken);
+
+            if (card is not null)
+            {
+                await CommentMentions.NotifyAsync(
+                    CommentMentions.Parse(commentResult.Value.Body.Value), card, bid2, currentUser.Id.Value,
+                    currentUser.DisplayName ?? authorDisplayName, lists, boards, users, notifications, clock,
+                    cancellationToken);
+            }
+
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 

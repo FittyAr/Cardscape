@@ -25,13 +25,13 @@
     </PageHeader>
 
     <RadzenStack Orientation="Orientation.Horizontal" Gap="0.75rem" AlignItems="AlignItems.End" Wrap="FlexWrap.Wrap">
-        <RadzenFormField Text="@L["AdminUsersSearch"]" Style="flex: 1 1 18rem;">
-            <RadzenTextBox @bind-Value="search" Change="@(_ => ReloadFromFirstPageAsync())"
+        <RadzenFormField Component="users-search" Text="@L["AdminUsersSearch"]" Style="flex: 1 1 18rem;">
+            <RadzenTextBox Name="users-search" @bind-Value="search" Change="@(_ => ReloadFromFirstPageAsync())"
                            Placeholder="@L["AdminUsersSearchPlaceholder"]"
                            aria-label="@L["AdminUsersSearch"]" Style="width:100%" />
         </RadzenFormField>
-        <RadzenFormField Text="@L["AdminUsersStatus"]" Style="flex: 0 1 14rem;">
-            <RadzenDropDown TValue="UserStatusFilter" @bind-Value="status" Data="@StatusOptions"
+        <RadzenFormField Component="users-status" Text="@L["AdminUsersStatus"]" Style="flex: 0 1 14rem;">
+            <RadzenDropDown Name="users-status" TValue="UserStatusFilter" @bind-Value="status" Data="@StatusOptions"
                             TextProperty="Label" ValueProperty="Value"
                             Change="@(_ => ReloadFromFirstPageAsync())"
                             aria-label="@L["AdminUsersStatus"]" Style="width:100%" />

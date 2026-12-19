@@ -46,19 +46,29 @@ public static class CardscapeDbContextOptionsBuilderExtensions
         /// <summary>
         /// Points the context at <paramref name="provider"/> with the migrations
         /// assembly that owns that engine's history.
+        /// <para>
+        /// Aggregates load several collections at once (a card's labels,
+        /// members, checklists…); a single JOINed query multiplies the rows
+        /// (cartesian explosion) and EF warned on every such load. Split
+        /// queries are the relational default here, on every engine.
+        /// </para>
         /// </summary>
         public DbContextOptionsBuilder UseCardscapeDatabase(DatabaseProvider provider, string connectionString) =>
             provider switch
             {
                 DatabaseProvider.Sqlite => options.UseSqlite(connectionString,
-                    sqlite => sqlite.MigrationsAssembly("Cardscape.Infrastructure")),
+                    sqlite => sqlite.MigrationsAssembly("Cardscape.Infrastructure")
+                        .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)),
                 DatabaseProvider.PostgreSql => options.UseNpgsql(connectionString,
-                    postgres => postgres.MigrationsAssembly("Cardscape.Migrations.PostgreSql")),
+                    postgres => postgres.MigrationsAssembly("Cardscape.Migrations.PostgreSql")
+                        .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)),
                 DatabaseProvider.MySql => options.UseMySQL(connectionString,
-                    mySql => mySql.MigrationsAssembly("Cardscape.Migrations.MySql")),
+                    mySql => mySql.MigrationsAssembly("Cardscape.Migrations.MySql")
+                        .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)),
                 // MariaDB is a distinct engine/provider, not an Oracle MySQL alias (ADR 0013).
                 DatabaseProvider.MariaDb => options.UseMySql(connectionString, new MariaDbServerVersion(new Version(11, 4, 0)),
-                    mariaDb => mariaDb.MigrationsAssembly("Cardscape.Migrations.MariaDb")),
+                    mariaDb => mariaDb.MigrationsAssembly("Cardscape.Migrations.MariaDb")
+                        .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)),
                 _ => throw new ArgumentOutOfRangeException(nameof(provider), provider, null),
             };
     }

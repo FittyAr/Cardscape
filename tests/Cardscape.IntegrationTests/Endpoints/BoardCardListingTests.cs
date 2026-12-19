@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 using WebCardSummary = Cardscape.Web.Shared.CardSummaryDto;
 
@@ -86,6 +87,51 @@ public sealed class BoardCardListingTests
         after.Select(c => c.Id).Should().Equal(seed.CardIds[0], seed.CardIds[2], seed.CardIds[1]);
     }
 
+    [Fact]
+    public async Task Sort_By_Newest_Persists_The_New_Order()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        (HttpClient client, _) = await CreateAuthenticatedClientAsync();
+        Seed seed = await CreateSeedAsync(client, cardCount: 3);
+
+        HttpResponseMessage sort = await client.PostAsJsonAsync(
+            $"api/lists/{seed.ListId}/sort", new { sort = "newest" }, ct);
+        sort.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        WebCardSummary[] after = await ListAsync(client, seed.BoardId);
+        after.Select(c => c.Id).Should().Equal(seed.CardIds.Reverse());
+    }
+
+    [Fact]
+    public async Task Archive_All_Cards_Persists_And_Returns_The_Archived_Ids()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        (HttpClient client, _) = await CreateAuthenticatedClientAsync();
+        Seed seed = await CreateSeedAsync(client, cardCount: 2);
+
+        HttpResponseMessage archive = await client.PostAsync($"api/lists/{seed.ListId}/archive-cards", content: null, ct);
+        archive.IsSuccessStatusCode.Should().BeTrue();
+        Guid[] ids = (await archive.Content.ReadFromJsonAsync<Guid[]>(ct))!;
+        ids.Should().BeEquivalentTo(seed.CardIds);
+
+        (await ListAsync(client, seed.BoardId)).Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task List_Limit_Is_Returned_As_WipLimit()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        (HttpClient client, _) = await CreateAuthenticatedClientAsync();
+        Seed seed = await CreateSeedAsync(client, cardCount: 0);
+
+        HttpResponseMessage set = await client.PostAsJsonAsync($"api/lists/{seed.ListId}/limit", new { limit = 4 }, ct);
+        set.IsSuccessStatusCode.Should().BeTrue();
+        (await set.Content.ReadFromJsonAsync<WipDto>(ct))!.WipLimit.Should().Be(4);
+
+        HttpResponseMessage clear = await client.PostAsJsonAsync($"api/lists/{seed.ListId}/limit", new { limit = (int?)null }, ct);
+        (await clear.Content.ReadFromJsonAsync<WipDto>(ct))!.WipLimit.Should().BeNull();
+    }
+
     private static async Task<WebCardSummary[]> ListAsync(HttpClient client, Guid boardId)
     {
         HttpResponseMessage resp = await client.GetAsync(
@@ -134,4 +180,6 @@ public sealed class BoardCardListingTests
     private sealed record Seed(Guid BoardId, Guid ListId, IReadOnlyList<Guid> CardIds);
 
     private sealed record IdDto(Guid Id);
+
+    private sealed record WipDto(Guid Id, int? WipLimit);
 }

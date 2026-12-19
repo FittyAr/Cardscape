@@ -33,7 +33,8 @@ public static class EmailTemplates
         DateTimeOffset expiresAt,
         string? boardName = null)
     {
-        bool es = language == "es";
+        bool es = language.StartsWith("es", StringComparison.Ordinal);
+        bool vos = language == "es-ar";
         CultureInfo culture = CultureInfo.GetCultureInfo(es ? "es" : "en");
         string roleName = RoleName(role, es);
         string expires = expiresAt.UtcDateTime.ToString("D", culture);
@@ -50,10 +51,14 @@ public static class EmailTemplates
                 : $"{inviterName} invited you to the board \"{boardName}\" in the workspace \"{workspaceName}\" on {instanceTitle} as {roleName}.";
         string action = es ? "Aceptar la invitación" : "Accept the invitation";
         string expiry = es
-            ? $"La invitación vence el {expires}. Si no tenés cuenta, vas a poder crearla con esta dirección de correo."
+            ? (vos
+                ? $"La invitación vence el {expires}. Si no tenés cuenta, vas a poder crearla con esta dirección de correo."
+                : $"La invitación vence el {expires}. Si no tienes cuenta, podrás crearla con esta dirección de correo.")
             : $"The invitation expires on {expires}. If you don't have an account yet, you can create one with this email address.";
         string ignore = es
-            ? "Si no esperabas esta invitación, podés ignorar este correo."
+            ? (vos
+                ? "Si no esperabas esta invitación, podés ignorar este correo."
+                : "Si no esperabas esta invitación, puedes ignorar este correo.")
             : "If you weren't expecting this invitation, you can ignore this email.";
 
         return Compose(to, subject, instanceTitle, [intro], action, acceptUrl, [expiry, ignore]);
@@ -66,11 +71,14 @@ public static class EmailTemplates
         string resetUrl,
         TimeSpan lifetime)
     {
-        bool es = language == "es";
+        bool es = language.StartsWith("es", StringComparison.Ordinal);
+        bool vos = language == "es-ar";
         int hours = Math.Max(1, (int)Math.Round(lifetime.TotalHours));
 
         string subject = es
-            ? $"Restablecé tu contraseña de {instanceTitle}"
+            ? (vos
+                ? $"Restablecé tu contraseña de {instanceTitle}"
+                : $"Restablece tu contraseña de {instanceTitle}")
             : $"Reset your {instanceTitle} password";
         string intro = es
             ? $"Recibimos un pedido para restablecer la contraseña de tu cuenta de {instanceTitle}."
@@ -80,7 +88,9 @@ public static class EmailTemplates
             ? $"El enlace vence en {hours} {(hours == 1 ? "hora" : "horas")} y solo puede usarse una vez."
             : $"The link expires in {hours} {(hours == 1 ? "hour" : "hours")} and can only be used once.";
         string ignore = es
-            ? "Si no lo pediste, ignorá este correo: tu contraseña no cambiará."
+            ? (vos
+                ? "Si no lo pediste, ignorá este correo: tu contraseña no cambiará."
+                : "Si no lo pediste, ignora este correo: tu contraseña no cambiará.")
             : "If you didn't ask for this, ignore this email: your password won't change.";
 
         return Compose(to, subject, instanceTitle, [intro], action, resetUrl, [expiry, ignore]);
@@ -94,21 +104,30 @@ public static class EmailTemplates
         string verifyUrl,
         TimeSpan lifetime)
     {
-        bool es = language == "es";
+        bool es = language.StartsWith("es", StringComparison.Ordinal);
+        bool vos = language == "es-ar";
         int hours = Math.Max(1, (int)Math.Round(lifetime.TotalHours));
 
         string subject = es
-            ? $"Confirmá tu correo en {instanceTitle}"
+            ? (vos
+                ? $"Confirmá tu correo en {instanceTitle}"
+                : $"Confirma tu correo en {instanceTitle}")
             : $"Confirm your email on {instanceTitle}";
         string intro = es
-            ? $"Hola {displayName}: confirmá que esta dirección es tuya para terminar de configurar tu cuenta de {instanceTitle}."
+            ? (vos
+                ? $"Hola {displayName}: confirmá que esta dirección es tuya para terminar de configurar tu cuenta de {instanceTitle}."
+                : $"Hola {displayName}: confirma que esta dirección es tuya para terminar de configurar tu cuenta de {instanceTitle}.")
             : $"Hi {displayName}, confirm this address is yours to finish setting up your {instanceTitle} account.";
         string action = es ? "Confirmar mi correo" : "Confirm my email";
         string expiry = es
-            ? $"El enlace vence en {hours} horas. Desde tu cuenta podés pedir uno nuevo."
+            ? (vos
+                ? $"El enlace vence en {hours} horas. Desde tu cuenta podés pedir uno nuevo."
+                : $"El enlace vence en {hours} horas. Desde tu cuenta puedes pedir uno nuevo.")
             : $"The link expires in {hours} hours. You can request a new one from your account.";
         string ignore = es
-            ? "Si no creaste una cuenta, ignorá este correo."
+            ? (vos
+                ? "Si no creaste una cuenta, ignorá este correo."
+                : "Si no creaste una cuenta, ignora este correo.")
             : "If you didn't create an account, ignore this email.";
 
         return Compose(to, subject, instanceTitle, [intro], action, verifyUrl, [expiry, ignore]);
@@ -122,7 +141,8 @@ public static class EmailTemplates
         string choosePasswordUrl,
         TimeSpan lifetime)
     {
-        bool es = language == "es";
+        bool es = language.StartsWith("es", StringComparison.Ordinal);
+        bool vos = language == "es-ar";
         int hours = Math.Max(1, (int)Math.Round(lifetime.TotalHours));
 
         string subject = es
@@ -133,7 +153,9 @@ public static class EmailTemplates
             : $"Hi {displayName}, an administrator created a {instanceTitle} account for you with this email address.";
         string action = es ? "Elegir mi contraseña" : "Choose my password";
         string expiry = es
-            ? $"El enlace vence en {hours} horas. Si vence, pedí uno nuevo con «¿Olvidaste tu contraseña?»."
+            ? (vos
+                ? $"El enlace vence en {hours} horas. Si vence, pedí uno nuevo con «¿Olvidaste tu contraseña?»."
+                : $"El enlace vence en {hours} horas. Si vence, pide uno nuevo con «¿Olvidaste tu contraseña?».")
             : $"The link expires in {hours} hours. If it does, request a new one with \"Forgot your password?\".";
 
         return Compose(to, subject, instanceTitle, [intro], action, choosePasswordUrl, [expiry]);
@@ -141,7 +163,7 @@ public static class EmailTemplates
 
     public static OutboundEmail Test(string to, string language, string instanceTitle)
     {
-        bool es = language == "es";
+        bool es = language.StartsWith("es", StringComparison.Ordinal);
         string subject = es ? $"Correo de prueba de {instanceTitle}" : $"{instanceTitle} test email";
         string body = es
             ? $"Si estás leyendo esto, {instanceTitle} puede enviar correos con la configuración SMTP guardada."
@@ -219,7 +241,14 @@ public static class EmailTemplates
 
     private static string? Normalize(string? language)
     {
-        string? twoLetter = language?.Trim().Split('-', '_')[0].ToLowerInvariant();
+        string? normalized = language?.Trim().Replace('_', '-').ToLowerInvariant();
+        if (normalized == "es-ar")
+        {
+            // Rioplatense Spanish (voseo); every other "es-*" is neutral.
+            return normalized;
+        }
+
+        string? twoLetter = normalized?.Split('-')[0];
         return twoLetter is "en" or "es" ? twoLetter : null;
     }
 

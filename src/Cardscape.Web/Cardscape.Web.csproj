@@ -39,6 +39,8 @@
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="Microsoft.Extensions.Localization" />
     <PackageReference Include="Radzen.Blazor" />
+    <PackageReference Include="Markdig" />
+    <PackageReference Include="HtmlSanitizer" />
     <PackageReference Include="Serilog" />
     <PackageReference Include="Serilog.Enrichers.Environment" />
     <PackageReference Include="Serilog.Enrichers.Thread" />
@@ -72,6 +74,9 @@
   -->
   <ItemGroup>
     <Content Include="Resources\SharedResource.es.resx" Link="Resources\SharedResource.es.resx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SharedResource.es-AR.resx" Link="Resources\SharedResource.es-AR.resx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

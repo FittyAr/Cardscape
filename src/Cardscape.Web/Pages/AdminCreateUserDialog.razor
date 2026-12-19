@@ -18,13 +18,13 @@
             <RadzenFormField Text="@L["AuthEmail"]" Component="new-user-email">
                 <RadzenTextBox @bind-Value="model.Email" Name="new-user-email" Style="width:100%" autocomplete="off" />
             </RadzenFormField>
-            <RadzenRequiredValidator Component="new-user-email" Text="@L["AuthEmailRequired"]" />
+            <RequiredValidator Component="new-user-email" Text="@L["AuthEmailRequired"]" />
             <RadzenEmailValidator Component="new-user-email" Text="@L["ValidationEmail"]" />
 
             <RadzenFormField Text="@L["AuthDisplayName"]" Component="new-user-name">
                 <RadzenTextBox @bind-Value="model.DisplayName" Name="new-user-name" Style="width:100%" autocomplete="off" />
             </RadzenFormField>
-            <RadzenRequiredValidator Component="new-user-name" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="new-user-name" Text="@L["ValidationRequired"]" />
 
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenSwitch @bind-Value="model.IsAdmin" Name="new-user-admin" aria-label="@L["AdminCreateUserAdmin"]" />

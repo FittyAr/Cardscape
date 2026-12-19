@@ -36,7 +36,15 @@ public abstract class DueDatesPageBase : CultureReactiveComponentBase
         await LoadAsync();
     }
 
-    protected void OpenCard(Guid cardId) => Navigation.NavigateTo($"cards/{cardId}");
+    /// <summary>Opens the card in the side panel over its board.</summary>
+    protected void OpenCard(CalendarEntryDto entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        Navigation.NavigateTo($"boards/{entry.BoardId}?card={entry.CardId}");
+    }
+
+    protected static bool IsDueToday(CalendarEntryDto entry) =>
+        entry.DueDate.LocalDateTime.Date == DateTime.Today;
 
     /// <summary>Hook for pages that derive view state (groupings, projections) from <see cref="Entries"/>.</summary>
     protected virtual void OnEntriesLoaded()

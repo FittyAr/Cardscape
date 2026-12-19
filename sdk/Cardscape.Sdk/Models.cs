@@ -246,6 +246,7 @@ public sealed record BoardColorRequest(
 /// <param name="IsArchived"><see langword="true"/> when the list is archived; otherwise, <see langword="false"/>.</param>
 /// <param name="CreatedAt">The creation timestamp in UTC.</param>
 /// <param name="CardCount">The number of cards in the list.</param>
+/// <param name="WipLimit">The optional work-in-progress limit shown on the column.</param>
 public sealed record BoardListDto(
     [property: JsonPropertyName("id")] Guid Id,
     [property: JsonPropertyName("boardId")] Guid BoardId,
@@ -253,7 +254,8 @@ public sealed record BoardListDto(
     [property: JsonPropertyName("position")] double Position,
     [property: JsonPropertyName("isArchived")] bool IsArchived,
     [property: JsonPropertyName("createdAt")] DateTimeOffset CreatedAt,
-    [property: JsonPropertyName("cardCount")] int CardCount);
+    [property: JsonPropertyName("cardCount")] int CardCount,
+    [property: JsonPropertyName("wipLimit")] int? WipLimit = null);
 
 /// <summary>Provides the values required to create a list.</summary>
 /// <param name="BoardId">The board that will own the list.</param>
@@ -264,8 +266,16 @@ public sealed record CreateListRequest(
 
 /// <summary>Provides the values used to copy a list.</summary>
 /// <param name="Name">The name of the copy; defaults to the source list name.</param>
+/// <param name="IncludeCards">Copy the open cards (default <see langword="true"/>).</param>
+/// <param name="IncludeChecklists">Copy each card's checklists (default <see langword="true"/>).</param>
+/// <param name="IncludeLabelsAndMembers">Copy each card's labels and members (default <see langword="true"/>).</param>
+/// <param name="IncludeAttachments">Duplicate each card's attachments (default <see langword="false"/>).</param>
 public sealed record CopyListRequest(
-    [property: JsonPropertyName("name")] string? Name = null);
+    [property: JsonPropertyName("name")] string? Name = null,
+    [property: JsonPropertyName("includeCards")] bool? IncludeCards = null,
+    [property: JsonPropertyName("includeChecklists")] bool? IncludeChecklists = null,
+    [property: JsonPropertyName("includeLabelsAndMembers")] bool? IncludeLabelsAndMembers = null,
+    [property: JsonPropertyName("includeAttachments")] bool? IncludeAttachments = null);
 
 // ── Cards ──────────────────────────────────────────────
 /// <summary>Represents a card and its workflow state.</summary>
@@ -289,6 +299,7 @@ public sealed record CopyListRequest(
 /// <param name="MirrorOfCardId">The source card identifier when this card is a mirror.</param>
 /// <param name="LabelIds">The identifiers of the labels attached to the card.</param>
 /// <param name="MemberIds">The identifiers of the assigned users, in assignment order.</param>
+/// <param name="CoverAttachmentId">The image attachment used as the card cover, if any.</param>
 public sealed record CardDto(
     [property: JsonPropertyName("id")] Guid Id,
     [property: JsonPropertyName("listId")] Guid ListId,
@@ -309,7 +320,8 @@ public sealed record CardDto(
     [property: JsonPropertyName("snoozeUntil")] DateTimeOffset? SnoozeUntil,
     [property: JsonPropertyName("mirrorOfCardId")] Guid? MirrorOfCardId,
     [property: JsonPropertyName("labelIds")] IReadOnlyList<Guid>? LabelIds = null,
-    [property: JsonPropertyName("memberIds")] IReadOnlyList<Guid>? MemberIds = null);
+    [property: JsonPropertyName("memberIds")] IReadOnlyList<Guid>? MemberIds = null,
+    [property: JsonPropertyName("coverAttachmentId")] Guid? CoverAttachmentId = null);
 
 /// <summary>Represents the compact card projection returned by board lists.</summary>
 public sealed record CardSummaryDto(
@@ -331,7 +343,8 @@ public sealed record CardSummaryDto(
     [property: JsonPropertyName("coverColor")] string? CoverColor = null,
     [property: JsonPropertyName("hasDescription")] bool HasDescription = false,
     [property: JsonPropertyName("attachmentCount")] int AttachmentCount = 0,
-    [property: JsonPropertyName("isArchived")] bool IsArchived = false);
+    [property: JsonPropertyName("isArchived")] bool IsArchived = false,
+    [property: JsonPropertyName("coverAttachmentId")] Guid? CoverAttachmentId = null);
 
 /// <summary>Represents a label shown on a card in the board listing.</summary>
 public sealed record CardSummaryLabelDto(

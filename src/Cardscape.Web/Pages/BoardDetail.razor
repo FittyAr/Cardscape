@@ -16,7 +16,19 @@
 
 <PageTitle>@(_board?.Name ?? L["GitHubBoard"]) @L["PageTitleSuffix"]</PageTitle>
 
-@if (_board is null)
+@if (_boardNotFound)
+{
+    @* A board the caller cannot open (or that no longer exists) used to
+       leave the loading skeleton on screen forever. *@
+    <div class="cs-empty">
+        <RadzenIcon Icon="search_off" />
+        <RadzenText Text="@L["BoardNotFoundTitle"]" TextStyle="TextStyle.H5" TagName="TagName.H2" Class="rz-m-0" />
+        <span>@L["BoardNotFoundBody"]</span>
+        <RadzenButton Text="@L["CardNotFoundBack"]" Icon="arrow_back" ButtonStyle="ButtonStyle.Primary"
+                      Click="@(() => Nav.NavigateTo("workspaces"))" />
+    </div>
+}
+else if (_board is null)
 {
     <div class="cs-full-bleed">
         <KanbanBoard TItem="CardSummaryDto" Columns="null" />
@@ -87,6 +99,16 @@ else
                               Variant="@(IsFiltering ? Variant.Flat : Variant.Text)"
                               aria-expanded="@(_showFilters ? "true" : "false")"
                               Click="@(() => _showFilters = !_showFilters)" />
+                <RadzenButton Text="@L["BoardQuickMyCards"]" Icon="person"
+                              ButtonStyle="@(MyCardsOn ? ButtonStyle.Primary : ButtonStyle.Base)"
+                              Variant="@(MyCardsOn ? Variant.Flat : Variant.Text)"
+                              aria-pressed="@(MyCardsOn ? "true" : "false")"
+                              Click="@ToggleMyCardsAsync" />
+                <RadzenButton Text="@L["BoardQuickThisWeek"]" Icon="date_range"
+                              ButtonStyle="@(ThisWeekOn ? ButtonStyle.Primary : ButtonStyle.Base)"
+                              Variant="@(ThisWeekOn ? Variant.Flat : Variant.Text)"
+                              aria-pressed="@(ThisWeekOn ? "true" : "false")"
+                              Click="@ToggleThisWeek" />
                 <RadzenButton Text="@L["BoardActionDashboard"]" Icon="insights" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                               Click="@(() => Nav.NavigateTo($"boards/{BoardId}/dashboard"))" />
                 <RadzenButton Text="@L["ActivityTitle"]" Icon="history" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
@@ -96,6 +118,8 @@ else
                         <RadzenMenuItem Text="@(_showSnoozed ? L["BoardHideSnoozed"] : L["BoardShowSnoozed"])" Icon="snooze" Click="@ToggleSnoozedAsync" />
                         <RadzenMenuItem Text="@L["CustomFieldsTitle"]" Icon="tune" Path="@($"boards/{BoardId}/custom-fields")" />
                         <RadzenMenuItem Text="@L["ExtensionsTitle"]" Icon="extension" Path="@($"boards/{BoardId}/extensions")" />
+                        <RadzenMenuItem Text="@L["AutomationTitle"]" Icon="bolt" Path="@($"boards/{BoardId}/automation")" />
+                        <RadzenMenuItem Text="@L["WebhooksTitle"]" Icon="webhook" Path="@($"boards/{BoardId}/webhooks")" />
                         <RadzenMenuItem Text="@L["BoardArchivedItems"]" Icon="inventory_2" Click="@ToggleArchivedAsync" />
                         <RadzenMenuItem Text="@L["BoardSettings"]" Icon="settings" Click="@ToggleSettings" />
                     </RadzenMenuItem>
@@ -174,7 +198,7 @@ else
                         </div>
                     </div>
                     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.SpaceBetween">
-                        <span class="cs-filter-count" role="status">@L["BoardFilterMatches", VisibleCardCount]</span>
+                        <span class="cs-filter-count" role="status">@L.Plural("BoardFilterMatches", VisibleCardCount)</span>
                         <RadzenButton Text="@L["BoardFilterClear"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                                       Disabled="@(!IsFiltering)" Click="@ClearFilters" />
                     </RadzenStack>
@@ -219,7 +243,7 @@ else
                                 <li class="cs-archived-item">
                                     <RadzenIcon Icon="article" />
                                     <span class="cs-archived-name">
-                                        <RadzenLink Text="@card.Title" Path="@($"cards/{card.Id}/{BoardId}")" />
+                                        <RadzenLink Text="@card.Title" Path="@($"boards/{BoardId}?card={card.Id}")" />
                                         <span class="cs-muted">@ArchivedCardListName(card)</span>
                                     </span>
                                     <RadzenButton Text="@L["ActionRestore"]" Icon="unarchive" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
@@ -250,7 +274,7 @@ else
                         <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.Start">
                             <RadzenStack Gap="0.25rem" Style="flex: 1;">
                                 <RadzenTextBox @bind-Value="_renameModel.NewName" Name="board-name" Placeholder="@L["BoardNewName"]" Style="width:100%" />
-                                <RadzenRequiredValidator Component="board-name" Text="@L["ValidationRequired"]" />
+                                <RequiredValidator Component="board-name" Text="@L["ValidationRequired"]" />
                             </RadzenStack>
                             <RadzenButton Text="@L["CustomFieldsRename"]" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" />
                         </RadzenStack>
@@ -331,7 +355,12 @@ else
                         @onclick="@(() => { if (listDto is not null) StartRenamingList(listDto); })"
                         @onkeydown="@(e => { if (listDto is not null) OnListTitleKeyDown(e, listDto); })">@column.Title</h2>
                 }
-                <span class="cs-column-count">@column.Cards.Count</span>
+                @{
+                    int? wip = listDto?.WipLimit;
+                    bool overWip = wip is { } cap && column.Cards.Count > cap;
+                }
+                <span class="cs-column-count @(overWip ? "is-over" : null)"
+                      title="@(wip is { } limit ? L["ListWipCount", column.Cards.Count, limit].Value : null)">@(wip is { } max ? $"{column.Cards.Count} / {max}" : column.Cards.Count.ToString(System.Globalization.CultureInfo.CurrentCulture))</span>
                 @if (listDto is not null)
                 {
                     <RadzenMenu Responsive="false" class="cs-column-menu">
@@ -342,6 +371,16 @@ else
                             {
                                 <RadzenMenuItem Text="@L["ListCopy"]" Icon="content_copy"
                                                 Click="@(() => PromptCopyListAsync(listId, listDto.Name))" />
+                                <RadzenMenuItem Text="@L["ListSortBy"]" Icon="sort">
+                                    <RadzenMenuItem Text="@L["ListSortTitle"]" Icon="sort_by_alpha" Click="@(() => SortListAsync(listId, ListCardSort.Title))" />
+                                    <RadzenMenuItem Text="@L["ListSortDueDate"]" Icon="event" Click="@(() => SortListAsync(listId, ListCardSort.DueDate))" />
+                                    <RadzenMenuItem Text="@L["ListSortNewest"]" Icon="arrow_downward" Click="@(() => SortListAsync(listId, ListCardSort.Newest))" />
+                                    <RadzenMenuItem Text="@L["ListSortOldest"]" Icon="arrow_upward" Click="@(() => SortListAsync(listId, ListCardSort.Oldest))" />
+                                </RadzenMenuItem>
+                                <RadzenMenuItem Text="@L["ListWipLimit"]" Icon="speed"
+                                                Click="@(() => PromptWipLimitAsync(listId, listDto.WipLimit))" />
+                                <RadzenMenuItem Text="@L["ListArchiveAllCards"]" Icon="inventory_2"
+                                                Click="@(() => ArchiveAllCardsAsync(listId))" />
                             }
                             <RadzenMenuItem Text="@L["BoardMoveListStart"]" Icon="first_page"
                                             Click="@(() => MoveListToPositionAsync(listId, 0.0d))" />
@@ -380,7 +419,11 @@ else
                      @ondragenter="@(() => OnCardDragEnter(card))"
                      @onkeydown="@(e => OnCardKeyDown(e, card))"
                      @onclick="@(() => OpenCard(card))">
-                    @if (card.CoverColor is not null)
+                    @if (card.CoverAttachmentId is { } coverId)
+                    {
+                        <AttachmentImage CardId="@card.Id" AttachmentId="@coverId" Class="cs-card-cover-image" />
+                    }
+                    else if (card.CoverColor is not null)
                     {
                         <span class="cs-card-cover" style="--cs-cover-color: @card.CoverColor" aria-hidden="true"></span>
                     }
@@ -405,6 +448,21 @@ else
                         </span>
                         <span class="cs-card-title">@card.Title</span>
                     </span>
+                    @if (_cardFieldValues.TryGetValue(card.Id, out List<CustomFieldValueDto>? fieldValues) && fieldValues.Count > 0)
+                    {
+                        <span class="cs-card-fields">
+                            @foreach (CustomFieldValueDto value in fieldValues)
+                            {
+                                if (CardFrontFields.Format(value, L) is { } text)
+                                {
+                                    <span class="cs-card-field" title="@value.FieldName">
+                                        <span class="cs-card-field-name">@value.FieldName</span>
+                                        <span class="cs-card-field-value">@text</span>
+                                    </span>
+                                }
+                            }
+                        </span>
+                    }
                     @{
                         bool hasMembers = card.Members is { Count: > 0 };
                         bool hasBadges = card.DueDate is not null || card.IsCompleted || card.MirrorOfCardId is not null
@@ -511,7 +569,7 @@ else
                                 <RadzenTextBox @ref="_listComposerBox" @bind-Value="_addListModel.Name" Immediate="true" Name="list-name" Placeholder="@L["BoardListName"]"
                                                Style="width:100%" class="cs-composer-input"
                                                @onkeydown="@OnAddListKeyDownAsync" />
-                                <RadzenRequiredValidator Component="list-name" Text="@L["ValidationRequired"]" />
+                                <RequiredValidator Component="list-name" Text="@L["ValidationRequired"]" />
                                 <div class="cs-composer-actions">
                                     <RadzenButton Text="@L["BoardAddList"]" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary"
                                                   Size="ButtonSize.Small" IsBusy="@_addingList" />

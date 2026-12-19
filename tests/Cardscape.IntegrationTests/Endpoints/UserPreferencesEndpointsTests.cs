@@ -148,15 +148,19 @@ public sealed class UserPreferencesEndpointsTests
     }
 
     [Fact]
-    public async Task Put_BeforeCreate_Returns404()
+    public async Task Put_BeforeCreate_CreatesTheRow()
     {
         HttpClient client = await CreateAuthenticatedClientAsync();
-        // No POST first — the row does not exist.
+        // No POST first: the PUT upserts from the instance defaults.
         HttpResponseMessage put = await client.PutAsJsonAsync(
             "api/users/me/preferences",
             new { themeName = "humanistic" },
             TestContext.Current.CancellationToken);
-        put.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        put.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        HttpResponseMessage get = await client.GetAsync("api/users/me/preferences", TestContext.Current.CancellationToken);
+        get.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await get.Content.ReadAsStringAsync(TestContext.Current.CancellationToken)).Should().Contain("humanistic");
     }
 
     [Fact]

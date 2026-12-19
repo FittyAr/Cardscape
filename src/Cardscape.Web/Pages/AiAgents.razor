@@ -64,7 +64,7 @@
                     <RadzenTextBox @bind-Value="createModel.Name" Name="agent-name" MaxLength="80"
                                    Placeholder="@L["AgentsNamePlaceholder"]" Style="width:100%" />
                 </LabeledField>
-                <RadzenRequiredValidator Component="agent-name" Text="@L["ValidationRequired"]" />
+                <RequiredValidator Component="agent-name" Text="@L["ValidationRequired"]" />
 
                 <RadzenText Text="@L["AgentsPermissions"]" TextStyle="TextStyle.Subtitle2" TagName="TagName.H3" class="rz-mt-3 rz-mb-1" />
                 <RadzenText Text="@L["AgentsPermissionsHelp"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary rz-mb-2" />

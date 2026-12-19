@@ -144,7 +144,7 @@
                         <RadzenDropDown TValue="BoardMemberRole" @bind-Value="_guestBoardRole" Data="@GuestRoles"
                                         TextProperty="Label" ValueProperty="Value"
                                         aria-label="@L["BoardMembersInviteGuestRoleAria"]" Style="width: 9rem;" />
-                        <RadzenButton Text="@L["BoardMembersInviteGuest"]" Icon="forward_to_inbox" ButtonStyle="ButtonStyle.Secondary"
+                        <RadzenButton Text="@L["BoardMembersInviteGuest"]" Icon="forward_to_inbox" ButtonStyle="ButtonStyle.Primary"
                                       Disabled="@_invitingGuest"
                                       IsBusy="@_invitingGuest"
                                       Click="@InviteGuestAsync" />
@@ -160,7 +160,7 @@
                     <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" Wrap="FlexWrap.Wrap">
                         <RadzenButton Text="@(_guestLinkCopied ? L["MembersInvitationLinkCopied"] : L["MembersInvitationCopyLink"])"
                                       Icon="@(_guestLinkCopied ? "check" : "content_copy")"
-                                      ButtonStyle="ButtonStyle.Secondary" Size="ButtonSize.Small" Click="@CopyGuestLinkAsync" />
+                                      ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Size="ButtonSize.Small" Click="@CopyGuestLinkAsync" />
                         <RadzenButton Text="@L["BoardMembersInviteAnotherGuest"]" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small"
                                       Click="@ResetGuestInvite" />
                     </RadzenStack>

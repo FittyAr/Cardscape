@@ -19,6 +19,7 @@ public sealed partial class BoardDetail
         NoDate,
         Overdue,
         DueSoon,
+        DueThisWeek,
         Completed,
         Open,
     }
@@ -79,10 +80,47 @@ public sealed partial class BoardDetail
         DueFilter.NoDate => card.DueDate is null,
         DueFilter.Overdue => !card.IsCompleted && card.DueDate is { } due && due < _now,
         DueFilter.DueSoon => !card.IsCompleted && card.DueDate is { } due && due >= _now && due - _now <= TimeSpan.FromHours(48),
+        DueFilter.DueThisWeek => !card.IsCompleted && card.DueDate is { } due && IsThisWeek(due),
         DueFilter.Completed => card.IsCompleted,
         DueFilter.Open => !card.IsCompleted,
         _ => true,
     };
+
+    // The calendar week of the user's culture (Monday in es, Sunday in en).
+    private static bool IsThisWeek(DateTimeOffset due)
+    {
+        DateTime today = DateTime.Today;
+        int offset = (7 + (today.DayOfWeek - System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek)) % 7;
+        DateTime start = today.AddDays(-offset);
+        DateTime day = due.LocalDateTime.Date;
+        return day >= start && day < start.AddDays(7);
+    }
+
+    // ── Quick filters (one click, M7) ─────────────────────────
+    [Inject] private Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider AuthState { get; set; } = default!;
+
+    private Guid? _meId;
+
+    private bool MyCardsOn => _meId is { } me && _filterMembers.Contains(me);
+
+    private bool ThisWeekOn => _filterDue.Contains(DueFilter.DueThisWeek);
+
+    private async Task ToggleMyCardsAsync()
+    {
+        if (_meId is null)
+        {
+            var state = await AuthState.GetAuthenticationStateAsync();
+            string? id = state.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            _meId = Guid.TryParse(id, out Guid parsed) ? parsed : null;
+        }
+
+        if (_meId is { } me)
+        {
+            Toggle(_filterMembers, me);
+        }
+    }
+
+    private void ToggleThisWeek() => Toggle(_filterDue, DueFilter.DueThisWeek);
 
     private static void Toggle<T>(HashSet<T> set, T value)
     {
@@ -105,6 +143,7 @@ public sealed partial class BoardDetail
         DueFilter.NoDate => L["BoardFilterNoDate"],
         DueFilter.Overdue => L["BoardFilterOverdue"],
         DueFilter.DueSoon => L["BoardFilterDueSoon"],
+        DueFilter.DueThisWeek => L["BoardFilterDueThisWeek"],
         DueFilter.Completed => L["BoardFilterCompleted"],
         _ => L["BoardFilterOpen"],
     };
@@ -396,24 +435,80 @@ public sealed partial class BoardDetail
     // ── Copy list ────────────────────────────────────────────
     private async Task PromptCopyListAsync(Guid listId, string currentName)
     {
-        object? result = await DialogService.OpenAsync<RenameListDialog>(
-            L["ListCopy"],
+        object? result = await DialogService.OpenAsync<CopyListDialog>(
+            L["ListCopyTitle"],
             new Dictionary<string, object?>
             {
-                { "CurrentName", currentName },
-                { "Heading", L["ListCopyTitle"].Value },
-                { "Blurb", L["ListCopyBlurb"].Value },
-                { "ConfirmText", L["ListCopyConfirm"].Value },
+                { nameof(CopyListDialog.CurrentName), L["ListCopyDefaultName", currentName].Value },
             },
-            new DialogOptions { Width = "420px", Height = "auto", CloseDialogOnOverlayClick = true });
+            new DialogOptions { Width = "min(440px, 95vw)", Height = "auto", CloseDialogOnOverlayClick = true });
 
-        if (result is string name && !string.IsNullOrWhiteSpace(name))
+        if (result is CopyListChoice choice)
         {
-            ApiResult<BoardListDto> copy = await ListsApi.CopyAsync(listId, name);
+            ApiResult<BoardListDto> copy = await ListsApi.CopyAsync(listId, choice);
             if (copy.IsSuccess)
             {
                 await ReloadListsAndCardsAsync();
             }
         }
+    }
+
+    // ── List menu: WIP limit, sort, archive all (M3) ──────────
+    private async Task PromptWipLimitAsync(Guid listId, int? current)
+    {
+        object? result = await DialogService.OpenAsync<ListLimitDialog>(
+            L["ListWipLimit"],
+            new Dictionary<string, object?> { { nameof(ListLimitDialog.Current), current } },
+            new DialogOptions { Width = "min(380px, 95vw)", Height = "auto", CloseDialogOnOverlayClick = true });
+
+        if (result is int limit)
+        {
+            ApiResult<BoardListDto> set = await ListsApi.SetLimitAsync(listId, limit > 0 ? limit : null);
+            if (set.IsSuccess)
+            {
+                await ReloadListsAndCardsAsync();
+            }
+            else
+            {
+                // e.g. a soft limit above a hard cap set by an agent.
+                Notifications.Notify(new NotificationMessage
+                {
+                    Severity = NotificationSeverity.Error,
+                    Summary = L["ListWipLimit"],
+                    Detail = set.Error ?? string.Empty,
+                    Duration = 6000,
+                });
+            }
+        }
+    }
+
+    private async Task SortListAsync(Guid listId, ListCardSort sort)
+    {
+        ApiResult result = await ListsApi.SortAsync(listId, sort);
+        if (result.IsSuccess)
+        {
+            await ReloadListsAndCardsAsync();
+        }
+    }
+
+    private async Task ArchiveAllCardsAsync(Guid listId)
+    {
+        ApiResult<IReadOnlyList<Guid>> result = await ListsApi.ArchiveCardsAsync(listId);
+        if (!result.IsSuccess || result.Value is not { Count: > 0 } archived)
+        {
+            return;
+        }
+
+        await ReloadListsAndCardsAsync();
+        Notifications.ShowUndo(L["UndoCardsArchived"], L.Plural("UndoCardsArchivedCount", archived.Count), async () =>
+        {
+            foreach (Guid cardId in archived)
+            {
+                await CardsApi.RestoreAsync(cardId);
+            }
+
+            await ReloadListsAndCardsAsync();
+            await InvokeAsync(StateHasChanged);
+        });
     }
 }

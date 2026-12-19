@@ -8,10 +8,11 @@ public sealed record CustomFieldDefinitionDto(
     string Name,
     CustomFieldKind Kind,
     string OptionsJson,
-    int Position)
+    int Position,
+    bool ShowOnCard = false)
 {
     public static CustomFieldDefinitionDto FromEntity(CustomFieldDefinition d) => new(
-        d.Id.Value, d.BoardId.Value, d.Name, d.Kind, d.OptionsJson, d.Position);
+        d.Id.Value, d.BoardId.Value, d.Name, d.Kind, d.OptionsJson, d.Position, d.ShowOnCard);
 }
 
 public sealed record CustomFieldValueDto(

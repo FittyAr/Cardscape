@@ -135,7 +135,8 @@ public static class ListCardsForBoardQueryHandler
                     CoverColor: card.CoverColor?.Value,
                     HasDescription: !string.IsNullOrWhiteSpace(card.Description.Value),
                     AttachmentCount: attachmentCounts.GetValueOrDefault(id),
-                    IsArchived: card.IsArchived);
+                    IsArchived: card.IsArchived,
+                    CoverAttachmentId: card.CoverAttachmentId);
             })
             .ToList();
 

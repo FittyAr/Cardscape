@@ -7,7 +7,8 @@ public sealed record CustomFieldDefinitionDto(
     string Name,
     CustomFieldKind Kind,
     string OptionsJson,
-    int Position);
+    int Position,
+    bool ShowOnCard = false);
 
 public sealed record CustomFieldValueDto(
     Guid FieldDefinitionId,

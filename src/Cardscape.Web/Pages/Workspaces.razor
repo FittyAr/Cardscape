@@ -25,7 +25,7 @@
             <LabeledField Text="@L["WorkspacesName"]" Component="ws-name">
                 <RadzenTextBox @bind-Value="createModel.Name" Name="ws-name" Style="width:100%" />
             </LabeledField>
-            <RadzenRequiredValidator Component="ws-name" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="ws-name" Text="@L["ValidationRequired"]" />
 
             @* Data residency is an opt-in feature. The dropdown only
                appears when `Features:DataResidencyEnabled` is true in
@@ -86,7 +86,7 @@ else
                 <span class="cs-workspace-card-text">
                     <span class="cs-workspace-card-name">@ws.Name</span>
                     <span class="cs-workspace-card-meta">
-                        @L["HomeWorkspaceMembers", ws.MemberCount] · @ws.CreatedAt.LocalDateTime.ToString("d")
+                        @L.Plural("HomeWorkspaceMembers", ws.MemberCount) · @ws.CreatedAt.LocalDateTime.ToString("d")
                     </span>
                     @if ((dataResidencyEnabled && ws.Region != Region.Unspecified) || ws.IsArchived || ws.CallerIsGuest)
                     {

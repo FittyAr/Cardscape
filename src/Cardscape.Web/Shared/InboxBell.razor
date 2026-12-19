@@ -27,7 +27,7 @@
     private int count;
     private readonly CancellationTokenSource refreshCts = new();
     private Task? refreshTask;
-    private string InboxAccessibleName => count > 0 ? L["InboxUnreadCount", count] : L["InboxTitle"];
+    private string InboxAccessibleName => count > 0 ? L.Plural("InboxUnreadCount", count) : L["InboxTitle"];
     private Microsoft.AspNetCore.Components.Authorization.AuthenticationState? authState;
 
     protected override async Task OnInitializedAsync()

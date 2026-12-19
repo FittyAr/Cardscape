@@ -42,6 +42,9 @@ else
                     <RadzenTabsItem Text="@L["SettingsTabLimits"]" Icon="speed">
                         <LimitSettingsPanel Model="@draft.Limits" />
                     </RadzenTabsItem>
+                    <RadzenTabsItem Text="@L["SettingsTabDisplay"]" Icon="visibility">
+                        <DisplaySettingsPanel Model="@draft.Display" />
+                    </RadzenTabsItem>
                     <RadzenTabsItem Text="@L["SettingsTabAi"]" Icon="auto_awesome">
                         <RadzenStack Gap="1rem">
                             <AiSettingsPanel Model="@draft.Ai" HasUnsavedChanges="@Editor.HasChanges" />
@@ -90,7 +93,7 @@ else
 
 @code {
     // Tab order, used to open a tab from ?tab=… (old /admin/seeder links).
-    private const int SeederTabIndex = 6;
+    private const int SeederTabIndex = 7;
 
     [SupplyParameterFromQuery(Name = "tab")] public string? Tab { get; set; }
 

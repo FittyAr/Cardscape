@@ -8,10 +8,23 @@
     [Parameter] public string? Subtitle { get; set; }
     [Parameter] public RenderFragment? Actions { get; set; }
     [Parameter] public string? Hint { get; set; }
+
+    // Optional "back" link rendered above the title, for sub-pages
+    // (board automation, webhooks, custom fields…) that are otherwise
+    // dead ends without the browser's back button.
+    [Parameter] public string? BackHref { get; set; }
+    [Parameter] public string? BackText { get; set; }
 }
 
 <header class="cs-page-header">
     <div class="cs-page-header-text">
+        @if (!string.IsNullOrEmpty(BackHref))
+        {
+            <a href="@BackHref" class="cs-page-header-back">
+                <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                <span>@BackText</span>
+            </a>
+        }
         <RadzenText Text="@Title" TextStyle="TextStyle.H4" TagName="TagName.H1" class="cs-page-header-title" />
         @if (!string.IsNullOrEmpty(Subtitle))
         {

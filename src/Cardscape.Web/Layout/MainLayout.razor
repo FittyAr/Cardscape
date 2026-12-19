@@ -10,6 +10,8 @@
 @inject IStringLocalizer<SharedResource> L
 @inject CultureSwitcher Culture
 @inject PasswordChangeGate PasswordChange
+@inject KeyboardShortcuts Shortcuts
+@inject DialogService Dialogs
 
 @*
   BETA-3-UI-#14 — see test-results/BETA-TEST-REPORT.md.
@@ -42,6 +44,9 @@
                                 <RadzenProfileMenuItem Path="settings/appearance" Icon="palette" Text="@L["SettingsAppearance"]" />
                                 <RadzenProfileMenuItem Path="settings/two-factor" Icon="security" Text="@L["SettingsTwoFactor"]" />
                                 <RadzenProfileMenuItem Path="account/ai-agents" Icon="smart_toy" Text="@L["NavAiAgents"]" />
+                                <RadzenProfileMenuItem Path="settings/external-logins" Icon="link" Text="@L["ExternalLoginsTitle"]" />
+                                <RadzenProfileMenuItem Path="settings/oauth-apps" Icon="apps" Text="@L["OAuthAppsTitle"]" />
+                                <RadzenProfileMenuItem Path="change-password" Icon="password" Text="@L["NavChangePassword"]" />
                                 <RadzenProfileMenuItem Text="@L["AuthLogOut"]" Value="logout" Icon="logout" />
                             </ChildContent>
                             <Template>
@@ -74,6 +79,7 @@
                         <RadzenPanelMenuItem Text="@L["NavUsers"]" Path="admin/users" Icon="manage_accounts" />
                         <RadzenPanelMenuItem Text="@L["NavAuditLog"]" Path="admin/audit" Icon="history" />
                         <RadzenPanelMenuItem Text="@L["NavSystemSettings"]" Path="admin/settings" Icon="tune" />
+                        <RadzenPanelMenuItem Text="@L["McpSubscriptionsTitle"]" Path="admin/mcp-subscriptions" Icon="hub" />
                     </RadzenPanelMenu>
                 }
                 <div class="cs-sidebar-footer">Cardscape @AppInfo.Version</div>
@@ -158,6 +164,7 @@
         _bodyKey = $"body-{_mountedCulture}-{Guid.NewGuid():N}";
         Culture.Changed += OnCultureChangedAsync;
         PasswordChange.Changed += OnPasswordChangeRequired;
+        Shortcuts.Pressed += OnShortcutAsync;
         OnPasswordChangeRequired();
     }
 
@@ -185,6 +192,7 @@
             // changes are driven by LanguageSwitcher via
             // Culture.Changed.
             await Culture.InitializeAsync();
+            await Shortcuts.StartAsync();
             // App.razor's router gate usually loaded the culture before
             // the first render; remount the page only if it changed,
             // otherwise the freshly shown screen would flicker.
@@ -194,6 +202,31 @@
                 _bodyKey = $"body-{_mountedCulture}-{Guid.NewGuid():N}";
                 StateHasChanged();
             }
+        }
+    }
+
+    private bool _shortcutHelpOpen;
+
+    private async Task OnShortcutAsync(string key)
+    {
+        if (key != "?" || _shortcutHelpOpen)
+        {
+            return;
+        }
+
+        _shortcutHelpOpen = true;
+        try
+        {
+            await InvokeAsync(() => Dialogs.OpenAsync<ShortcutsHelpDialog>(L["ShortcutsTitle"], options: new DialogOptions
+            {
+                Width = "min(28rem, 95vw)",
+                CloseDialogOnEsc = true,
+                CloseDialogOnOverlayClick = true,
+            }));
+        }
+        finally
+        {
+            _shortcutHelpOpen = false;
         }
     }
 
@@ -213,6 +246,7 @@
     {
         Culture.Changed -= OnCultureChangedAsync;
         PasswordChange.Changed -= OnPasswordChangeRequired;
+        Shortcuts.Pressed -= OnShortcutAsync;
     }
 
     void ToggleSidebar() => sidebarExpanded = !sidebarExpanded;

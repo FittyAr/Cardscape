@@ -1,0 +1,78 @@
+@* "Copy list" (M8): the new name plus what to copy. Returns a
+   CopyListChoice on confirm, or null on cancel. *@
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@inject DialogService Dialog
+
+<RadzenStack Gap="1rem">
+    <RadzenText Text="@L["ListCopyBlurb"]" TextStyle="TextStyle.Body2" class="rz-color-text-secondary" />
+
+    <RadzenFormField Text="@L["BoardListName"]" Component="copy-list-name" Style="width:100%">
+        <RadzenTextBox @bind-Value="_name" Name="copy-list-name" Style="width:100%" @ref="_input" Immediate="true"
+                       @onkeydown="@OnKeyDown" />
+    </RadzenFormField>
+
+    <RadzenStack Gap="0.5rem">
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
+            <RadzenCheckBox @bind-Value="_cards" Name="copy-cards" />
+            <RadzenLabel Text="@L["ListCopyIncludeCards"]" Component="copy-cards" />
+        </RadzenStack>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="cs-indent">
+            <RadzenCheckBox @bind-Value="_checklists" Name="copy-checklists" Disabled="@(!_cards)" />
+            <RadzenLabel Text="@L["ListCopyIncludeChecklists"]" Component="copy-checklists" />
+        </RadzenStack>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="cs-indent">
+            <RadzenCheckBox @bind-Value="_labelsAndMembers" Name="copy-labels" Disabled="@(!_cards)" />
+            <RadzenLabel Text="@L["ListCopyIncludeLabelsAndMembers"]" Component="copy-labels" />
+        </RadzenStack>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="cs-indent">
+            <RadzenCheckBox @bind-Value="_attachments" Name="copy-attachments" Disabled="@(!_cards)" />
+            <RadzenLabel Text="@L["ListCopyIncludeAttachments"]" Component="copy-attachments" />
+        </RadzenStack>
+        <RadzenText Text="@L["ListCopyNotCopied"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary" />
+    </RadzenStack>
+
+    <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
+        <RadzenButton Text="@L["CommonCancel"]" ButtonStyle="ButtonStyle.Light" Click="@(() => Dialog.Close(null))" />
+        <RadzenButton Text="@L["ListCopyConfirm"]" ButtonStyle="ButtonStyle.Primary"
+                      Click="@Save" Disabled="@(string.IsNullOrWhiteSpace(_name))" />
+    </RadzenStack>
+</RadzenStack>
+
+@code {
+    [Parameter] public string CurrentName { get; set; } = string.Empty;
+
+    private string _name = string.Empty;
+    private bool _cards = true;
+    private bool _checklists = true;
+    private bool _labelsAndMembers = true;
+    private bool _attachments;
+    private RadzenTextBox? _input;
+
+    protected override void OnInitialized() => _name = CurrentName;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _input is not null)
+        {
+            await _input.FocusAsync();
+        }
+    }
+
+    private void Save()
+    {
+        if (!string.IsNullOrWhiteSpace(_name))
+        {
+            Dialog.Close(new CopyListChoice(_name.Trim(), _cards, _cards && _checklists, _cards && _labelsAndMembers, _cards && _attachments));
+        }
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.IsEnter)
+        {
+            Save();
+        }
+    }
+}

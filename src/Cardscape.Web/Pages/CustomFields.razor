@@ -13,7 +13,7 @@
 <PageTitle>@L["CustomFieldsTitle"] @L["PageTitleSuffix"]</PageTitle>
 
 <RadzenStack Gap="1rem" Class="rz-mx-auto" Style="max-width: 80rem;">
-    <PageHeader Title="@L["CustomFieldsTitle"]"
+    <PageHeader Title="@L["CustomFieldsTitle"]" BackHref="@($"boards/{BoardId}")" BackText="@L["ActivityBackToBoard"]"
                 Actions="@(NewFieldButton())" />
 
     <RadzenText TextStyle="TextStyle.Body2" class="rz-color-text-secondary">
@@ -49,7 +49,12 @@
                                 </RadzenText>
                             }
                         </RadzenStack>
-                        <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.Center">
+                        <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap">
+                            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.375rem" AlignItems="AlignItems.Center" class="rz-me-2">
+                                <RadzenSwitch Value="@field.ShowOnCard" Name="@($"show-{field.Id:N}")"
+                                              Change="@((bool on) => SetShowOnCardAsync(field, on))" />
+                                <RadzenLabel Text="@L["CustomFieldsShowOnCard"]" Component="@($"show-{field.Id:N}")" />
+                            </RadzenStack>
                             @if (renamingId == field.Id)
                             {
                                 <RadzenTextBox @bind-Value="renameValue" Style="width:200px" />
@@ -81,7 +86,7 @@
                 <LabeledField Text="@L["CustomFieldsName"]" Component="cf-name">
                     <RadzenTextBox @bind-Value="createModel.Name" Name="cf-name" Placeholder="@L["CustomFieldsNamePlaceholder"]" Style="width:100%" />
                 </LabeledField>
-                <RadzenRequiredValidator Component="cf-name" Text="@L["ValidationRequired"]" />
+                <RequiredValidator Component="cf-name" Text="@L["ValidationRequired"]" />
                 <LabeledField Text="@L["CustomFieldsKind"]" Component="cf-kind">
                     <RadzenDropDown @bind-Value="createModel.KindValue" Data="@AllKinds"
                                     TextProperty="Label" ValueProperty="Value" Name="cf-kind" Style="width:100%" />
@@ -92,7 +97,7 @@
                         <RadzenTextBox @bind-Value="createModel.OptionsRaw"
                                        Name="cf-options" Placeholder="@L["CustomFieldsOptionsPlaceholder"]" Style="width:100%" />
                     </LabeledField>
-                    <RadzenRequiredValidator Component="cf-options" Text="@L["CustomFieldsOptionsRequired"]" />
+                    <RequiredValidator Component="cf-options" Text="@L["CustomFieldsOptionsRequired"]" />
                 }
                 <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" Class="rz-mt-3">
                     <RadzenButton Text="@L["ActionCancel"]" ButtonStyle="ButtonStyle.Light" Click="@CancelCreate" />
@@ -242,6 +247,20 @@
         if (result.IsSuccess)
         {
             CancelRename();
+            await ReloadAsync();
+        }
+        else
+        {
+            error = result.Error;
+        }
+    }
+
+    // M1 — show the value on the board's card fronts.
+    private async Task SetShowOnCardAsync(CustomFieldDefinitionDto field, bool on)
+    {
+        ApiResult<CustomFieldDefinitionDto> result = await CustomFieldsClient.SetShowOnCardAsync(BoardId, field.Id, on);
+        if (result.IsSuccess)
+        {
             await ReloadAsync();
         }
         else

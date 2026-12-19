@@ -1,0 +1,233 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version"><value>2.0</value>
+  </resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="HomeLeadAuthorized" xml:space="preserve"><value>Entrá a un tablero destacado o abrí un espacio de trabajo para seguir.</value></data>
+  <data name="HomeWorkspacesBlurb" xml:space="preserve"><value>Elegí un espacio de trabajo para ver sus tableros.</value></data>
+  <data name="HomeWorkspacesEmpty" xml:space="preserve"><value>Todavía no hay espacios. Creá uno para empezar a organizar tableros.</value></data>
+  <data name="HomeStarredBlurb" xml:space="preserve"><value>Saltá rápidamente a los tableros que destacaste.</value></data>
+  <data name="HomeStarredEmpty" xml:space="preserve"><value>Destacá un tablero desde su encabezado para fijarlo acá.</value></data>
+  <data name="HomePointBoardsBody" xml:space="preserve"><value>Espacios, listas, tarjetas, calendario y planificador — la superficie que ya conocés, sin el candado del hosting.</value></data>
+  <data name="CalendarSubtitle" xml:space="preserve"><value>Tarjetas con vencimiento en {0}. Seleccioná una tarjeta para abrirla.</value></data>
+  <data name="InvitationsEmpty" xml:space="preserve"><value>No tenés invitaciones pendientes. El propietario del espacio de trabajo te enviará un enlace por email cuando haya una.</value></data>
+  <data name="InvitationsAcceptHint" xml:space="preserve"><value>Para aceptar una invitación, abrí el enlace de un solo uso que recibiste, o confirmá antes tu dirección de correo.</value></data>
+  <data name="InvitationMissingToken" xml:space="preserve"><value>Al enlace de invitación le falta el token. Abrí el enlace que te enviaron.</value></data>
+  <data name="InvitationAccepted" xml:space="preserve"><value>Ahora sos miembro de {0}.</value></data>
+  <data name="InvitationAcceptFailedHint" xml:space="preserve"><value>Si el enlace provino de alguien que no es el propietario del espacio de trabajo, puede estar dirigido a otro email. Iniciá sesión con el email que recibió la invitación o pedile al propietario que la reenvíe.</value></data>
+  <data name="InboxEmptyUnread" xml:space="preserve"><value>No tenés notificaciones sin leer.</value></data>
+  <data name="CustomFieldsEmpty" xml:space="preserve"><value>Todavía no hay campos personalizados. Creá uno para agregar datos estructurados a las tarjetas.</value></data>
+  <data name="ApiTokensRateLimitHelp" xml:space="preserve"><value>Usá 0 para desactivar el límite de este token.</value></data>
+  <data name="ApiTokensCopyNow" xml:space="preserve"><value>Copiá este secreto ahora. No volverá a mostrarse.</value></data>
+  <data name="ApiTokensScopeRequired" xml:space="preserve"><value>Seleccioná al menos un scope.</value></data>
+  <data name="AutomationEmpty" xml:space="preserve"><value>Todavía no hay reglas de automatización. Creá una para comenzar.</value></data>
+  <data name="AutomationPickList" xml:space="preserve"><value>Elegí una lista</value></data>
+  <data name="AutomationPickMember" xml:space="preserve"><value>Elegí una persona</value></data>
+  <data name="AutomationIncomplete" xml:space="preserve"><value>Completá todos los campos de la regla.</value></data>
+  <data name="MembersEmpty" xml:space="preserve"><value>Todavía no hay miembros. Invitá a alguien para comenzar.</value></data>
+  <data name="AuthSignInSubtitle" xml:space="preserve"><value>Continuá con un proveedor o usá tu email.</value></data>
+  <data name="AuthNoAccount" xml:space="preserve"><value>¿No tenés cuenta?</value></data>
+  <data name="AuthAlreadyAccount" xml:space="preserve"><value>¿Ya tenés una cuenta?</value></data>
+  <data name="AuthCreateAccountTitle" xml:space="preserve"><value>Creá tu cuenta</value></data>
+  <data name="AuthCreateAccountSubtitle" xml:space="preserve"><value>Unos pocos datos y ya podés abrir tu primer tablero.</value></data>
+  <data name="AuthForgotPasswordBlurb" xml:space="preserve"><value>Ingresá el email de tu cuenta y te enviaremos un enlace para restablecerla.</value></data>
+  <data name="AuthForgotPasswordSuccess" xml:space="preserve"><value>Si existe una cuenta con ese email, enviamos un enlace de recuperación. Revisá tu bandeja.</value></data>
+  <data name="AuthResetPasswordBlurb" xml:space="preserve"><value>Pegá el token del email y elegí una nueva contraseña.</value></data>
+  <data name="AuthResetPasswordSuccess" xml:space="preserve"><value>Tu contraseña fue restablecida. Ya podés iniciar sesión con la nueva.</value></data>
+  <data name="ValidationEmail" xml:space="preserve"><value>Ingresá una dirección de email válida.</value></data>
+  <data name="AuthOauthHoldOn" xml:space="preserve"><value>Aguantá un momento mientras terminamos el ingreso.</value></data>
+  <data name="WorkspacesEmpty" xml:space="preserve"><value>Aún no tenés espacios de trabajo. Creá el primero arriba.</value></data>
+  <data name="WorkspacesRegionPlaceholder" xml:space="preserve"><value>Elegí una región (por defecto, la del despliegue)</value></data>
+  <data name="WorkspaceSecurityRequireTwoFactorReadonlyBlurb" xml:space="preserve"><value>Solo el dueño del espacio de trabajo puede cambiar esta política. Pedile que la active si querés que 2FA sea obligatoria para todos los miembros.</value></data>
+  <data name="WorkspaceSecurityToggleError" xml:space="preserve"><value>No se pudo actualizar la política. Probá de nuevo.</value></data>
+  <data name="ScimBlurb" xml:space="preserve"><value>Aprovisioná usuarios desde tu IdP (Okta, Azure AD, Google Workspace) mediante SCIM v2. La URL del endpoint se muestra arriba; creá un token a continuación y pegalo en el IdP.</value></data>
+  <data name="ScimTokenShownOnce" xml:space="preserve"><value>Este token se muestra una sola vez. Guardalo ahora.</value></data>
+  <data name="ScimNoTokens" xml:space="preserve"><value>No hay tokens. Emití uno arriba.</value></data>
+  <data name="IntegrationsBlurb" xml:space="preserve"><value>Conectá Cardscape con las herramientas de tu equipo.</value></data>
+  <data name="SlackBlurb" xml:space="preserve"><value>Mandá eventos de tarjetas a canales de Slack.</value></data>
+  <data name="GitHubBlurb" xml:space="preserve"><value>Vinculá pull requests y creá issues desde tarjetas.</value></data>
+  <data name="EmailToBoardBlurb" xml:space="preserve"><value>Reenviá emails a una lista como tarjetas nuevas.</value></data>
+  <data name="ExternalLoginsBlurb" xml:space="preserve"><value>Los inicios de sesión externos se vinculan a tu cuenta la primera vez que iniciás sesión con un proveedor.</value></data>
+  <data name="ExternalLoginsLinkAnotherBlurb" xml:space="preserve"><value>Elegí un proveedor para vincular a esta cuenta. Vas a poder iniciar sesión con cualquiera de ellos la próxima vez.</value></data>
+  <data name="OAuthAppsBlurb" xml:space="preserve"><value>Registrá clientes OAuth personales para acceder a Cardscape desde tus propios scripts e integraciones.</value></data>
+  <data name="OAuthAppsDocsHint" xml:space="preserve"><value>Mirá el handshake completo en</value></data>
+  <data name="NotFoundBlurb" xml:space="preserve"><value>La página que buscás no existe.</value></data>
+  <data name="OAuthAppsScopesHint" xml:space="preserve"><value>Elegí el mínimo que la app necesite.</value></data>
+  <data name="OAuthAppsOneTimeWarning" xml:space="preserve"><value>Copiá ambos valores ahora. El servidor sólo guarda el hash; el secret no se puede recuperar.</value></data>
+  <data name="OAuthAppsRegisterFailed" xml:space="preserve"><value>No se pudo registrar la aplicación. Verificá el redirect URI y el nombre de la aplicación, e intentá de nuevo.</value></data>
+  <data name="OAuthAppsRegisterNewBlurb" xml:space="preserve"><value>Registrá una app de terceros que actúe en tu nombre. Vas a obtener un clientId y un client secret que se muestra una sola vez.</value></data>
+  <data name="Login_TotpCode_Required" xml:space="preserve"><value>Ingresá el código de 6 dígitos de tu app autenticadora</value></data>
+  <data name="SlackConnectBlurb" xml:space="preserve"><value>Conectá tu espacio de trabajo de Slack para que Cardscape pueda publicar eventos de tarjetas. Pegá el team id, el team name y un bot token (xoxb-…) abajo.</value></data>
+  <data name="GitHubLinkRepoMissing" xml:space="preserve"><value>Elegí un tablero e ingresá el nombre completo del repo (owner/name).</value></data>
+  <data name="GitHubSelectBoard" xml:space="preserve"><value>Seleccioná un tablero</value></data>
+  <data name="GitHubPullsHint" xml:space="preserve"><value>Hacé clic en "Listar pull requests" para consultar los PRs abiertos del repo en GitHub.</value></data>
+  <data name="EmailBlurb" xml:space="preserve"><value>Registrá una dirección de email abajo. Los emails entrantes a esa dirección se convierten en tarjetas en la lista destino. Configurá tu proveedor de mail para que postee la URL del webhook cuando llegue un mensaje.</value></data>
+  <data name="EmailWebhookBlurb" xml:space="preserve"><value>Apuntá SendGrid, Mailgun o Postmark Inbound Parse a esta URL. El body se parsea y se crea una tarjeta en la lista correspondiente.</value></data>
+  <data name="EmailWebhookSecretHint" xml:space="preserve"><value>Agregá un secret de firma en el panel del proveedor para que el handler de entrada pueda verificar la firma del request.</value></data>
+  <data name="GoogleCalendarSelectWorkspace" xml:space="preserve"><value>Elegí un espacio de trabajo</value></data>
+  <data name="GoogleCalendarSelectWorkspaceFirst" xml:space="preserve"><value>Elegí un espacio de trabajo antes de conectar.</value></data>
+  <data name="GoogleCalendarPickWorkspace" xml:space="preserve"><value>Necesitás al menos un espacio de trabajo para conectar Google Calendar.</value></data>
+  <data name="SettingsAppearanceLead" xml:space="preserve"><value>Elegí un tema y un modo Claro/Oscuro/Sistema. La elección se guarda en el servidor cuando iniciás sesión, así que te sigue entre dispositivos.</value></data>
+  <data name="MirrorToBlurb" xml:space="preserve"><value>Elegí el tablero y la lista que van a recibir una copia de esta tarjeta.</value></data>
+  <data name="MirrorToSelectBoard" xml:space="preserve"><value>Seleccioná un tablero</value></data>
+  <data name="MirrorToSelectList" xml:space="preserve"><value>Seleccioná una lista</value></data>
+  <data name="SettingsTwoFactorProtectTitle" xml:space="preserve"><value>Protegé tu cuenta con 2FA</value></data>
+  <data name="SettingsTwoFactorProtectBlurb" xml:space="preserve"><value>Escaneá un código QR con tu app autenticadora (Authy, 1Password, Google Authenticator, …) y confirmá un código para activar la autenticación de dos factores.</value></data>
+  <data name="SettingsTwoFactorPending" xml:space="preserve"><value>La configuración anterior no fue confirmada. Comenzá nuevamente para rotar el secreto y los códigos de recuperación.</value></data>
+  <data name="SettingsTwoFactorConfirmSetupTitle" xml:space="preserve"><value>3. Confirmá tu autenticador</value></data>
+  <data name="SettingsTwoFactorConfirmSetupBlurb" xml:space="preserve"><value>Ingresá el código actual de seis dígitos. La autenticación en dos pasos seguirá desactivada hasta que sea válido.</value></data>
+  <data name="SettingsTwoFactorCodeRequired" xml:space="preserve"><value>Ingresá el código de seis dígitos del autenticador.</value></data>
+  <data name="SettingsTwoFactorScanTitle" xml:space="preserve"><value>1. Escaneá este código QR con tu autenticador</value></data>
+  <data name="SettingsTwoFactorOpenUri" xml:space="preserve"><value>Abrí el URI otpauth://</value></data>
+  <data name="SettingsTwoFactorOrCopy" xml:space="preserve"><value> o copiá el secreto de abajo y cargalo manualmente:</value></data>
+  <data name="SettingsTwoFactorRecoveryTitle" xml:space="preserve"><value>2. Guardá tus códigos de recuperación</value></data>
+  <data name="SettingsTwoFactorRecoveryBlurb" xml:space="preserve"><value>Cada código se puede usar una sola vez si perdés acceso a tu autenticador. No se vuelven a mostrar.</value></data>
+  <data name="SettingsTwoFactorConfirmBlurb" xml:space="preserve"><value>Ingresá tu código actual de 2FA para desactivar 2FA:</value></data>
+  <data name="ImportBlurb" xml:space="preserve"><value>Subí un export JSON de Kanban para crear un tablero nuevo con listas y tarjetas.</value></data>
+  <data name="CardNotFoundBody" xml:space="preserve"><value>Puede haber sido eliminada, archivada o no tenés acceso. El id de la tarjeta se conserva en la URL — volvé a la lista de espacios de trabajo y elegí otra tarjeta de un tablero donde seas miembro.</value></data>
+  <data name="WebhooksBlurb" xml:space="preserve"><value>Enviá eventos de tarjetas a una URL que controles. Cada webhook recibe un POST firmado por cada evento al que te suscribiste.</value></data>
+  <data name="WebhooksCreated" xml:space="preserve"><value>Webhook creado. Tu secreto se muestra abajo — copialo ahora, el servidor solo guarda el hash.</value></data>
+  <data name="CardWriteComment" xml:space="preserve"><value>Escribí un comentario…</value></data>
+  <data name="CardSnoozeFuture" xml:space="preserve"><value>Elegí una fecha y hora futuras.</value></data>
+  <data name="ListRenameBlurb" xml:space="preserve"><value>Dale un nombre nuevo a esta lista. Las tarjetas se quedan donde están.</value></data>
+  <data name="ImportNoFile" xml:space="preserve"><value>Primero elegí un archivo para importar.</value></data>
+  <data name="MirrorToNoOtherBoards" xml:space="preserve"><value>El único tablero de este espacio es el de la tarjeta original. Creá otro tablero primero.</value></data>
+  <data name="BoardArchivedBanner" xml:space="preserve"><value>Este tablero está archivado. Restauralo para seguir trabajando en él.</value></data>
+  <data name="SettingsAiKeyKept" xml:space="preserve"><value>Hay una clave guardada y cifrada. Escribí una nueva para reemplazarla.</value></data>
+  <data name="SettingsAiTestSaveFirst" xml:space="preserve"><value>Guardá los cambios primero; la prueba usa la configuración guardada.</value></data>
+  <data name="SettingsEmailUsernameHelp" xml:space="preserve"><value>Dejalo vacío si el servidor no pide iniciar sesión.</value></data>
+  <data name="SettingsEmailPasswordKept" xml:space="preserve"><value>Hay una contraseña guardada y cifrada. Escribí una nueva para reemplazarla.</value></data>
+  <data name="SettingsEmailPasswordOptional" xml:space="preserve"><value>Solo hace falta si indicás un usuario.</value></data>
+  <data name="SettingsEmailPublicBaseUrlHelp" xml:space="preserve"><value>Se usa en los enlaces de los correos. Dejala vacía para usar la dirección por la que llegó la solicitud; completala si Cardscape está detrás de un proxy.</value></data>
+  <data name="SettingsEmailTestSaveFirst" xml:space="preserve"><value>Guardá los cambios primero; la prueba usa la configuración guardada.</value></data>
+  <data name="SettingsEmailTestNeedsConfig" xml:space="preserve"><value>Activá el envío e indicá el servidor y el remitente para probarlo.</value></data>
+  <data name="SettingsEmailTestSent" xml:space="preserve"><value>Correo de prueba enviado a {0}. Revisá la bandeja de entrada (y la de spam).</value></data>
+  <data name="SettingsSeederEnabledHelp" xml:space="preserve"><value>Muestra la pestaña Seeder, desde donde se cargan o borran los datos de demo. Guardá para aplicar.</value></data>
+  <data name="SettingsRuntimeDescription" xml:space="preserve"><value>Se lee al arrancar el servidor desde appsettings o variables de entorno. Para cambiar un valor, modificá la variable y reiniciá.</value></data>
+  <data name="SettingsUnsavedChanges" xml:space="preserve"><value>Tenés cambios sin guardar.</value></data>
+  <data name="SeederReseedConfirm" xml:space="preserve"><value>Esto borra TODOS los datos, incluidas todas las cuentas de usuario (también la tuya), y los reemplaza por la empresa de demo. Después iniciá sesión con {0} / {1}. ¿Continuar?</value></data>
+  <data name="SeederDemoAccountMessage" xml:space="preserve"><value>El seeder crea este administrador. Si generás con borrado, se eliminan todas las cuentas existentes (incluida la tuya) y esta es la única forma de volver a entrar.</value></data>
+  <data name="SeederReseededTitle" xml:space="preserve"><value>Datos de demo listos: volvé a iniciar sesión</value></data>
+  <data name="SeederReseededMessage" xml:space="preserve"><value>Se eliminaron todas las cuentas anteriores, incluida la que estás usando. Iniciá sesión con el administrador de demo:</value></data>
+  <data name="SeederWipedMessage" xml:space="preserve"><value>Se eliminaron todas las cuentas, incluida la tuya. Creá un nuevo administrador en el asistente de configuración inicial.</value></data>
+  <data name="SeederDemoSharedPassword" xml:space="preserve"><value>Todas las personas generadas (p. ej. linus.pauling@nexora.example) usan la misma contraseña, así podés recorrer la app con distintos roles.</value></data>
+  <data name="AdminUsersYou" xml:space="preserve"><value>Vos</value></data>
+  <data name="AdminUsersDeleteConfirm" xml:space="preserve"><value>¿Eliminar a {0}? Se cierra su sesión, sale de los espacios de trabajo que no le pertenecen y se borra definitivamente tras un período de gracia de 30 días. Hasta entonces lo podés restaurar.</value></data>
+  <data name="MembersInvitationEmailed" xml:space="preserve"><value>Enviamos la invitación por correo a {0}. También podés compartir este enlace.</value></data>
+  <data name="MembersInvitationEmailOff" xml:space="preserve"><value>El correo no está configurado en este sitio: enviale vos este enlace de un solo uso a {0}.</value></data>
+  <data name="MembersInvitationEmailFailed" xml:space="preserve"><value>No se pudo enviar el correo a {0}. Enviale vos este enlace de un solo uso.</value></data>
+  <data name="RegisterInvitedTo" xml:space="preserve"><value>Te invitaron a {0}. Creá tu cuenta con {1} para unirte.</value></data>
+  <data name="SetupWelcome" xml:space="preserve"><value>Bienvenido a Cardscape. Creá la cuenta de administrador principal para inicializar la plataforma.</value></data>
+  <data name="SetupInvalidForm" xml:space="preserve"><value>Verificá los datos ingresados y que las contraseñas coincidan.</value></data>
+  <data name="VerifyEmailTitle" xml:space="preserve"><value>Confirmá tu correo</value></data>
+  <data name="VerifyEmailResendHint" xml:space="preserve"><value>Iniciá sesión y usá «Reenviar el enlace» en el aviso de arriba para recibir uno nuevo.</value></data>
+  <data name="VerifyBannerText" xml:space="preserve"><value>Confirmá tu dirección de correo ({0}): te enviamos un enlace.</value></data>
+  <data name="AdminUsersVerifyEmailConfirm" xml:space="preserve"><value>¿Marcar {1} como verificado para {0}? Hacelo solo si confirmaste que la dirección es suya.</value></data>
+  <data name="AdminUsersOwnsWorkspaces" xml:space="preserve"><value>Esta cuenta es propietaria de espacios de trabajo que otros miembros siguen usando: {0}. Primero transferí la propiedad de cada uno a otro miembro (Espacio de trabajo › Miembros).</value></data>
+  <data name="BoardMembersLastAdminHint" xml:space="preserve"><value>Un tablero necesita al menos un administrador. Primero hacé administradora a otra persona.</value></data>
+  <data name="BoardMembersPickPerson" xml:space="preserve"><value>Elegí un miembro del espacio de trabajo</value></data>
+  <data name="ChangePasswordTitle" xml:space="preserve"><value>Cambiá tu contraseña</value></data>
+  <data name="ChangePasswordIntro" xml:space="preserve"><value>Elegí una contraseña nueva para tu cuenta.</value></data>
+  <data name="ChangePasswordRequiredIntro" xml:space="preserve"><value>Un administrador te asignó una contraseña temporal. Elegí la tuya para continuar.</value></data>
+  <data name="AdminAccountNoEmail" xml:space="preserve"><value>El correo no está configurado: compartí vos la contraseña temporal.</value></data>
+  <data name="AdminAccountEmailFailed" xml:space="preserve"><value>No se pudo enviar el correo. Compartí vos la contraseña temporal.</value></data>
+  <data name="WorkspaceGuestBoardsNotice" xml:space="preserve"><value>Sos invitado en este espacio de trabajo: solo ves los tableros a los que te agregaron.</value></data>
+  <data name="MembersGuestInviteHint" xml:space="preserve"><value>Los invitados solo ven los tableros a los que se los agrega y como máximo pueden ser miembros de un tablero. Agregalos a cada tablero desde su panel de Miembros.</value></data>
+  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitación creada para {0}. Compartí este enlace: apenas la acepte, va a entrar a este tablero como invitado.</value></data>
+  <data name="RegisterInvitedToBoard" xml:space="preserve"><value>Te invitaron al tablero {0} de {1}. Creá tu cuenta con {2} para unirte.</value></data>
+  <data name="AuditExportTruncated" xml:space="preserve"><value>Solo se exportaron las {0} entradas más recientes. Acotá los filtros para exportar las anteriores.</value></data>
+  <data name="SetupDemoBlurb" xml:space="preserve"><value>Llena Cardscape con una empresa de ejemplo (personas, tableros, tarjetas) y te deja entrar como su administrador. Después podés borrarla desde Configuración del sistema.</value></data>
+  <data name="SetupOrCreateAdmin" xml:space="preserve"><value>O creá tu cuenta de administrador</value></data>
+  <data name="SetupDemoFailed" xml:space="preserve"><value>No se pudieron cargar los datos de demo ({0}). Revisá el log del servidor, o creá el administrador.</value></data>
+  <data name="AgentsBlurb" xml:space="preserve"><value>Conectá tu propio asistente de IA (Claude, Cursor, …) a Cardscape. Tu agente actúa como vos, con tus permisos y nunca más, y lo que permitas abajo lo limita todavía más. Todo lo que cambie queda registrado como “tu nombre · IA”, así cualquiera distingue lo que hiciste vos de lo que hizo tu agente.</value></data>
+  <data name="AgentsMcpDisabled" xml:space="preserve"><value>El servidor MCP está apagado en esta instancia, así que los agentes no pueden conectarse. Pedí a un administrador que lo active en Configuración &gt; IA.</value></data>
+  <data name="AgentsConnectHelp" xml:space="preserve"><value>Agregá Cardscape como servidor MCP remoto (Streamable HTTP) en tu cliente de IA, con una de tus claves de agente como token bearer.</value></data>
+  <data name="AgentsPermissionsHelp" xml:space="preserve"><value>Estos permisos solo recortan los tuyos: el agente nunca puede hacer algo que vos no puedas hacer en un tablero o espacio de trabajo.</value></data>
+  <data name="BoardNotFoundBody" xml:space="preserve"><value>Puede haber sido archivado o eliminado, o no sos miembro. Pedile a alguien del tablero que te agregue, o elegí otro tablero.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>No tenés acceso a esta página</value></data>
+  <data name="ApiError_auth_required" xml:space="preserve"><value>Volvé a iniciar sesión.</value></data>
+  <data name="ApiError_members_user_email_not_verified" xml:space="preserve"><value>Primero verificá tu email.</value></data>
+  <data name="ApiError_password_reset_already_used" xml:space="preserve"><value>Este enlace de restablecimiento ya se usó. Pedí uno nuevo.</value></data>
+  <data name="ApiError_password_reset_expired" xml:space="preserve"><value>Este enlace de restablecimiento venció. Pedí uno nuevo.</value></data>
+  <data name="ApiError_boards_forbidden" xml:space="preserve"><value>No tenés permiso para hacer esto en este tablero.</value></data>
+  <data name="ApiError_boards_not_member" xml:space="preserve"><value>No sos miembro de este tablero.</value></data>
+  <data name="ApiError_comments_forbidden" xml:space="preserve"><value>No podés modificar este comentario.</value></data>
+  <data name="ApiError_workspaces_forbidden" xml:space="preserve"><value>No tenés permiso para hacer esto en este espacio de trabajo.</value></data>
+  <data name="AuthResetPasswordBlurbLinked" xml:space="preserve"><value>Elegí una contraseña nueva para tu cuenta.</value></data>
+  <data name="ApiError_ai_network_error" xml:space="preserve"><value>No se pudo conectar con el proveedor de IA. Revisá la configuración de IA o probá más tarde.</value></data>
+  <data name="ApiError_ai_provider_error" xml:space="preserve"><value>El proveedor de IA devolvió un error. Probá más tarde.</value></data>
+  <data name="ApiError_ai_timeout" xml:space="preserve"><value>El proveedor de IA tardó demasiado en responder. Probá de nuevo.</value></data>
+  <data name="ApiError_attachments_file_required" xml:space="preserve"><value>Seleccioná un archivo para subir.</value></data>
+  <data name="ApiError_auth_external_failed" xml:space="preserve"><value>El inicio de sesión externo falló. Intentalo de nuevo.</value></data>
+  <data name="ApiError_auth_invalid_token" xml:space="preserve"><value>El token de API no es válido. Revisá el token e intentalo de nuevo.</value></data>
+  <data name="ApiError_auth_totp_enrollment_required" xml:space="preserve"><value>Configurá la autenticación de dos factores antes de usar esta acción.</value></data>
+  <data name="ApiError_auth_totp_invalid_code" xml:space="preserve"><value>El código de verificación no es válido. Intentalo de nuevo.</value></data>
+  <data name="ApiError_auth_totp_workspace_enrollment_incomplete" xml:space="preserve"><value>Tu espacio de trabajo requiere autenticación de dos factores. Terminá de configurarla para continuar.</value></data>
+  <data name="ApiError_boards_quota_reached" xml:space="preserve"><value>Alcanzaste el límite de tableros de este espacio de trabajo.</value></data>
+  <data name="ApiError_broadcast_unavailable" xml:space="preserve"><value>La difusión no está disponible en este momento. Intentalo más tarde.</value></data>
+  <data name="ApiError_cards_invalid_move" xml:space="preserve"><value>Esta tarjeta no se puede mover ahí.</value></data>
+  <data name="ApiError_cards_nothing_to_update" xml:space="preserve"><value>Indicá al menos un cambio para actualizar la tarjeta.</value></data>
+  <data name="ApiError_email_send_failed" xml:space="preserve"><value>No se pudo enviar el correo. Intentalo más tarde.</value></data>
+  <data name="ApiError_github_repo_malformed" xml:space="preserve"><value>El nombre del repositorio de GitHub no es válido. Usá el formato propietario/nombre.</value></data>
+  <data name="ApiError_github_token_missing" xml:space="preserve"><value>No hay un token de GitHub configurado. Conectá GitHub e intentalo de nuevo.</value></data>
+  <data name="ApiError_github_transport_error" xml:space="preserve"><value>La solicitud a GitHub falló. Intentalo más tarde.</value></data>
+  <data name="ApiError_google_calendar_missing_code" xml:space="preserve"><value>A la respuesta de Google le falta el código de autorización. Intentá conectar de nuevo.</value></data>
+  <data name="ApiError_google_calendar_missing_state" xml:space="preserve"><value>A la respuesta de Google le falta el estado de la sesión. Intentá conectar de nuevo.</value></data>
+  <data name="ApiError_google_calendar_refresh_token_missing" xml:space="preserve"><value>Google no proporcionó un token de actualización. Volvé a conectar Google Calendar y aprobá el acceso.</value></data>
+  <data name="ApiError_google_calendar_state_invalid" xml:space="preserve"><value>El estado del inicio de sesión con Google no es válido. Intentá conectar de nuevo.</value></data>
+  <data name="ApiError_google_calendar_token_exchange_failed" xml:space="preserve"><value>Google Calendar no pudo completar el inicio de sesión. Intentalo de nuevo.</value></data>
+  <data name="ApiError_imports_no_file" xml:space="preserve"><value>Seleccioná un archivo para importar.</value></data>
+  <data name="ApiError_inbound_email_unavailable" xml:space="preserve"><value>El correo entrante no está disponible en este momento. Intentalo más tarde.</value></data>
+  <data name="ApiError_mcp_subscription_forbidden" xml:space="preserve"><value>No tenés acceso a esta suscripción.</value></data>
+  <data name="ApiError_notifications_forbidden" xml:space="preserve"><value>No podés modificar esta notificación.</value></data>
+  <data name="ApiError_saml_acs_failed" xml:space="preserve"><value>No se pudo completar el inicio de sesión único. Intentalo de nuevo o contactá a tu administrador.</value></data>
+  <data name="ApiError_saml_handler_error" xml:space="preserve"><value>El inicio de sesión único falló. Intentalo de nuevo.</value></data>
+  <data name="ApiError_saml_signin_no_location" xml:space="preserve"><value>El proveedor de identidad no devolvió una ubicación de inicio de sesión. Intentalo de nuevo.</value></data>
+  <data name="ApiError_saml_slug_taken" xml:space="preserve"><value>Este identificador de URL ya lo usa otro espacio de trabajo. Elegí otro.</value></data>
+  <data name="ApiError_slack_api_error" xml:space="preserve"><value>Slack devolvió un error. Intentalo más tarde.</value></data>
+  <data name="ApiError_slack_bot_token_protected_invalid" xml:space="preserve"><value>No se pudo leer el token del bot de Slack guardado. Volvé a ingresarlo.</value></data>
+  <data name="ApiError_slack_transport_error" xml:space="preserve"><value>La solicitud a Slack falló. Intentalo más tarde.</value></data>
+  <data name="ApiError_users_owns_workspaces" xml:space="preserve"><value>Este usuario es propietario de uno o más espacios de trabajo y no se puede eliminar. Transferí primero la propiedad.</value></data>
+  <data name="ApiError_users_self_deactivation" xml:space="preserve"><value>No podés desactivar tu propia cuenta.</value></data>
+  <data name="ApiError_webhooks_secret_protected_invalid" xml:space="preserve"><value>No se pudo leer el secreto del webhook guardado. Volvé a ingresarlo.</value></data>
+  <data name="ApiError_workspaces_not_member" xml:space="preserve"><value>No sos miembro de este espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_quota_reached" xml:space="preserve"><value>Alcanzaste el límite de espacios de trabajo de tu cuenta.</value></data>
+  <data name="SettingsAllowHtmlInMarkdownHelp" xml:space="preserve"><value>Desactivado por defecto. Si lo activás, el HTML de descripciones y comentarios se sanea: se quitan scripts, manejadores de eventos, marcos y enlaces inseguros.</value></data>
+  <data name="SearchTypeSomething" xml:space="preserve"><value>Escribí lo que buscás: títulos de tarjetas, descripciones, comentarios, elementos de checklist o etiquetas.</value></data>
+  <data name="IntegrationScimCardBlurb" xml:space="preserve"><value>Dá de alta y de baja usuarios automáticamente desde tu proveedor de identidad (Okta, Azure AD, Google Workspace) con SCIM v2.</value></data>
+</root>

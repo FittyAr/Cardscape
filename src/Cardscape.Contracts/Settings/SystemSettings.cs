@@ -24,6 +24,8 @@ public sealed record SystemSettings
 
     public LimitSettings Limits { get; set; } = new();
 
+    public DisplaySettings Display { get; set; } = new();
+
     public AiSettings Ai { get; set; } = new();
 
     public AgentSettings Agents { get; set; } = new();
@@ -39,6 +41,7 @@ public sealed record SystemSettings
         Access = Access with { },
         Notices = Notices with { },
         Limits = Limits with { },
+        Display = Display with { },
         Ai = Ai with { },
         Agents = Agents with { },
         Email = Email with { },
@@ -67,6 +70,7 @@ public sealed record SystemSettings
         (nameof(Access), Access),
         (nameof(Notices), Notices),
         (nameof(Limits), Limits),
+        (nameof(Display), Display),
         (nameof(Ai), Ai),
         (nameof(Agents), Agents),
         (nameof(Email), Email),
@@ -92,7 +96,7 @@ public sealed record GeneralSettings
     public string? LogoUrl { get; set; }
 
     /// <summary>UI language for visitors who have not chosen one yet.</summary>
-    [Required, AllowedValues("es", "en")]
+    [Required, AllowedValues("es", "es-AR", "en")]
     public string DefaultLanguage { get; set; } = "es";
 
     /// <summary>Theme family for users who have not picked one (see <see cref="ThemeNames"/>).</summary>
@@ -105,6 +109,13 @@ public sealed record GeneralSettings
 public sealed record AccessSettings
 {
     public bool AllowPublicRegistration { get; set; } = true;
+
+    /// <summary>
+    /// Whether administrators see a reminder that anyone can sign up while
+    /// <see cref="AllowPublicRegistration"/> is on. They can switch it off
+    /// from the reminder itself once the choice is deliberate.
+    /// </summary>
+    public bool ShowOpenRegistrationNotice { get; set; } = true;
 
     /// <summary>
     /// Email domains allowed to sign up on their own (public registration
@@ -185,10 +196,49 @@ public sealed record LimitSettings
     public int InvitationLifetimeDays { get; set; } = 7;
 }
 
+/// <summary>How content is presented to every user.</summary>
+public sealed record DisplaySettings
+{
+    /// <summary>
+    /// Whether descriptions and comments may contain raw HTML inside their
+    /// Markdown. Off by default; when on, the HTML is sanitised (scripts,
+    /// event handlers, iframes and unsafe URLs are removed) before it is
+    /// shown.
+    /// </summary>
+    public bool AllowHtmlInMarkdown { get; set; }
+
+    /// <summary>What a phone shows first when a card is opened.</summary>
+    public MobileCardLayout MobileCardLayout { get; set; } = MobileCardLayout.ContentFirst;
+
+    /// <summary>
+    /// Whether activity entries also show the short technical id of the
+    /// card next to its title (useful when debugging integrations).
+    /// </summary>
+    public bool ShowActivityIds { get; set; }
+}
+
+/// <summary>Order of the card page on narrow screens.</summary>
+public enum MobileCardLayout
+{
+    /// <summary>Title, description and checklists first; the actions after them.</summary>
+    ContentFirst = 0,
+
+    /// <summary>The actions panel above the content (the previous behaviour).</summary>
+    ActionsFirst = 1,
+
+    /// <summary>Content first; the actions folded into a collapsible panel.</summary>
+    ActionsCollapsed = 2,
+}
+
 /// <summary>The OpenAI-compatible endpoint behind the card assistant features.</summary>
 public sealed record AiSettings
 {
-    public bool Enabled { get; set; } = true;
+    /// <summary>
+    /// Off by default: a fresh install has no AI provider, and the card
+    /// assistant buttons only appear once an administrator points this at
+    /// a working endpoint and turns it on.
+    /// </summary>
+    public bool Enabled { get; set; }
 
     [Required, Url, StringLength(2048)]
     public string Endpoint { get; set; } = "http://localhost:11434/";

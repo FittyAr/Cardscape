@@ -1,10 +1,13 @@
 @using Cardscape.Contracts.Settings
 @using Cardscape.Web.Resources
 @using Cardscape.Web.Services
+@using Cardscape.Web.Services.Api
 @using Microsoft.Extensions.Localization
 @implements IDisposable
 @inject InstanceSettingsState Instance
 @inject IStringLocalizer<SharedResource> L
+@inject IAdminSettingsApiClient AdminSettings
+@inject NotificationService Notify
 
 @* InstanceNoticeBanner — the administrator's announcement (dismissible for
    the session) and the maintenance notice, shown above every page. *@
@@ -25,8 +28,62 @@
     </RadzenAlert>
 }
 
+@* Administrators only: public sign-up is on by default, which is fine for
+   a team that wants it but surprising for one that does not. The reminder
+   links to the setting and can be turned off for good. *@
+@if (Instance.Current.ShowOpenRegistrationNotice && !_registrationNoticeHidden)
+{
+    <AuthorizeView>
+        @if (context.User.FindFirst("is_admin")?.Value == "true")
+        {
+            <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="true"
+                         Close="@(() => _registrationNoticeHidden = true)" Icon="person_add"
+                         Title="@L["OpenRegistrationNoticeTitle"]" class="rz-m-0 rz-mb-3">
+                <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem">
+                    <span>@L["OpenRegistrationNoticeBody"]</span>
+                    <RadzenLink Path="admin/settings" Text="@L["OpenRegistrationNoticeReview"]" />
+                    <RadzenButton Text="@L["OpenRegistrationNoticeDontShow"]" Variant="Variant.Text" Size="ButtonSize.Small"
+                                  ButtonStyle="ButtonStyle.Base" IsBusy="@_hidingForGood" Click="@HideRegistrationNoticeForGoodAsync" />
+                </RadzenStack>
+            </RadzenAlert>
+        }
+    </AuthorizeView>
+}
+
 @code {
     private string? _dismissed;
+    private bool _registrationNoticeHidden;
+    private bool _hidingForGood;
+
+    private async Task HideRegistrationNoticeForGoodAsync()
+    {
+        _hidingForGood = true;
+        try
+        {
+            ApiResult<SystemSettings> current = await AdminSettings.GetAsync();
+            if (!current.IsSuccess || current.Value is null)
+            {
+                Notify.Notify(NotificationSeverity.Error, L["OpenRegistrationNoticeTitle"], current.Error ?? string.Empty);
+                return;
+            }
+
+            SystemSettings updated = current.Value.DeepCopy();
+            updated.Access.ShowOpenRegistrationNotice = false;
+            ApiResult<SystemSettings> saved = await AdminSettings.UpdateAsync(updated);
+            if (!saved.IsSuccess)
+            {
+                Notify.Notify(NotificationSeverity.Error, L["OpenRegistrationNoticeTitle"], saved.Error ?? string.Empty);
+                return;
+            }
+
+            _registrationNoticeHidden = true;
+            await Instance.RefreshAsync();
+        }
+        finally
+        {
+            _hidingForGood = false;
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {

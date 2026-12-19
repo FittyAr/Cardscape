@@ -8,7 +8,7 @@
     <SettingToggle Name="AiEnabled" @bind-Value="Model.Enabled" Label="@L["SettingsAiEnabled"]" Help="@L["SettingsAiEnabledHelp"]" />
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeMD="8">
-            <RadzenFormField Text="@L["SettingsAiEndpoint"]" Style="width: 100%;">
+            <RadzenFormField Component="Endpoint" Text="@L["SettingsAiEndpoint"]" Style="width: 100%;">
                 <ChildContent>
                     <RadzenTextBox Name="Endpoint" @bind-Value="Model.Endpoint" MaxLength="2048" Disabled="@(!Model.Enabled)" />
                 </ChildContent>
@@ -18,7 +18,7 @@
             </RadzenFormField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeMD="4">
-            <RadzenFormField Text="@L["SettingsAiModel"]" Style="width: 100%;">
+            <RadzenFormField Component="Model" Text="@L["SettingsAiModel"]" Style="width: 100%;">
                 <ChildContent>
                     <RadzenTextBox Name="Model" @bind-Value="Model.Model" MaxLength="200" Disabled="@(!Model.Enabled)" />
                 </ChildContent>
@@ -28,7 +28,7 @@
             </RadzenFormField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeMD="8">
-            <RadzenFormField Text="@L["SettingsAiApiKey"]" Style="width: 100%;">
+            <RadzenFormField Component="ApiKey" Text="@L["SettingsAiApiKey"]" Style="width: 100%;">
                 <ChildContent>
                     <RadzenPassword Name="ApiKey" @bind-Value="Model.ApiKey" Disabled="@(!Model.Enabled)"
                                     Placeholder="@(Model.HasApiKey ? L["SettingsSecretStored"] : L["SettingsSecretNotSet"])" />
@@ -43,7 +43,7 @@
                           Disabled="@(!Model.HasApiKey || Model.ApiKey == string.Empty)" Click="@(() => Model.ApiKey = string.Empty)" />
         </RadzenColumn>
         <RadzenColumn Size="12" SizeMD="6">
-            <RadzenFormField Text="@L["SettingsAiTimeout"]" Style="width: 100%;">
+            <RadzenFormField Component="TimeoutSeconds" Text="@L["SettingsAiTimeout"]" Style="width: 100%;">
                 <ChildContent>
                     <RadzenNumeric TValue="int" Name="TimeoutSeconds" @bind-Value="Model.TimeoutSeconds" Min="5" Max="300" Disabled="@(!Model.Enabled)" />
                 </ChildContent>
@@ -53,7 +53,7 @@
             </RadzenFormField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeMD="6">
-            <RadzenFormField Text="@L["SettingsAiMaxTokens"]" Style="width: 100%;">
+            <RadzenFormField Component="MaxTokens" Text="@L["SettingsAiMaxTokens"]" Style="width: 100%;">
                 <ChildContent>
                     <RadzenNumeric TValue="int" Name="MaxTokens" @bind-Value="Model.MaxTokens" Min="64" Max="32768" Disabled="@(!Model.Enabled)" />
                 </ChildContent>
@@ -65,7 +65,7 @@
     </RadzenRow>
 
     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.75rem" Wrap="FlexWrap.Wrap">
-        <RadzenButton Text="@L["SettingsAiTest"]" Icon="network_check" ButtonStyle="ButtonStyle.Secondary"
+        <RadzenButton Text="@L["SettingsAiTest"]" Icon="network_check" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined"
                       IsBusy="@_testing" Disabled="@(HasUnsavedChanges || !Model.Enabled)" Click="@TestAsync" />
         @if (HasUnsavedChanges)
         {

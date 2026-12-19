@@ -343,6 +343,9 @@ public sealed class InMemoryCardRepository : InMemoryRepositoryBase<Card, CardId
         return Task.FromResult(rows);
     }
 
+    public Task<IReadOnlyList<Card>> ListOpenForListForUpdateAsync(BoardListId listId, CancellationToken ct = default) =>
+        ListForListAsync(listId, includeArchived: false, ct);
+
     public Task<IReadOnlyList<CalendarCardReadModel>> ListCalendarEntriesAsync(
         Guid userId,
         BoardId? boardId,

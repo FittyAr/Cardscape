@@ -13,13 +13,15 @@
 @inject DialogService Dialog
 
 <RadzenStack Gap="1rem">
-    <RadzenText Text="@(Heading ?? L["ListRenameTitle"])" TextStyle="TextStyle.H5" TagName="TagName.H2" />
+    @* The dialog chrome already shows the title; a second heading in the
+       body repeated it ("Copiar lista" / "Copiar lista"). *@
     <RadzenText Text="@(Blurb ?? L["ListRenameBlurb"])" TextStyle="TextStyle.Body2"
                 class="rz-color-text-secondary" />
 
     <RadzenTextBox @bind-Value="newName" Name="rename-list-name"
                    Placeholder="@L["ListRenamePlaceholder"]"
-                   Style="width:100%" @ref="input" />
+                   Style="width:100%" @ref="input" Immediate="true"
+                   @onkeydown="@OnKeyDown" />
 
     <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
         <RadzenButton Text="@L["CommonCancel"]" ButtonStyle="ButtonStyle.Light" Click="@Cancel" />
@@ -52,6 +54,20 @@
         }
     }
 
-    private void Save() => Dialog.Close(newName.Trim());
+    private void Save()
+    {
+        if (!string.IsNullOrWhiteSpace(newName))
+        {
+            Dialog.Close(newName.Trim());
+        }
+    }
+
+    private void OnKeyDown(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs e)
+    {
+        if (e.Key is "Enter" or "NumpadEnter")
+        {
+            Save();
+        }
+    }
     private void Cancel() => Dialog.Close(null);
 }

@@ -1,0 +1,95 @@
+@using System.Linq.Expressions
+@using Cardscape.Web.Resources
+@using Cardscape.Web.Services
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+
+@* MarkdownEditor — a textarea with a "Write / Preview" switch and, when
+   people are supplied, a picker that inserts a mention token
+   (@[Name](user:id)). Two-way bindable through @bind-Value. *@
+<div class="cs-md-editor">
+    <div class="cs-md-toolbar" role="toolbar" aria-label="@L["MarkdownToolbar"]">
+        <RadzenSelectBar TValue="bool" @bind-Value="_preview" Size="ButtonSize.ExtraSmall" aria-label="@L["MarkdownMode"]">
+            <Items>
+                <RadzenSelectBarItem Text="@L["MarkdownWrite"]" Value="false" />
+                <RadzenSelectBarItem Text="@L["MarkdownPreview"]" Value="true" />
+            </Items>
+        </RadzenSelectBar>
+        @if (People is { Count: > 0 } && !_preview)
+        {
+            <RadzenDropDown TValue="Guid?" @bind-Value="_mentionPick" Data="@People" TextProperty="DisplayName" ValueProperty="UserId"
+                            Placeholder="@L["MarkdownMention"]" AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                            Change="@InsertMentionAsync" Style="width: 12rem;" aria-label="@L["MarkdownMention"]" />
+        }
+        <span class="cs-md-hint">@L["MarkdownHint"]</span>
+    </div>
+    @if (_preview)
+    {
+        <div class="cs-md-preview">
+            @if (string.IsNullOrWhiteSpace(Value))
+            {
+                <span class="cs-muted">@L["MarkdownPreviewEmpty"]</span>
+            }
+            else
+            {
+                <MarkdownView Text="@Value" />
+            }
+        </div>
+    }
+    else
+    {
+        <RadzenTextArea @ref="_textArea" Value="@Value" ValueChanged="@OnValueChanged" ValueExpression="@ValueExpression"
+                        Name="@Name" Rows="@Rows" Style="width:100%" Placeholder="@Placeholder" aria-label="@AriaLabel" />
+    }
+</div>
+
+@code {
+    [Parameter] public string? Value { get; set; }
+
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
+
+    [Parameter] public string? Name { get; set; }
+
+    [Parameter] public int Rows { get; set; } = 4;
+
+    [Parameter] public string? Placeholder { get; set; }
+
+    [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>People who can be mentioned; no picker when empty.</summary>
+    [Parameter] public IReadOnlyList<WorkspaceMemberDto>? People { get; set; }
+
+    private RadzenTextArea? _textArea;
+    private bool _preview;
+    private Guid? _mentionPick;
+
+    /// <summary>Moves the keyboard focus into the textarea.</summary>
+    public async Task FocusAsync()
+    {
+        if (_textArea is not null)
+        {
+            await _textArea.Element.FocusAsync();
+        }
+    }
+
+    private async Task OnValueChanged(string value)
+    {
+        Value = value;
+        await ValueChanged.InvokeAsync(value);
+    }
+
+    private async Task InsertMentionAsync(object? picked)
+    {
+        if (picked is Guid id && People?.FirstOrDefault(p => p.UserId == id) is { } person)
+        {
+            string current = Value ?? string.Empty;
+            string separator = current.Length == 0 || char.IsWhiteSpace(current[^1]) ? string.Empty : " ";
+            await OnValueChanged(current + separator + MentionToken.For(person.UserId, person.DisplayName) + " ");
+        }
+
+        _mentionPick = null;
+        await FocusAsync();
+    }
+}

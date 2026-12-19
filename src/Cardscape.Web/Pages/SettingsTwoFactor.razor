@@ -74,7 +74,7 @@
                                                MaxLength="6"
                                                InputAttributes="@(new Dictionary<string, object> { ["inputmode"] = "numeric", ["autocomplete"] = "one-time-code" })" />
                             </RadzenFormField>
-                            <RadzenRequiredValidator Component="confirmation-code"
+                            <RequiredValidator Component="confirmation-code"
                                                      Text="@L["SettingsTwoFactorCodeRequired"]" />
                             <RadzenButton Text="@L["SettingsTwoFactorConfirmSetup"]"
                                           ButtonType="ButtonType.Submit"
@@ -91,7 +91,7 @@
             <RadzenStack Gap="0.75rem">
                 <RadzenText Text="@L["SettingsTwoFactorOn"]" TextStyle="TextStyle.H5" TagName="TagName.H2" />
                 <RadzenText Text="@string.Format(L["SettingsTwoFactorEnrolledAt"].Value, status.EnrolledAt?.ToString("u"))" />
-                <RadzenText Text="@string.Format(L["SettingsTwoFactorRecoveryCodesRemaining"].Value, status.RemainingRecoveryCodes)" />
+                <RadzenText Text="@L.Plural("SettingsTwoFactorRecoveryCodesRemaining", status.RemainingRecoveryCodes)" />
                 <RadzenButton Text="@L["SettingsTwoFactorDisable"]"
                               Click="@OnDisableAsync"
                               ButtonStyle="ButtonStyle.Danger" />

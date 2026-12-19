@@ -218,7 +218,12 @@ public sealed class CultureSwitcher(
 
     public string CurrentCulture { get; private set; } = DefaultCulture;
 
-    public IReadOnlyCollection<string> AvailableCultures { get; } = ["en", "es"];
+    /// <summary>
+    /// Lower-case culture names. <c>es</c> is neutral Spanish (tuteo);
+    /// <c>es-ar</c> is Rioplatense Spanish (voseo) and only overrides the
+    /// strings that differ.
+    /// </summary>
+    public IReadOnlyCollection<string> AvailableCultures { get; } = ["en", "es", "es-ar"];
 
     public IReadOnlyDictionary<string, string> GetCurrentTranslations()
     {

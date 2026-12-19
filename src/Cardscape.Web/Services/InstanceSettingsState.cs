@@ -26,7 +26,7 @@ public sealed class InstanceSettingsState(IHttpClientFactory httpClientFactory)
         Announcement: null,
         AnnouncementSeverity: NoticeSeverity.Info,
         MaintenanceMessage: null,
-        AiEnabled: true);
+        AiEnabled: false);
 
     private Task<PublicInstanceSettings>? _loading;
 

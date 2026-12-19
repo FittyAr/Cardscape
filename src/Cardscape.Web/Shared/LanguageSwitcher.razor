@@ -23,7 +23,7 @@
                 Change="@OnChangeAsync"
                 Data="@(Culture.AvailableCultures)"
                 Placeholder="@L["CommonLanguage"]"
-                Style="width: 7rem;"
+                Style="width: 12rem;"
                 aria-label="@L["CommonLanguage"]">
     <Template>
         @GetLabel(context)
@@ -75,8 +75,12 @@
         string culture = value?.ToString() ?? "en";
         return culture switch
         {
-            "es" => L["CommonLanguageSpanish"],
-            _ => L["CommonLanguageEnglish"]
+            // Endonyms: each language is listed in its own name so a
+            // reader who does not understand the current UI language
+            // can still find theirs.
+            "es" => "Español",
+            "es-ar" => "Español (Rioplatense)",
+            _ => "English"
         };
     }
 }

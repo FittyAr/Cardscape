@@ -31,7 +31,34 @@ public sealed partial class CardDetail
     private string BackToBoardHref =>
         BoardId == Guid.Empty ? "workspaces" : $"boards/{BoardId}";
 
-    private void GoBackToBoard() => Nav.NavigateTo(BackToBoardHref);
+    /// <summary>
+    /// True when the card is shown in the side panel over its board
+    /// (BoardDetail opens it for <c>?card=</c>) instead of as a page.
+    /// </summary>
+    [Parameter] public bool Embedded { get; set; }
+
+    private bool _asideExpanded;
+
+    /// <summary>The administrator's choice for narrow screens (System settings → Display).</summary>
+    private string MobileLayoutClass => Instance.Current.MobileCardLayout switch
+    {
+        Cardscape.Contracts.Settings.MobileCardLayout.ActionsFirst => "is-actions-first",
+        Cardscape.Contracts.Settings.MobileCardLayout.ActionsCollapsed => "is-actions-collapsed",
+        _ => "is-content-first",
+    };
+
+    private string FullPageHref => BoardId == Guid.Empty ? $"cards/{CardId}" : $"cards/{CardId}/{BoardId}";
+
+    private void GoBackToBoard()
+    {
+        if (Embedded)
+        {
+            DialogService.CloseSide();
+            return;
+        }
+
+        Nav.NavigateTo(BackToBoardHref);
+    }
 
     private CardDto? _card;
     private string? _commandError;
@@ -98,9 +125,9 @@ public sealed partial class CardDetail
             // checklist counts alongside the existing member /
             // label counts so the user can see at a glance which
             // cards carry attachments or open discussions.
-            MetadataListItem.Text(L["CardComments"], _card.CommentCount.ToString(CultureInfo.CurrentCulture)),
-            MetadataListItem.Text(L["CardAttachments"], _card.AttachmentCount.ToString(CultureInfo.CurrentCulture)),
-            MetadataListItem.Text(L["CardChecklists"], _card.ChecklistCount.ToString(CultureInfo.CurrentCulture))
+            MetadataListItem.Text(L["CardComments"], (_comments?.Count ?? _card.CommentCount).ToString(CultureInfo.CurrentCulture)),
+            MetadataListItem.Text(L["CardAttachments"], (_attachments?.Count ?? _card.AttachmentCount).ToString(CultureInfo.CurrentCulture)),
+            MetadataListItem.Text(L["CardChecklists"], (_checklists?.Count ?? _card.ChecklistCount).ToString(CultureInfo.CurrentCulture))
         ];
 
     private IReadOnlyList<MetadataListItem> CustomFieldItems => _fieldValues is null
@@ -123,6 +150,12 @@ public sealed partial class CardDetail
 
     protected override async Task OnParametersSetAsync()
     {
+        if (!_shortcutsHooked)
+        {
+            _shortcutsHooked = true;
+            Shortcuts.Pressed += OnShortcutAsync;
+        }
+
         await Instance.GetAsync();
         ApiResult<CardDto> cardResult = await Cards.GetAsync(CardId);
         if (cardResult.IsSuccess)
@@ -182,11 +215,62 @@ public sealed partial class CardDetail
     private string? ErrorOutcome<T>(ApiResult<T> result, string section) =>
         result.IsSuccess ? null : result.Error ?? L["CardSectionLoadFailed", section];
 
-    private void CaptureCommandOutcome(ApiResult result, string action) =>
-        _commandError = result.IsSuccess ? null : result.Error ?? L["CardActionFailed", action];
+    // The inline alert sits above the title and can be scrolled out
+    // of view when the failing control is further down the page, so
+    // every failure is also raised as a toast.
+    private void NotifyCommandError(string action)
+    {
+        if (_commandError is not null)
+        {
+            Notify.Notify(NotificationSeverity.Error, action, _commandError, TimeSpan.FromSeconds(8));
+        }
+    }
 
-    private void CaptureCommandOutcome<T>(ApiResult<T> result, string action) =>
+    private void CaptureCommandOutcome(ApiResult result, string action)
+    {
         _commandError = result.IsSuccess ? null : result.Error ?? L["CardActionFailed", action];
+        if (result.IsSuccess)
+        {
+            _ = RefreshActivityAsync();
+        }
+        else
+        {
+            NotifyCommandError(action);
+        }
+    }
+
+    private void CaptureCommandOutcome<T>(ApiResult<T> result, string action)
+    {
+        _commandError = result.IsSuccess ? null : result.Error ?? L["CardActionFailed", action];
+        if (result.IsSuccess)
+        {
+            _ = RefreshActivityAsync();
+        }
+        else
+        {
+            NotifyCommandError(action);
+        }
+    }
+
+    /// <summary>The activity panel was only read on load, so a change made
+    /// on this page (description, checklist, comment...) did not show up in
+    /// it until a full reload. Refetch it after every successful command.</summary>
+    private async Task RefreshActivityAsync()
+    {
+        try
+        {
+            ApiResult<ActivityPageDto> result = await Activities.ListForCardAsync(CardId, cursor: null, limit: 20);
+            if (result.IsSuccess)
+            {
+                _recentActivity = result.Value?.Items ?? [];
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (ObjectDisposedException)
+        {
+            // The page was left before the refresh came back.
+        }
+    }
 
     private void StartEditingTitle()
     {
@@ -205,6 +289,8 @@ public sealed partial class CardDetail
     private bool _editingDescription;
     private string _editingDescriptionValue = string.Empty;
     private bool _savingDescription;
+    private MarkdownEditor? _descriptionEditor;
+    private bool _focusDescription;
 
     private void StartEditingDescription()
     {
@@ -214,6 +300,7 @@ public sealed partial class CardDetail
         }
         _editingDescriptionValue = _card.Description ?? string.Empty;
         _editingDescription = true;
+        _focusDescription = true;
     }
 
     private async Task SaveDescriptionAsync()
@@ -283,8 +370,28 @@ public sealed partial class CardDetail
         _editingTitle = false;
     }
 
+    [Inject] private KeyboardShortcuts Shortcuts { get; set; } = default!;
+
+    private bool _shortcutsHooked;
+
+    // "e": edit the description of the card on screen.
+    private Task OnShortcutAsync(string key)
+    {
+        if (key != "e" || _card is null || _editingDescription)
+        {
+            return Task.CompletedTask;
+        }
+
+        return InvokeAsync(() =>
+        {
+            StartEditingDescription();
+            StateHasChanged();
+        });
+    }
+
     public void Dispose()
     {
+        Shortcuts.Pressed -= OnShortcutAsync;
         _titleCts?.Cancel();
         _titleCts?.Dispose();
         _titleCts = null;

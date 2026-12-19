@@ -24,7 +24,7 @@
         <div class="topbar-search-panel" role="listbox" aria-label="@L["SearchResultsLabel"]">
             @foreach (SearchHitDto hit in results)
             {
-                <a class="topbar-search-result" href="@hit.Url" role="option"
+                <a class="topbar-search-result" href="@SearchLinks.For(hit)" role="option"
                    @onclick="@(() => NavigateTo(hit))" @onclick:preventDefault="true">
                     <span class="topbar-search-result-icon" aria-hidden="true">
                         <RadzenIcon Icon="@KindIcon(hit.Kind)" />
@@ -35,10 +35,18 @@
                         {
                             <span class="topbar-search-result-snippet">@snippet</span>
                         }
+                        @if (SearchLinks.Context(hit) is { } where)
+                        {
+                            <span class="topbar-search-result-context">@where</span>
+                        }
                     </span>
                     <span class="topbar-search-result-kind">@KindLabel(hit.Kind)</span>
                 </a>
             }
+            <a class="topbar-search-all" href="@AllResultsHref" @onclick="@OpenAllResults" @onclick:preventDefault="true">
+                @L["SearchSeeAll"]
+                <RadzenIcon Icon="arrow_forward" />
+            </a>
         </div>
     }
     else if (resultsVisible && results is not null && results.Count == 0 && !string.IsNullOrWhiteSpace(query) && searched)
@@ -113,12 +121,28 @@
         StateHasChanged();
     }
 
+    private string AllResultsHref => $"search?q={Uri.EscapeDataString(query.Trim())}";
+
     private void OnKeyDown(KeyboardEventArgs args)
     {
         if (args.IsEscape)
         {
             resultsVisible = false;
         }
+        else if (args.IsEnter && !string.IsNullOrWhiteSpace(query))
+        {
+            // Enter opens the full results page for the typed text.
+            OpenAllResults();
+        }
+    }
+
+    private void OpenAllResults()
+    {
+        resultsVisible = false;
+        string href = AllResultsHref;
+        query = string.Empty;
+        results = null;
+        Nav.NavigateTo(href);
     }
 
     private void ShowResults()
@@ -154,8 +178,7 @@
         resultsVisible = false;
         query = string.Empty;
         results = null;
-        string url = hit.Url.StartsWith('/') ? hit.Url[1..] : hit.Url;
-        Nav.NavigateTo(url);
+        Nav.NavigateTo(SearchLinks.For(hit));
     }
 
     private string KindLabel(string kind) => kind switch
@@ -178,12 +201,7 @@
         _ => "search"
     };
 
-    // Activity hits carry the event kind ("CardCreated") as their title;
-    // show the same localized label the activity feed uses.
-    private string TitleFor(SearchHitDto hit) =>
-        hit.Kind == "activity" && Enum.TryParse(hit.Title, out ActivityKind activity)
-            ? L[ActivityPresentation.LabelKey(activity)]
-            : hit.Title;
+    private string TitleFor(SearchHitDto hit) => SearchLinks.Title(hit, L);
 
     // Labels and whole checklists come with a technical placeholder
     // snippet ("Label · #hex", "Checklist"); the kind chip already
@@ -194,7 +212,7 @@
         || (hit.Kind == "checklistItem" && hit.Snippet == "Checklist")
         || hit.Snippet == hit.Title
             ? null
-            : hit.Snippet;
+            : MarkdownRenderer.ToPlainText(hit.Snippet);
 
     public void Dispose()
     {

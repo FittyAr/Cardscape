@@ -1,3 +1,4 @@
+using Cardscape.Application.Lists;
 using Cardscape.Application.Lists.Commands;
 using Cardscape.Application.Lists.DTOs;
 using Cardscape.Application.Lists.Queries;
@@ -63,7 +64,9 @@ public static class ListEndpoints
         // of its non-archived cards. Name defaults to the source name.
         group.MapPost("/{listId:guid}/copy", async (Guid listId, CopyBody body, IMessageBus bus, CancellationToken ct) =>
         {
-            var result = await bus.InvokeAsync<Result<BoardListDto>>(new CopyListCommand(listId, body.Name), ct);
+            var result = await bus.InvokeAsync<Result<BoardListDto>>(new CopyListCommand(
+                listId, body.Name, body.IncludeCards ?? true, body.IncludeChecklists ?? true, body.IncludeLabelsAndMembers ?? true,
+                body.IncludeAttachments ?? false), ct);
             return result.ToCreated(created => $"/api/lists/{created.Id}");
         }).Produces<BoardListDto>(StatusCodes.Status201Created);
 
@@ -72,6 +75,33 @@ public static class ListEndpoints
             var result = await bus.InvokeAsync<Result<BoardListDto>>(new ArchiveListCommand(listId), ct);
             return result.ToOk();
         }).Produces<BoardListDto>();
+
+        // Soft WIP limit: the column turns red past it; null clears it.
+        // A hard cap set elsewhere (MCP) is kept.
+        group.MapPost("/{listId:guid}/limit", async (Guid listId, LimitBody body, IMessageBus bus, CancellationToken ct) =>
+        {
+            var result = await bus.InvokeAsync<Result>(new SetListLimitCommand(listId, body.Limit, Soft: true, KeepOther: true), ct);
+            if (result.IsFailure)
+            {
+                return result.ToNoContent();
+            }
+
+            var list = await bus.InvokeAsync<Result<BoardListDto>>(new GetListQuery(listId), ct);
+            return list.ToOk();
+        }).Produces<BoardListDto>();
+
+        // "Archive all cards": returns the archived card ids for undo.
+        group.MapPost("/{listId:guid}/archive-cards", async (Guid listId, IMessageBus bus, CancellationToken ct) =>
+        {
+            var result = await bus.InvokeAsync<Result<IReadOnlyList<Guid>>>(new ArchiveListCardsCommand(listId), ct);
+            return result.ToOk();
+        }).Produces<IReadOnlyList<Guid>>();
+
+        group.MapPost("/{listId:guid}/sort", async (Guid listId, SortBody body, IMessageBus bus, CancellationToken ct) =>
+        {
+            var result = await bus.InvokeAsync<Result>(new SortListCardsCommand(listId, body.Sort), ct);
+            return result.ToNoContent();
+        }).Produces(StatusCodes.Status204NoContent);
 
         group.MapPost("/{listId:guid}/restore", async (Guid listId, IMessageBus bus, CancellationToken ct) =>
         {
@@ -85,5 +115,7 @@ public static class ListEndpoints
     public sealed record CreateListBody(Guid BoardId, string Name);
     public sealed record RenameBody(string Name);
     public sealed record MoveBody(double Position);
-    public sealed record CopyBody(string? Name);
+    public sealed record CopyBody(string? Name, bool? IncludeCards = null, bool? IncludeChecklists = null, bool? IncludeLabelsAndMembers = null, bool? IncludeAttachments = null);
+    public sealed record LimitBody(int? Limit);
+    public sealed record SortBody(ListCardSort Sort);
 }

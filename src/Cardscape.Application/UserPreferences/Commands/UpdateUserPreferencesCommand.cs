@@ -1,6 +1,7 @@
 using Cardscape.Application.Abstractions;
 using Cardscape.Application.Abstractions.Persistence;
 using Cardscape.Application.Abstractions.Security;
+using Cardscape.Application.Abstractions.Settings;
 using Cardscape.Application.UserPreferences.DTOs;
 using Cardscape.Application.UserPreferences.Mappings;
 using Cardscape.Domain.Common;
@@ -8,6 +9,7 @@ using Cardscape.Domain.Members;
 using Cardscape.Domain.UserPreferences;
 using FluentValidation;
 using Wolverine;
+using AppearanceModeAlias = Cardscape.Domain.UserPreferences.AppearanceMode;
 using UserPreferencesAggregate = Cardscape.Domain.UserPreferences.UserPreferences;
 
 namespace Cardscape.Application.UserPreferences.Commands;
@@ -21,11 +23,10 @@ namespace Cardscape.Application.UserPreferences.Commands;
 /// (e.g. an MCP tool that wants to flip the mode without
 /// re-sending the theme).
 ///
-/// If the caller has no row yet, the handler returns
-/// <c>NotFound</c> — the Blazor client is expected to call
-/// <c>CreateDefaultUserPreferencesCommand</c> first and
-/// retry. (An alternative is upsert here, but explicit is
-/// cheaper to debug.)
+/// If the caller has no row yet, the handler creates it (upsert)
+/// from the instance's default theme and then applies the update,
+/// so a brand-new account's first theme change is a single
+/// <c>PUT</c> instead of a 404 + <c>POST</c> + retry.
 /// </summary>
 public sealed record UpdateUserPreferencesCommand(
     string? ThemeName,
@@ -53,6 +54,7 @@ public static class UpdateUserPreferencesCommandHandler
     public static async Task<Result<UserPreferencesDto>> HandleAsync(
         UpdateUserPreferencesCommand command,
         IUserPreferencesRepository preferences,
+        ISystemSettingsService settings,
         IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
         IClock clock,
@@ -69,9 +71,18 @@ public static class UpdateUserPreferencesCommandHandler
         UserPreferencesAggregate? prefs = await preferences.GetByIdAsync(userId, cancellation);
         if (prefs is null)
         {
-            return Result.Failure<UserPreferencesDto>(DomainError.NotFound(
-                "members.user_preferences.not_found",
-                "No preferences row exists for this user. Create one first."));
+            Result<UserPreferencesAggregate> created = UserPreferencesAggregate.Create(
+                userId: userId,
+                themeName: (await settings.GetAsync(cancellation)).General.DefaultTheme,
+                mode: AppearanceModeAlias.System,
+                at: clock.UtcNow);
+            if (created.IsFailure)
+            {
+                return Result.Failure<UserPreferencesDto>(created.Error);
+            }
+
+            prefs = created.Value;
+            await preferences.AddAsync(prefs, cancellation);
         }
 
         Result updateResult = prefs.Update(

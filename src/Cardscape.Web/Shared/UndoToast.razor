@@ -1,0 +1,27 @@
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+
+@* Body of an "undo" notification: the message and one button that
+   reverses the action. Built by UndoNotifications.ShowUndo. *@
+<div class="cs-undo-toast">
+    <span>@Text</span>
+    <RadzenButton Text="@L["ActionUndo"]" Icon="undo" Size="ButtonSize.Small" Variant="Variant.Flat"
+                  ButtonStyle="ButtonStyle.Base" Disabled="@_busy" Click="@UndoAsync" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public Func<Task> OnUndo { get; set; } = default!;
+    [Parameter, EditorRequired] public NotificationService Service { get; set; } = default!;
+    [Parameter, EditorRequired] public NotificationMessage Message { get; set; } = default!;
+
+    private bool _busy;
+
+    private async Task UndoAsync()
+    {
+        _busy = true;
+        Service.Messages.Remove(Message);
+        await OnUndo();
+    }
+}

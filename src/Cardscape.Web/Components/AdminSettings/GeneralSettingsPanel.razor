@@ -1,10 +1,11 @@
+@using Cardscape.Web.Theming
 @* Branding and the defaults new visitors and users start with. *@
 
 <RadzenStack Gap="1rem">
     <SettingsCard Title="@L["SettingsBrandingTitle"]" Description="@L["SettingsBrandingDescription"]">
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeMD="6">
-                <RadzenFormField Text="@L["SettingsInstanceTitle"]" Style="width: 100%;">
+                <RadzenFormField Component="InstanceTitle" Text="@L["SettingsInstanceTitle"]" Style="width: 100%;">
                     <ChildContent>
                         <RadzenTextBox Name="InstanceTitle" @bind-Value="Model.InstanceTitle" MaxLength="80" />
                     </ChildContent>
@@ -14,7 +15,7 @@
                 </RadzenFormField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeMD="6">
-                <RadzenFormField Text="@L["SettingsSupportEmail"]" Style="width: 100%;">
+                <RadzenFormField Component="SupportEmail" Text="@L["SettingsSupportEmail"]" Style="width: 100%;">
                     <ChildContent>
                         <RadzenTextBox Name="SupportEmail" @bind-Value="Model.SupportEmail" MaxLength="254" />
                     </ChildContent>
@@ -24,7 +25,7 @@
                 </RadzenFormField>
             </RadzenColumn>
             <RadzenColumn Size="12">
-                <RadzenFormField Text="@L["SettingsLogoUrl"]" Style="width: 100%;">
+                <RadzenFormField Component="LogoUrl" Text="@L["SettingsLogoUrl"]" Style="width: 100%;">
                     <ChildContent>
                         <RadzenTextBox Name="LogoUrl" @bind-Value="Model.LogoUrl" MaxLength="2048" Placeholder="https://" />
                     </ChildContent>
@@ -34,7 +35,7 @@
                 </RadzenFormField>
             </RadzenColumn>
             <RadzenColumn Size="12">
-                <RadzenFormField Text="@L["SettingsWelcomeMessage"]" Style="width: 100%;">
+                <RadzenFormField Component="WelcomeMessage" Text="@L["SettingsWelcomeMessage"]" Style="width: 100%;">
                     <ChildContent>
                         <RadzenTextArea Name="WelcomeMessage" @bind-Value="Model.WelcomeMessage" MaxLength="280" Rows="2" />
                     </ChildContent>
@@ -49,14 +50,15 @@
     <SettingsCard Title="@L["SettingsDefaultsTitle"]" Description="@L["SettingsDefaultsDescription"]">
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeMD="6">
-                <RadzenFormField Text="@L["SettingsDefaultLanguage"]" Style="width: 100%;">
+                <RadzenFormField Component="DefaultLanguage" Text="@L["SettingsDefaultLanguage"]" Style="width: 100%;">
                     <RadzenDropDown Name="DefaultLanguage" @bind-Value="Model.DefaultLanguage" Data="@Languages"
                                     TextProperty="Label" ValueProperty="Code" />
                 </RadzenFormField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeMD="6">
-                <RadzenFormField Text="@L["SettingsDefaultTheme"]" Style="width: 100%;">
-                    <RadzenDropDown Name="DefaultTheme" @bind-Value="Model.DefaultTheme" Data="@ThemeNames.All" />
+                <RadzenFormField Component="DefaultTheme" Text="@L["SettingsDefaultTheme"]" Style="width: 100%;">
+                    <RadzenDropDown Name="DefaultTheme" @bind-Value="Model.DefaultTheme" Data="@DefaultThemeOptions"
+                                    TextProperty="@nameof(ThemeEntry.DisplayName)" ValueProperty="@nameof(ThemeEntry.Name)" />
                 </RadzenFormField>
             </RadzenColumn>
         </RadzenRow>
@@ -64,7 +66,16 @@
 </RadzenStack>
 
 @code {
-    private static readonly Language[] Languages = [new("es", "Español"), new("en", "English")];
+    // The server accepts the theme families in ThemeNames.All; show
+    // each by its catalog label (light variant) instead of the raw
+    // cookie value such as "cardscape-classic".
+    private static readonly IReadOnlyList<ThemeEntry> DefaultThemeOptions =
+        ThemeNames.All
+            .Select(name => Cardscape.Web.Theming.ThemeCatalog.All.FirstOrDefault(entry => entry.Name == name)
+                ?? new ThemeEntry(name, name, IsCustom: false))
+            .ToList();
+
+    private static readonly Language[] Languages = [new("es", "Español"), new("es-AR", "Español (Rioplatense)"), new("en", "English")];
 
     [Parameter, EditorRequired] public GeneralSettings Model { get; set; } = default!;
 

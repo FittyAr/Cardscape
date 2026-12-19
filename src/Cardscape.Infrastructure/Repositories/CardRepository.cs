@@ -40,6 +40,12 @@ public sealed class CardRepository(CardscapeDbContext db) : RepositoryBase<Card,
         return await query.OrderBy(c => c.Position).ToListAsync(ct);
     }
 
+    public async Task<IReadOnlyList<Card>> ListOpenForListForUpdateAsync(BoardListId listId, CancellationToken ct = default) =>
+        await Set
+            .Where(c => c.ListId == listId && !c.IsArchived)
+            .OrderBy(c => c.Position)
+            .ToListAsync(ct);
+
     public async Task<IReadOnlyList<CalendarCardReadModel>> ListCalendarEntriesAsync(
         Guid userId,
         BoardId? boardId,

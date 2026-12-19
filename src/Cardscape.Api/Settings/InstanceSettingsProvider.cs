@@ -46,6 +46,10 @@ public sealed class InstanceSettingsProvider(
             AiEnabled: current.Ai.Enabled,
             AllowedEmailDomains: current.Access.AllowedDomainList(),
             McpEnabled: current.Agents.McpEnabled,
-            AgentWritesAllowed: current.Agents.AllowWrites);
+            AgentWritesAllowed: current.Agents.AllowWrites,
+            ShowOpenRegistrationNotice: current.Access.AllowPublicRegistration && current.Access.ShowOpenRegistrationNotice,
+            AllowHtmlInMarkdown: current.Display.AllowHtmlInMarkdown,
+            MobileCardLayout: current.Display.MobileCardLayout,
+            ShowActivityIds: current.Display.ShowActivityIds);
     }
 }

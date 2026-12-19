@@ -39,9 +39,13 @@ public static class ApplicationServiceCollectionExtensions
             {
                 opts.Discovery.IncludeAssembly(extra);
             }
-            // EF Core registers DbContextOptions as a scoped factory, which
-            // conflicts with Wolverine's default "no service location" policy.
-            opts.ServiceLocationPolicy = ServiceLocationPolicy.AllowedButWarn;
+            // EF Core registers DbContextOptions<CardscapeDbContext> as an
+            // opaque scoped factory (it resolves the scoped
+            // DomainEventsInterceptor), so every handler that touches a
+            // repository is built through the scoped provider. That is
+            // deliberate and cannot be inlined; "AllowedButWarn" logged
+            // ~200 identical warnings per start-up, burying real ones.
+            opts.ServiceLocationPolicy = ServiceLocationPolicy.AlwaysAllowed;
         });
 
         services.AddValidatorsFromAssembly(assembly, includeInternalTypes: true);

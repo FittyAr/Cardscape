@@ -26,6 +26,10 @@ public interface IListsApiClient
 
     /// <summary>Copies a list and its open cards; the copy lands right after the source.</summary>
     Task<ApiResult<BoardListDto>> CopyAsync(Guid listId, string? name, CancellationToken ct = default);
+    Task<ApiResult<BoardListDto>> CopyAsync(Guid listId, CopyListChoice choice, CancellationToken ct = default);
+    Task<ApiResult<BoardListDto>> SetLimitAsync(Guid listId, int? limit, CancellationToken ct = default);
+    Task<ApiResult<IReadOnlyList<Guid>>> ArchiveCardsAsync(Guid listId, CancellationToken ct = default);
+    Task<ApiResult> SortAsync(Guid listId, ListCardSort sort, CancellationToken ct = default);
 }
 
 public sealed class ListsApiClient(IHttpClientFactory http) : ApiClientBase(http), IListsApiClient
@@ -99,5 +103,36 @@ public sealed class ListsApiClient(IHttpClientFactory http) : ApiClientBase(http
             new { Name = name },
             ct);
         return await ReadAsync<BoardListDto>(response, ct);
+    }
+
+    public async Task<ApiResult<BoardListDto>> CopyAsync(Guid listId, CopyListChoice choice, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(choice);
+        HttpResponseMessage response = await CreateClient().PostAsJsonAsync(
+            $"api/lists/{listId}/copy",
+            new { choice.Name, choice.IncludeCards, choice.IncludeChecklists, choice.IncludeLabelsAndMembers, choice.IncludeAttachments },
+            ct);
+        return await ReadAsync<BoardListDto>(response, ct);
+    }
+
+    public async Task<ApiResult<BoardListDto>> SetLimitAsync(Guid listId, int? limit, CancellationToken ct = default)
+    {
+        HttpResponseMessage response = await CreateClient().PostAsJsonAsync(
+            $"api/lists/{listId}/limit", new { Limit = limit }, ct);
+        return await ReadAsync<BoardListDto>(response, ct);
+    }
+
+    public async Task<ApiResult<IReadOnlyList<Guid>>> ArchiveCardsAsync(Guid listId, CancellationToken ct = default)
+    {
+        HttpResponseMessage response = await CreateClient().PostAsync(
+            $"api/lists/{listId}/archive-cards", content: null, ct);
+        return await ReadAsync<IReadOnlyList<Guid>>(response, ct);
+    }
+
+    public async Task<ApiResult> SortAsync(Guid listId, ListCardSort sort, CancellationToken ct = default)
+    {
+        HttpResponseMessage response = await CreateClient().PostAsJsonAsync(
+            $"api/lists/{listId}/sort", new { Sort = sort }, JsonOptions, ct);
+        return await ReadAsync(response, ct);
     }
 }

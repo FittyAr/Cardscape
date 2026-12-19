@@ -14,7 +14,7 @@
 <PageTitle>@L["AutomationTitle"] @L["PageTitleSuffix"]</PageTitle>
 
 <RadzenStack Gap="1rem" Class="rz-mx-auto" Style="max-width: 80rem;">
-    <PageHeader Title="@L["AutomationTitle"]"
+    <PageHeader Title="@L["AutomationTitle"]" BackHref="@($"boards/{BoardId}")" BackText="@L["ActivityBackToBoard"]"
                 Actions="@(NewRuleButton())" />
 
     <RadzenText TextStyle="TextStyle.Body2" class="rz-color-text-secondary">
@@ -28,7 +28,7 @@
                 <LabeledField Text="@L["AutomationName"]" Component="rule-name">
                     <RadzenTextBox @bind-Value="newRule.Name" Name="rule-name" Style="width:100%" />
                 </LabeledField>
-                <RadzenRequiredValidator Component="rule-name" Text="@L["ValidationRequired"]" />
+                <RequiredValidator Component="rule-name" Text="@L["ValidationRequired"]" />
 
                 <LabeledField Text="@L["AutomationWhen"]" Component="rule-trigger">
                     <RadzenDropDown @bind-Value="newRule.Trigger" Data="@TriggerOptions"

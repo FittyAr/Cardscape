@@ -49,22 +49,26 @@
                 <RadzenTextBox @bind-Value="model.DisplayName" Name="displayName" Style="width:100%"
                                autocomplete="name" Placeholder="@L["AuthDisplayNamePlaceholder"]" />
             </RadzenFormField>
-            <RadzenRequiredValidator Component="displayName" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="displayName" Text="@L["ValidationRequired"]" />
 
             <RadzenFormField Text="@L["AuthEmail"]" Component="email">
                 <RadzenTextBox @bind-Value="model.Email" Name="email" Style="width:100%"
                                autocomplete="email" Placeholder="you@company.com"
                                ReadOnly="@(invitation is not null)" />
             </RadzenFormField>
-            <RadzenRequiredValidator Component="email" Text="@L["AuthEmailRequired"]" />
+            <RequiredValidator Component="email" Text="@L["AuthEmailRequired"]" />
             <RadzenEmailValidator Component="email" Text="@L["ValidationEmail"]" />
 
             <RadzenFormField Text="@L["AuthPassword"]" Component="password">
-                <RadzenPassword @bind-Value="model.Password" Name="password" Style="width:100%"
-                                autocomplete="new-password" />
-                <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary" />
+                <ChildContent>
+                    <RadzenPassword @bind-Value="model.Password" Name="password" Immediate="true" Style="width:100%"
+                                    autocomplete="new-password" />
+                </ChildContent>
+                <Helper>
+                    <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary" />
+                </Helper>
             </RadzenFormField>
-            <RadzenRequiredValidator Component="password" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="password" Text="@L["ValidationRequired"]" />
 
             @* BUG-A8-012 — see test-results/beta/reports/A8-settings.md.
                The form previously only collected the password
@@ -76,15 +80,19 @@
                dictionary checks on the single value, this is
                a UX safety net only. *@
             <RadzenFormField Text="@L["AuthConfirmPassword"]" Component="confirmPassword">
-                <RadzenPassword @bind-Value="model.ConfirmPassword" Name="confirmPassword" Style="width:100%"
-                                autocomplete="new-password" />
-                @if (!string.IsNullOrEmpty(model.ConfirmPassword) && model.Password != model.ConfirmPassword)
-                {
-                    <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="TextStyle.Caption"
-                                Style="color: var(--rz-danger);" />
-                }
+                <ChildContent>
+                    <RadzenPassword @bind-Value="model.ConfirmPassword" Name="confirmPassword" Immediate="true" Style="width:100%"
+                                    autocomplete="new-password" />
+                </ChildContent>
+                <Helper>
+                    @if (!string.IsNullOrEmpty(model.ConfirmPassword) && model.Password != model.ConfirmPassword)
+                    {
+                        <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="TextStyle.Caption"
+                                    Style="color: var(--rz-danger);" />
+                    }
+                </Helper>
             </RadzenFormField>
-            <RadzenRequiredValidator Component="confirmPassword" Text="@L["ValidationRequired"]" />
+            <RequiredValidator Component="confirmPassword" Text="@L["ValidationRequired"]" />
 
             @if (error is not null)
             {
