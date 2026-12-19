@@ -10,6 +10,8 @@
 <PageTitle>@L["SlackTitle"] @L["PageTitleSuffix"]</PageTitle>
 
 <RadzenStack Gap="1rem" Class="rz-mx-auto" Style="max-width: 80rem;">
+    <IntegrationBreadcrumb WorkspaceId="@WorkspaceId" Text="@L["SlackTitle"]" />
+
     <PageHeader Title="@L["SlackTitle"]" Subtitle="@L["SlackBlurb"]" />
 
     @if (workspace is null)

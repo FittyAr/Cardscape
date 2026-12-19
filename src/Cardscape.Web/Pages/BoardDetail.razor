@@ -99,6 +99,16 @@ else
                               Variant="@(IsFiltering ? Variant.Flat : Variant.Text)"
                               aria-expanded="@(_showFilters ? "true" : "false")"
                               Click="@(() => _showFilters = !_showFilters)" />
+                <RadzenButton Text="@L["BoardQuickMyCards"]" Icon="person"
+                              ButtonStyle="@(MyCardsOn ? ButtonStyle.Primary : ButtonStyle.Base)"
+                              Variant="@(MyCardsOn ? Variant.Flat : Variant.Text)"
+                              aria-pressed="@(MyCardsOn ? "true" : "false")"
+                              Click="@ToggleMyCardsAsync" />
+                <RadzenButton Text="@L["BoardQuickThisWeek"]" Icon="date_range"
+                              ButtonStyle="@(ThisWeekOn ? ButtonStyle.Primary : ButtonStyle.Base)"
+                              Variant="@(ThisWeekOn ? Variant.Flat : Variant.Text)"
+                              aria-pressed="@(ThisWeekOn ? "true" : "false")"
+                              Click="@ToggleThisWeek" />
                 <RadzenButton Text="@L["BoardActionDashboard"]" Icon="insights" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                               Click="@(() => Nav.NavigateTo($"boards/{BoardId}/dashboard"))" />
                 <RadzenButton Text="@L["ActivityTitle"]" Icon="history" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"

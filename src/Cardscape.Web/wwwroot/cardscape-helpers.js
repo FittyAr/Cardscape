@@ -88,3 +88,13 @@ window.cardscape.downloadFromBytes = function (fileName, contentType, base64) {
     document.body.removeChild(anchor);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 };
+
+// blurActive: drops focus from the focused element. Radzen's date picker
+// parses typed text on blur only, so Enter in a typed date did nothing;
+// blurring on Enter commits it exactly as clicking away would.
+window.cardscape.blurActive = function () {
+    var element = document.activeElement;
+    if (element && typeof element.blur === 'function') {
+        element.blur();
+    }
+};

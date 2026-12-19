@@ -606,3 +606,27 @@
     letter-spacing: 0.04em;
     color: var(--rz-text-secondary-color);
 }
+
+.cs-custom-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 1.25rem;
+}
+
+.cs-field-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    color: var(--rz-text-tertiary-color);
+}
+
+.cs-field-status.is-saved {
+    color: var(--rz-success);
+}
+
+.cs-field-status ::deep .rzi {
+    font-size: 0.875rem;
+}

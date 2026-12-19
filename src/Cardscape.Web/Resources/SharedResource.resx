@@ -1748,4 +1748,13 @@
   <data name="SearchOpenCard" xml:space="preserve"><value>Open card</value></data>
   <data name="SearchCardUnavailable" xml:space="preserve"><value>The card is no longer available.</value></data>
   <data name="SearchCardCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="IntegrationScimCardBlurb" xml:space="preserve"><value>Provision and deprovision users automatically from your identity provider (Okta, Azure AD, Google Workspace) with SCIM v2.</value></data>
+  <data name="OAuthAppsDocsLink" xml:space="preserve"><value>the OAuth guide (opens in a new tab)</value></data>
+  <data name="PlannerToday" xml:space="preserve"><value>Today is {0}</value></data>
+  <data name="PlannerTodayChip" xml:space="preserve"><value>Today</value></data>
+  <data name="CustomFieldSaving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="CustomFieldSaved" xml:space="preserve"><value>Saved</value></data>
+  <data name="BoardFilterDueThisWeek" xml:space="preserve"><value>Due this week</value></data>
+  <data name="BoardQuickMyCards" xml:space="preserve"><value>My cards</value></data>
+  <data name="BoardQuickThisWeek" xml:space="preserve"><value>This week</value></data>
 </root>

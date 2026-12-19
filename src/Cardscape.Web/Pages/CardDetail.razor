@@ -362,7 +362,24 @@ else
                             {
                                 string inputId = $"cf-{field.Id:N}";
                                 <div class="cs-custom-field">
-                                    <label class="cs-custom-field-label" for="@inputId">@field.Name</label>
+                                    <div class="cs-custom-field-head">
+                                        <label class="cs-custom-field-label" for="@inputId">@field.Name</label>
+                                        @if (_fieldStatus.TryGetValue(field.Id, out FieldSaveState state))
+                                        {
+                                            <span class="cs-field-status @(state == FieldSaveState.Saving ? "is-saving" : "is-saved")" role="status">
+                                                @if (state == FieldSaveState.Saving)
+                                                {
+                                                    <RadzenProgressBarCircular ProgressBarType="ProgressBarType.Indeterminate" Size="ProgressBarCircularSize.ExtraSmall" ShowValue="false" />
+                                                    @L["CustomFieldSaving"]
+                                                }
+                                                else
+                                                {
+                                                    <RadzenIcon Icon="check" />
+                                                    @L["CustomFieldSaved"]
+                                                }
+                                            </span>
+                                        }
+                                    </div>
                                     @switch (field.Kind)
                                     {
                                         case CustomFieldKind.Number:
@@ -370,9 +387,11 @@ else
                                                            Change="@((decimal? v) => SaveNumberFieldAsync(field, v))" Style="width: 100%;" />
                                             break;
                                         case CustomFieldKind.Date:
-                                            <RadzenDatePicker TValue="DateTime?" Value="@FieldDate(field.Id)" id="@inputId" Name="@inputId"
-                                                              DateFormat="d" AllowClear="true"
-                                                              Change="@((DateTime? v) => SaveDateFieldAsync(field, v))" Style="width: 100%;" />
+                                            <div @onkeydown="@OnFieldDateKeyDownAsync">
+                                                <RadzenDatePicker TValue="DateTime?" Value="@FieldDate(field.Id)" id="@inputId" Name="@inputId"
+                                                                  DateFormat="d" AllowClear="true"
+                                                                  Change="@((DateTime? v) => SaveDateFieldAsync(field, v))" Style="width: 100%;" />
+                                            </div>
                                             break;
                                         case CustomFieldKind.Dropdown:
                                             <RadzenDropDown TValue="string" Value="@FieldText(field.Id)" Data="@FieldOptions(field)" id="@inputId" Name="@inputId"

@@ -31,6 +31,7 @@ else
                      Date="@Month.FirstDay"
                      ShowHeader="false"
                      AppointmentRender="@OnAppointmentRender"
+                     SlotRender="@OnSlotRender"
                      AppointmentSelect="@OnAppointmentSelect"
                      Style="height: 700px">
         <RadzenMonthView />
@@ -42,7 +43,17 @@ else
     {
         if (args.Data is { } entry)
         {
-            OpenCard(entry.CardId);
+            OpenCard(entry);
+        }
+    }
+
+    // Today's cell stands out so the month grid has an anchor.
+    private static void OnSlotRender(SchedulerSlotRenderEventArgs args)
+    {
+        if (args.Start.Date == DateTime.Today)
+        {
+            args.Attributes["class"] = "cs-slot-today";
+            args.Attributes["aria-current"] = "date";
         }
     }
 

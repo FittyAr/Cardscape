@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 using Cardscape.Web.Services;
 using Cardscape.Web.Shared;
 
@@ -13,6 +15,13 @@ namespace Cardscape.Web.Pages;
 public partial class CardDetail
 {
     private IReadOnlyList<CustomFieldDefinitionDto> _fieldDefinitions = [];
+
+    private enum FieldSaveState { Saving, Saved }
+
+    // Per-field "Saving…" / "Saved" hint: values save on change with no
+    // button, so without it nothing told the user the value was kept.
+    private readonly Dictionary<Guid, FieldSaveState> _fieldStatus = [];
+    private readonly Dictionary<Guid, CancellationTokenSource> _fieldStatusTimers = [];
 
     private async Task LoadFieldDefinitionsAsync()
     {
@@ -89,15 +98,35 @@ public partial class CardDetail
     private Task SaveCheckboxFieldAsync(CustomFieldDefinitionDto field, bool isChecked) =>
         SaveFieldValueAsync(field, isChecked ? "true" : "false");
 
+    // Enter in a typed date: blur so the picker parses and raises Change.
+    private async Task OnFieldDateKeyDownAsync(KeyboardEventArgs args)
+    {
+        if (args.IsEnter)
+        {
+            await JS.InvokeVoidAsync("cardscape.blurActive");
+        }
+    }
+
     private async Task SaveFieldValueAsync(CustomFieldDefinitionDto field, string? valueJson)
     {
+        if (_fieldStatusTimers.Remove(field.Id, out CancellationTokenSource? previous))
+        {
+            await previous.CancelAsync();
+            previous.Dispose();
+        }
+
+        _fieldStatus[field.Id] = FieldSaveState.Saving;
         ApiResult<CustomFieldValueDto> result = await CustomFields.SetValueAsync(
             CardId, field.Id, new SetCustomFieldValueRequestDto(valueJson));
         CaptureCommandOutcome(result, field.Name);
         if (!result.IsSuccess)
         {
+            _fieldStatus.Remove(field.Id);
             return;
         }
+
+        _fieldStatus[field.Id] = FieldSaveState.Saved;
+        _ = ClearFieldStatusLaterAsync(field.Id);
 
         List<CustomFieldValueDto> values = (_fieldValues ?? [])
             .Where(value => value.FieldDefinitionId != field.Id)
@@ -108,5 +137,23 @@ public partial class CardDetail
         }
 
         _fieldValues = values;
+    }
+
+    private async Task ClearFieldStatusLaterAsync(Guid fieldId)
+    {
+        var cts = new CancellationTokenSource();
+        _fieldStatusTimers[fieldId] = cts;
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(2.5), cts.Token);
+            _fieldStatus.Remove(fieldId);
+            _fieldStatusTimers.Remove(fieldId);
+            cts.Dispose();
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer save for the same field took over the hint.
+        }
     }
 }

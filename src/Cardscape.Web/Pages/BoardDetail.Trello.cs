@@ -19,6 +19,7 @@ public sealed partial class BoardDetail
         NoDate,
         Overdue,
         DueSoon,
+        DueThisWeek,
         Completed,
         Open,
     }
@@ -79,10 +80,47 @@ public sealed partial class BoardDetail
         DueFilter.NoDate => card.DueDate is null,
         DueFilter.Overdue => !card.IsCompleted && card.DueDate is { } due && due < _now,
         DueFilter.DueSoon => !card.IsCompleted && card.DueDate is { } due && due >= _now && due - _now <= TimeSpan.FromHours(48),
+        DueFilter.DueThisWeek => !card.IsCompleted && card.DueDate is { } due && IsThisWeek(due),
         DueFilter.Completed => card.IsCompleted,
         DueFilter.Open => !card.IsCompleted,
         _ => true,
     };
+
+    // The calendar week of the user's culture (Monday in es, Sunday in en).
+    private static bool IsThisWeek(DateTimeOffset due)
+    {
+        DateTime today = DateTime.Today;
+        int offset = (7 + (today.DayOfWeek - System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek)) % 7;
+        DateTime start = today.AddDays(-offset);
+        DateTime day = due.LocalDateTime.Date;
+        return day >= start && day < start.AddDays(7);
+    }
+
+    // ── Quick filters (one click, M7) ─────────────────────────
+    [Inject] private Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider AuthState { get; set; } = default!;
+
+    private Guid? _meId;
+
+    private bool MyCardsOn => _meId is { } me && _filterMembers.Contains(me);
+
+    private bool ThisWeekOn => _filterDue.Contains(DueFilter.DueThisWeek);
+
+    private async Task ToggleMyCardsAsync()
+    {
+        if (_meId is null)
+        {
+            var state = await AuthState.GetAuthenticationStateAsync();
+            string? id = state.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            _meId = Guid.TryParse(id, out Guid parsed) ? parsed : null;
+        }
+
+        if (_meId is { } me)
+        {
+            Toggle(_filterMembers, me);
+        }
+    }
+
+    private void ToggleThisWeek() => Toggle(_filterDue, DueFilter.DueThisWeek);
 
     private static void Toggle<T>(HashSet<T> set, T value)
     {
@@ -105,6 +143,7 @@ public sealed partial class BoardDetail
         DueFilter.NoDate => L["BoardFilterNoDate"],
         DueFilter.Overdue => L["BoardFilterOverdue"],
         DueFilter.DueSoon => L["BoardFilterDueSoon"],
+        DueFilter.DueThisWeek => L["BoardFilterDueThisWeek"],
         DueFilter.Completed => L["BoardFilterCompleted"],
         _ => L["BoardFilterOpen"],
     };

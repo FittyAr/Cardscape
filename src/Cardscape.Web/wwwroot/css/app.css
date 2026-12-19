@@ -798,3 +798,15 @@ select:focus-visible,
 .cs-upload .rz-fileupload-choose:hover:not(.rz-state-disabled) {
     background: color-mix(in srgb, var(--rz-text-color) 9%, var(--rz-body-background-color));
 }
+
+/* Today in the month calendar and the planner (M5). */
+.rz-scheduler .rz-slot.cs-slot-today {
+    background: color-mix(in srgb, var(--rz-primary) 12%, transparent);
+}
+.rz-scheduler .rz-slot.cs-slot-today .rz-slot-header {
+    color: var(--rz-primary);
+    font-weight: 700;
+}
+.rz-badge.cs-due-today {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--rz-warning) 45%, transparent);
+}

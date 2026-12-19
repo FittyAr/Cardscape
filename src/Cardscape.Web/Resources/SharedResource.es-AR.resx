@@ -229,4 +229,5 @@
   <data name="ApiError_workspaces_quota_reached" xml:space="preserve"><value>Alcanzaste el límite de espacios de trabajo de tu cuenta.</value></data>
   <data name="SettingsAllowHtmlInMarkdownHelp" xml:space="preserve"><value>Desactivado por defecto. Si lo activás, el HTML de descripciones y comentarios se sanea: se quitan scripts, manejadores de eventos, marcos y enlaces inseguros.</value></data>
   <data name="SearchTypeSomething" xml:space="preserve"><value>Escribí lo que buscás: títulos de tarjetas, descripciones, comentarios, elementos de checklist o etiquetas.</value></data>
+  <data name="IntegrationScimCardBlurb" xml:space="preserve"><value>Dá de alta y de baja usuarios automáticamente desde tu proveedor de identidad (Okta, Azure AD, Google Workspace) con SCIM v2.</value></data>
 </root>

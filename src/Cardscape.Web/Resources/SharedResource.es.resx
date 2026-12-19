@@ -1748,4 +1748,13 @@
   <data name="SearchOpenCard" xml:space="preserve"><value>Abrir tarjeta</value></data>
   <data name="SearchCardUnavailable" xml:space="preserve"><value>La tarjeta ya no está disponible.</value></data>
   <data name="SearchCardCompleted" xml:space="preserve"><value>Completada</value></data>
+  <data name="IntegrationScimCardBlurb" xml:space="preserve"><value>Da de alta y de baja usuarios automáticamente desde tu proveedor de identidad (Okta, Azure AD, Google Workspace) con SCIM v2.</value></data>
+  <data name="OAuthAppsDocsLink" xml:space="preserve"><value>la guía de OAuth (se abre en una pestaña nueva)</value></data>
+  <data name="PlannerToday" xml:space="preserve"><value>Hoy es {0}</value></data>
+  <data name="PlannerTodayChip" xml:space="preserve"><value>Hoy</value></data>
+  <data name="CustomFieldSaving" xml:space="preserve"><value>Guardando…</value></data>
+  <data name="CustomFieldSaved" xml:space="preserve"><value>Guardado</value></data>
+  <data name="BoardFilterDueThisWeek" xml:space="preserve"><value>Vencen esta semana</value></data>
+  <data name="BoardQuickMyCards" xml:space="preserve"><value>Mis tarjetas</value></data>
+  <data name="BoardQuickThisWeek" xml:space="preserve"><value>Esta semana</value></data>
 </root>

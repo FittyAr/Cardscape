@@ -4,7 +4,7 @@
 
 <PageTitle>@L["NavPlanner"] @L["PageTitleSuffix"]</PageTitle>
 
-<PageHeader Title="@Month.Label" Subtitle="@L["PlannerSubtitle", Month.Label]">
+<PageHeader Title="@Month.Label" Subtitle="@L["PlannerSubtitle", Month.Label]" Hint="@L["PlannerToday", DateTime.Today.ToString("D")]">
     <Actions>
         <MonthNavigator Month="@Month" Disabled="@IsLoading" MonthChanged="@ShowMonthAsync" />
     </Actions>
@@ -38,10 +38,11 @@ else
                         @foreach (CalendarEntryDto entry in lane.Entries)
                         {
                             <RadzenBadge BadgeStyle="@BadgeStyleFor(entry)"
-                                         Text="@($"{entry.DueDate.LocalDateTime:d} · {entry.Title}")"
+                                         class="@(IsDueToday(entry) ? "cs-due-today" : null)"
+                                         Text="@(IsDueToday(entry) ? $"{L["PlannerTodayChip"]} · {entry.Title}" : $"{entry.DueDate.LocalDateTime:d} · {entry.Title}")"
                                          title="@($"{entry.Title} — {entry.DueDate.LocalDateTime:g}")"
                                          IsClickable="true"
-                                         Click="@(() => OpenCard(entry.CardId))" />
+                                         Click="@(() => OpenCard(entry))" />
                         }
                     </RadzenStack>
                 </RadzenStack>
@@ -72,6 +73,7 @@ else
     {
         { IsCompleted: true } => BadgeStyle.Success,
         { IsOverdue: true } => BadgeStyle.Danger,
+        _ when IsDueToday(entry) => BadgeStyle.Warning,
         _ => BadgeStyle.Info,
     };
 }
