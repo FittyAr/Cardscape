@@ -26,6 +26,10 @@
             <RadzenCheckBox @bind-Value="_labelsAndMembers" Name="copy-labels" Disabled="@(!_cards)" />
             <RadzenLabel Text="@L["ListCopyIncludeLabelsAndMembers"]" Component="copy-labels" />
         </RadzenStack>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="cs-indent">
+            <RadzenCheckBox @bind-Value="_attachments" Name="copy-attachments" Disabled="@(!_cards)" />
+            <RadzenLabel Text="@L["ListCopyIncludeAttachments"]" Component="copy-attachments" />
+        </RadzenStack>
         <RadzenText Text="@L["ListCopyNotCopied"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary" />
     </RadzenStack>
 
@@ -43,6 +47,7 @@
     private bool _cards = true;
     private bool _checklists = true;
     private bool _labelsAndMembers = true;
+    private bool _attachments;
     private RadzenTextBox? _input;
 
     protected override void OnInitialized() => _name = CurrentName;
@@ -59,7 +64,7 @@
     {
         if (!string.IsNullOrWhiteSpace(_name))
         {
-            Dialog.Close(new CopyListChoice(_name.Trim(), _cards, _cards && _checklists, _cards && _labelsAndMembers));
+            Dialog.Close(new CopyListChoice(_name.Trim(), _cards, _cards && _checklists, _cards && _labelsAndMembers, _cards && _attachments));
         }
     }
 

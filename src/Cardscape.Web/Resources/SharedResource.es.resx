@@ -1769,7 +1769,7 @@
   <data name="ListCopyIncludeCards" xml:space="preserve"><value>Copiar las tarjetas abiertas</value></data>
   <data name="ListCopyIncludeChecklists" xml:space="preserve"><value>Con sus checklists</value></data>
   <data name="ListCopyIncludeLabelsAndMembers" xml:space="preserve"><value>Con sus etiquetas y miembros</value></data>
-  <data name="ListCopyNotCopied" xml:space="preserve"><value>Los comentarios, los adjuntos y el historial quedan en las tarjetas originales.</value></data>
+  <data name="ListCopyNotCopied" xml:space="preserve"><value>Los comentarios y el historial quedan en las tarjetas originales.</value></data>
   <data name="ListWipLimit" xml:space="preserve"><value>Límite WIP</value></data>
   <data name="ListWipBlurb" xml:space="preserve"><value>El contador de tarjetas se pone en rojo cuando la lista supera este número.</value></data>
   <data name="ListWipNone" xml:space="preserve"><value>Sin límite</value></data>
@@ -1802,4 +1802,5 @@
   <data name="CardCoverBadge" xml:space="preserve"><value>Portada</value></data>
   <data name="CardUseAsCover" xml:space="preserve"><value>Usar como portada</value></data>
   <data name="CardRemoveCoverImage" xml:space="preserve"><value>Quitar imagen de portada</value></data>
+  <data name="ListCopyIncludeAttachments" xml:space="preserve"><value>Con sus adjuntos (se duplican los archivos)</value></data>
 </root>

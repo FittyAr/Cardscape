@@ -133,8 +133,8 @@ public sealed class BetaAuditImprovementHandlerTests
 
         var result = await CopyListCommandHandler.HandleAsync(
             new CopyListCommand(s.List.Id.Value, "Empty copy", IncludeCards: false),
-            s.Ctx.Boards, s.Ctx.Lists, s.Ctx.Cards, s.Ctx.Checklists, s.Ctx.UnitOfWork,
-            s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
+            s.Ctx.Boards, s.Ctx.Lists, s.Ctx.Cards, s.Ctx.Checklists, new StubAttachments(), new MemoryStorage(),
+            s.Ctx.UnitOfWork, s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value.CardCount.Should().Be(0);
@@ -149,12 +149,38 @@ public sealed class BetaAuditImprovementHandlerTests
 
         var result = await CopyListCommandHandler.HandleAsync(
             new CopyListCommand(s.List.Id.Value, null, IncludeLabelsAndMembers: false),
-            s.Ctx.Boards, s.Ctx.Lists, s.Ctx.Cards, s.Ctx.Checklists, s.Ctx.UnitOfWork,
-            s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
+            s.Ctx.Boards, s.Ctx.Lists, s.Ctx.Cards, s.Ctx.Checklists, new StubAttachments(), new MemoryStorage(),
+            s.Ctx.UnitOfWork, s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         var copies = await s.Ctx.Cards.ListForListAsync(new BoardListId(result.Value.Id), includeArchived: false, TestContext.Current.CancellationToken);
         copies.Should().ContainSingle().Which.Members.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task CopyList_WithAttachments_DuplicatesFilesAndCover()
+    {
+        var s = await SeedAsync();
+        var card = await s.Ctx.SeedCardAsync(s.List.Id, s.UserId, "One");
+        DateTimeOffset at = s.Ctx.Clock.UtcNow;
+        var image = Attachment.Create(AttachmentId.New(), card.Id, "photo.png", "image/png", 3, "orig/photo.png", s.UserId, at).Value;
+        card.SetCoverImage(image.Id.Value, at);
+        var attachments = new StubAttachments(image);
+        var storage = new MemoryStorage();
+        storage.Files["orig/photo.png"] = [1, 2, 3];
+
+        var result = await CopyListCommandHandler.HandleAsync(
+            new CopyListCommand(s.List.Id.Value, null, IncludeAttachments: true),
+            s.Ctx.Boards, s.Ctx.Lists, s.Ctx.Cards, s.Ctx.Checklists, attachments, storage,
+            s.Ctx.UnitOfWork, s.Ctx.CurrentUser, s.Ctx.Clock, CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        var copy = (await s.Ctx.Cards.ListForListAsync(new BoardListId(result.Value.Id), includeArchived: false, TestContext.Current.CancellationToken)).Single();
+        var copiedFile = (await attachments.ListForCardAsync(copy.Id.Value, TestContext.Current.CancellationToken)).Should().ContainSingle().Subject;
+        copiedFile.Id.Should().NotBe(image.Id);
+        copiedFile.StorageKey.Should().NotBe(image.StorageKey).And.StartWith($"cards/{copy.Id.Value:N}/");
+        storage.Files[copiedFile.StorageKey].Should().Equal(1, 2, 3);
+        copy.CoverAttachmentId.Should().Be(copiedFile.Id.Value);
     }
 
     [Fact]
@@ -216,6 +242,28 @@ public sealed class BetaAuditImprovementHandlerTests
         (await ListCardFrontFieldValuesQueryHandler.HandleAsync(
             new ListCardFrontFieldValuesQuery(s.Board.Id.Value), definitions, values, s.Ctx.Boards,
             s.Ctx.CurrentUser, CancellationToken.None)).IsFailure.Should().BeTrue();
+    }
+
+    private sealed class MemoryStorage : Cardscape.Application.Abstractions.Storage.IStorageService
+    {
+        public Dictionary<string, byte[]> Files { get; } = [];
+
+        public async Task<string> SaveAsync(string key, Stream content, string contentType, CancellationToken ct = default)
+        {
+            using var buffer = new MemoryStream();
+            await content.CopyToAsync(buffer, ct);
+            Files[key] = buffer.ToArray();
+            return key;
+        }
+
+        public Task<Stream> OpenReadAsync(string key, CancellationToken ct = default) =>
+            Task.FromResult<Stream>(new MemoryStream(Files[key]));
+
+        public Task DeleteAsync(string key, CancellationToken ct = default)
+        {
+            Files.Remove(key);
+            return Task.CompletedTask;
+        }
     }
 
     private sealed class StubAttachments(params Attachment[] rows) : IAttachmentRepository

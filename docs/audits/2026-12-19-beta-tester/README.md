@@ -172,7 +172,47 @@ Márcalas con «sí», «no» o «después».
 
 ---
 
-## 4. Archivos tocados
+## 4. Implementación (v1.2.0)
+
+Todo lo respondido quedó implementado en la rama `audit/beta-2026-12-19`.
+
+| # | Qué se hizo |
+|---|---|
+| P1 | La IA queda apagada por defecto; se habilita desde Configuración del sistema. |
+| P2 | El registro sigue abierto, con un aviso al administrador que se puede descartar. |
+| P3 | Descripción y comentarios en Markdown, con HTML saneado (apagado por defecto) y @menciones. |
+| P4 | La tarjeta se abre en un panel sobre el tablero (`?card=`); `/cards/{id}` sigue funcionando. |
+| P5 | En móvil se muestra primero el contenido; opción de administrador para la disposición en teléfonos. |
+| P6 | La actividad muestra nombres de tarjeta, lista y usuario, con selector de tarjeta. |
+| P7 | La búsqueda muestra «Tablero › Lista», tiene página de resultados (`/search`) con vista previa y filtro por tipo. |
+| P8 | Sin el aviso de «service location» de Wolverine (política explícita) y logs de arranque más limpios. |
+| P9 | Preferencias corregidas. |
+| P10 | Sólo el kanban se desplaza en horizontal; la página ya no tiene doble barra. |
+| P11 | Botones secundarios con estilo neutro (incluido «Elegir adjunto»). |
+| P12 | Los códigos de error del servidor se traducen en el cliente. |
+| P13 | `es` (tuteo) y `es-AR` (voseo). |
+| P14 | `app.css` y los estáticos del cliente se sirven con `Cache-Control: no-cache` y ETag. |
+| P15 | Sin la advertencia de preload de la fuente de íconos. |
+| P16 | Etiquetas de formulario vinculadas a sus controles. |
+| P17 | Validación inmediata, campos obligatorios que rechazan espacios y confirmación de contraseña en el asistente. |
+| M1 | Interruptor «Mostrar en la tarjeta» por campo; el valor aparece como chip en el tablero. |
+| M2 | Plantillas al crear un tablero: Kanban básico, Sprint de Scrum, Seguimiento de errores y Vacío. |
+| M3 | Menú de lista con «Ordenar por…», «Límite WIP» (contador `n / límite`, rojo al superarlo) y «Archivar todas las tarjetas» con deshacer. Además, fijar el límite ahora exige ser miembro del tablero. |
+| M4 | Miniaturas de imagen en los adjuntos, «Usar como portada» / «Quitar imagen de portada» y la portada en el frente de la tarjeta. |
+| M5 | «Hoy» resaltado en el calendario y en el planificador. |
+| M6 | Atajos `/`, `n`, `e`, `Esc` y `?` (ayuda). |
+| M7 | Botones «Mis tarjetas» y «Esta semana» en la barra del tablero. |
+| M8 | Diálogo «Copiar lista» con opciones: tarjetas, checklists, etiquetas y miembros, y adjuntos (los archivos se duplican). |
+| M9 | Toast con «Deshacer» al archivar una tarjeta, una lista o todas las tarjetas de una lista. Eliminar sigue pidiendo confirmación, porque borra la fila y los archivos y no se puede deshacer. |
+| M10 | Texto propio para la tarjeta SCIM en Integraciones. |
+| M11 | Breadcrumb en Slack, GitHub y SCIM. |
+| M12 | Enlace a la documentación del flujo OAuth desde Apps OAuth. |
+| M13 | La fecha escrita a mano en un campo de fecha se guarda al pulsar Enter. |
+| M14 | Indicador «Guardando…» / «Guardado» en los campos personalizados. |
+
+---
+
+## 5. Archivos tocados
 
 Web:
 - `Pages/Boards.razor`

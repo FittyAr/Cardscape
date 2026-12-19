@@ -14,7 +14,7 @@ public sealed record BoardListDto(
 public sealed record CreateListRequestDto(Guid BoardId, string Name);
 
 /// <summary>What "Copy list" copies (M8).</summary>
-public sealed record CopyListChoice(string Name, bool IncludeCards, bool IncludeChecklists, bool IncludeLabelsAndMembers);
+public sealed record CopyListChoice(string Name, bool IncludeCards, bool IncludeChecklists, bool IncludeLabelsAndMembers, bool IncludeAttachments);
 
 /// <summary>"Sort by…" orders, matching the server's ListCardSort.</summary>
 public enum ListCardSort

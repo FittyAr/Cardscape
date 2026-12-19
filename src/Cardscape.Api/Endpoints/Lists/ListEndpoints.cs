@@ -65,7 +65,8 @@ public static class ListEndpoints
         group.MapPost("/{listId:guid}/copy", async (Guid listId, CopyBody body, IMessageBus bus, CancellationToken ct) =>
         {
             var result = await bus.InvokeAsync<Result<BoardListDto>>(new CopyListCommand(
-                listId, body.Name, body.IncludeCards ?? true, body.IncludeChecklists ?? true, body.IncludeLabelsAndMembers ?? true), ct);
+                listId, body.Name, body.IncludeCards ?? true, body.IncludeChecklists ?? true, body.IncludeLabelsAndMembers ?? true,
+                body.IncludeAttachments ?? false), ct);
             return result.ToCreated(created => $"/api/lists/{created.Id}");
         }).Produces<BoardListDto>(StatusCodes.Status201Created);
 
@@ -113,7 +114,7 @@ public static class ListEndpoints
     public sealed record CreateListBody(Guid BoardId, string Name);
     public sealed record RenameBody(string Name);
     public sealed record MoveBody(double Position);
-    public sealed record CopyBody(string? Name, bool? IncludeCards = null, bool? IncludeChecklists = null, bool? IncludeLabelsAndMembers = null);
+    public sealed record CopyBody(string? Name, bool? IncludeCards = null, bool? IncludeChecklists = null, bool? IncludeLabelsAndMembers = null, bool? IncludeAttachments = null);
     public sealed record LimitBody(int? Limit);
     public sealed record SortBody(ListCardSort Sort);
 }

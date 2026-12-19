@@ -110,7 +110,7 @@ public sealed class ListsApiClient(IHttpClientFactory http) : ApiClientBase(http
         ArgumentNullException.ThrowIfNull(choice);
         HttpResponseMessage response = await CreateClient().PostAsJsonAsync(
             $"api/lists/{listId}/copy",
-            new { choice.Name, choice.IncludeCards, choice.IncludeChecklists, choice.IncludeLabelsAndMembers },
+            new { choice.Name, choice.IncludeCards, choice.IncludeChecklists, choice.IncludeLabelsAndMembers, choice.IncludeAttachments },
             ct);
         return await ReadAsync<BoardListDto>(response, ct);
     }

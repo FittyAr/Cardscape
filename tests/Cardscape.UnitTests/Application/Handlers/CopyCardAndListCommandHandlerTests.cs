@@ -59,7 +59,9 @@ public sealed class CopyCardAndListCommandHandlerTests
     private static Task<Result<Cardscape.Application.Lists.DTOs.BoardListDto>> CopyListAsync(
         HandlersTestContext ctx, CopyListCommand command) =>
         CopyListCommandHandler.HandleAsync(
-            command, ctx.Boards, ctx.Lists, ctx.Cards, ctx.Checklists, ctx.UnitOfWork,
+            command, ctx.Boards, ctx.Lists, ctx.Cards, ctx.Checklists,
+            Moq.Mock.Of<Cardscape.Application.Abstractions.Persistence.IAttachmentRepository>(),
+            Moq.Mock.Of<Cardscape.Application.Abstractions.Storage.IStorageService>(), ctx.UnitOfWork,
             ctx.CurrentUser, ctx.Clock, CancellationToken.None);
 
     [Fact]
