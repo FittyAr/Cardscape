@@ -4,6 +4,22 @@
 .cs-card-detail {
     max-width: 68rem;
     margin-inline: auto;
+    /* The layout follows the card's own width, so the side panel over
+       the board and a phone get the single-column layout alike. */
+    container-type: inline-size;
+}
+
+.cs-card-detail-panelbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: -0.25rem 0 0.75rem;
+    font-size: 0.875rem;
+}
+
+.cs-card-detail ::deep .cs-aside-toggle {
+    display: none;
 }
 
 .cs-card-detail-skeleton {
@@ -83,13 +99,25 @@
     align-items: start;
 }
 
-@media (max-width: 960px) {
+@container (max-width: 760px) {
     .cs-card-detail-grid {
         grid-template-columns: 1fr;
     }
 
-    .cs-card-detail-aside {
+    /* "Actions first": the previous behaviour, the side panel above. */
+    .cs-card-detail-grid.is-actions-first .cs-card-detail-aside {
         order: -1;
+    }
+
+    /* "Actions folded": content first, actions behind a toggle. */
+    .cs-card-detail-grid.is-actions-collapsed ::deep .cs-aside-toggle {
+        display: inline-flex;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cs-card-detail-grid.is-actions-collapsed .cs-card-detail-aside:not(.is-expanded) > :not(.cs-aside-toggle) {
+        display: none;
     }
 }
 

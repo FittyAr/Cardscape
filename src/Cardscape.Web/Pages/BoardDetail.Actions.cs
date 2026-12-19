@@ -75,7 +75,7 @@ public sealed partial class BoardDetail
         _openAddCardFor = null;
     }
 
-    private void OpenCard(CardSummaryDto card) => Nav.NavigateTo($"cards/{card.Id}/{BoardId}");
+    private void OpenCard(CardSummaryDto card) => Nav.NavigateTo($"boards/{BoardId}?card={card.Id}");
 
     private void OnCardKeyDown(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs e, CardSummaryDto card)
     {

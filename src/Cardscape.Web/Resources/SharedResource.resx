@@ -1729,4 +1729,8 @@
   <data name="MarkdownMention" xml:space="preserve"><value>Mention…</value></data>
   <data name="MarkdownHint" xml:space="preserve"><value>Markdown supported: **bold**, _italic_, lists, `code`, links</value></data>
   <data name="MarkdownPreviewEmpty" xml:space="preserve"><value>Nothing to preview yet.</value></data>
+  <data name="CardOpenFullPage" xml:space="preserve"><value>Open as a page</value></data>
+  <data name="CardClosePanel" xml:space="preserve"><value>Close card</value></data>
+  <data name="CardShowActions" xml:space="preserve"><value>Card actions</value></data>
+  <data name="CardHideActions" xml:space="preserve"><value>Hide actions</value></data>
 </root>

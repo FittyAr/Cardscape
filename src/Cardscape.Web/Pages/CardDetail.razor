@@ -24,7 +24,10 @@
 @inject IJSRuntime JS
 @implements IDisposable
 
-<PageTitle>@(_card?.Title ?? L["ActivityKindCard"]) @L["PageTitleSuffix"]</PageTitle>
+@if (!Embedded)
+{
+    <PageTitle>@(_card?.Title ?? L["ActivityKindCard"]) @L["PageTitleSuffix"]</PageTitle>
+}
 
 @if (_notFound)
 {
@@ -49,8 +52,19 @@ else
         {
             <div class="cs-card-detail-cover" style="--cs-cover-color: @CoverColor" aria-hidden="true"></div>
         }
-        <RadzenButton Text="@L["ActivityBackToBoard"]" Icon="arrow_back" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
-                      Size="ButtonSize.Small" class="cs-card-detail-back" Click="@GoBackToBoard" />
+        @if (Embedded)
+        {
+            <div class="cs-card-detail-panelbar">
+                <RadzenLink Path="@FullPageHref" Icon="open_in_full" Text="@L["CardOpenFullPage"]" />
+                <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                              title="@L["CardClosePanel"]" aria-label="@L["CardClosePanel"]" Click="@GoBackToBoard" />
+            </div>
+        }
+        else
+        {
+            <RadzenButton Text="@L["ActivityBackToBoard"]" Icon="arrow_back" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
+                          Size="ButtonSize.Small" class="cs-card-detail-back" Click="@GoBackToBoard" />
+        }
 
         @* Mutation failures surface above the editable title so they
            are visible whichever control triggered them. *@
@@ -151,7 +165,7 @@ else
             <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" AllowClose="false">@_voteError</RadzenAlert>
         }
 
-        <div class="cs-card-detail-grid">
+        <div class="cs-card-detail-grid @MobileLayoutClass">
             @* ── Main column ─────────────────────────────── *@
             <div class="cs-card-detail-main">
                 @if (_aiSuggestedOwners is { Count: > 0 })
@@ -519,7 +533,13 @@ else
             </div>
 
             @* ── Side panel ──────────────────────────────── *@
-            <aside class="cs-card-detail-aside">
+            <aside class="cs-card-detail-aside @(_asideExpanded ? "is-expanded" : null)">
+                @* Narrow screens with the "actions folded" layout: the actions
+                   sit behind this toggle so the content comes first. *@
+                <RadzenButton class="cs-aside-toggle" Icon="@(_asideExpanded ? "expand_less" : "tune")"
+                              Text="@(_asideExpanded ? L["CardHideActions"] : L["CardShowActions"])"
+                              ButtonStyle="ButtonStyle.Base" Variant="Variant.Flat" aria-expanded="@(_asideExpanded ? "true" : "false")"
+                              Click="@(() => _asideExpanded = !_asideExpanded)" />
                 <section class="cs-aside-group">
                     <h2 class="cs-aside-title">@L["CardAddToCard"]</h2>
                     @if (_currentUserId is { } me && !HasMember(me))

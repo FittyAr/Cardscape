@@ -233,7 +233,7 @@ else
                                 <li class="cs-archived-item">
                                     <RadzenIcon Icon="article" />
                                     <span class="cs-archived-name">
-                                        <RadzenLink Text="@card.Title" Path="@($"cards/{card.Id}/{BoardId}")" />
+                                        <RadzenLink Text="@card.Title" Path="@($"boards/{BoardId}?card={card.Id}")" />
                                         <span class="cs-muted">@ArchivedCardListName(card)</span>
                                     </span>
                                     <RadzenButton Text="@L["ActionRestore"]" Icon="unarchive" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"

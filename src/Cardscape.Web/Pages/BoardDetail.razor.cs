@@ -10,6 +10,16 @@ public sealed partial class BoardDetail
 {
     [Parameter] public Guid BoardId { get; set; }
 
+    /// <summary>
+    /// <c>?card={id}</c>: the card open in the side panel over the board.
+    /// Kept in the URL so the panel survives a reload, can be shared and
+    /// closes with the browser's Back button. <c>/cards/{id}</c> remains
+    /// the full-page view for deep links.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = "card")] public Guid? OpenCardId { get; set; }
+
+    private Guid? _panelCardId;
+
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private IWorkspacesApiClient WorkspacesApi { get; set; } = default!;
 
@@ -69,6 +79,14 @@ public sealed partial class BoardDetail
 
     protected override async Task OnParametersSetAsync()
     {
+        // Opening or closing a card only changes the query string: keep
+        // the loaded board instead of fetching everything again.
+        if (_board is not null && _lastSubscribedBoardId == BoardId && _board.Id == BoardId)
+        {
+            SyncCardPanel();
+            return;
+        }
+
         ApiResult<BoardDto> boardResult = await BoardsApi.GetAsync(BoardId);
         _board = boardResult.IsSuccess ? boardResult.Value : null;
         _boardNotFound = _board is null;
@@ -111,6 +129,70 @@ public sealed partial class BoardDetail
             _lastSubscribedBoardId = BoardId;
             await SubscribeToHubAsync(previousBoardId);
         }
+
+        SyncCardPanel();
+    }
+
+    private void SyncCardPanel()
+    {
+        if (OpenCardId is { } cardId && cardId != Guid.Empty)
+        {
+            if (_panelCardId != cardId)
+            {
+                if (_panelCardId is not null)
+                {
+                    DialogService.CloseSide();
+                }
+
+                _ = ShowCardPanelAsync(cardId);
+            }
+        }
+        else if (_panelCardId is not null)
+        {
+            // Back button (or a link) removed ?card=: close the panel.
+            DialogService.CloseSide();
+        }
+    }
+
+    private async Task ShowCardPanelAsync(Guid cardId)
+    {
+        _panelCardId = cardId;
+        await DialogService.OpenSideAsync<CardDetail>(
+            string.Empty,
+            new Dictionary<string, object?>
+            {
+                [nameof(CardDetail.CardId)] = cardId,
+                [nameof(CardDetail.BoardId)] = BoardId,
+                [nameof(CardDetail.Embedded)] = true,
+            },
+            new SideDialogOptions
+            {
+                Position = DialogPosition.Right,
+                Width = "min(60rem, 100vw)",
+                ShowTitle = false,
+                ShowMask = true,
+                CloseDialogOnOverlayClick = true,
+                CssClass = "cs-card-panel",
+            });
+
+        if (_panelCardId != cardId)
+        {
+            // Another card replaced this one; its own task owns the panel now.
+            return;
+        }
+
+        _panelCardId = null;
+        if (OpenCardId == cardId)
+        {
+            // Closed from the panel itself: drop ?card= without adding a
+            // history entry, so Back does not reopen what was just closed.
+            Nav.NavigateTo($"boards/{BoardId}", replace: true);
+        }
+
+        // Anything edited in the panel (title, labels, dates, checklist
+        // counts…) shows on the board right away.
+        await ReloadListsAndCardsAsync();
+        await InvokeAsync(StateHasChanged);
     }
 
     private async Task SubscribeToHubAsync(Guid previousBoardId)

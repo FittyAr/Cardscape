@@ -90,11 +90,9 @@ public sealed partial class CardDetail
         CaptureCommandOutcome(result, L["ActionDelete"]);
         if (result.IsSuccess)
         {
-            // Send the user back to the workspaces index; the
-            // back button or the workspace's board list takes
-            // them to the right board without us having to
-            // thread the board id through the card DTO.
-            Nav.NavigateTo("workspaces");
+            // Back to the board the card came from (the side panel just
+            // closes), or the workspaces index for a bare /cards/{id}.
+            GoBackToBoard();
         }
     }
 

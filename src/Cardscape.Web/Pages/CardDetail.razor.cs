@@ -31,7 +31,34 @@ public sealed partial class CardDetail
     private string BackToBoardHref =>
         BoardId == Guid.Empty ? "workspaces" : $"boards/{BoardId}";
 
-    private void GoBackToBoard() => Nav.NavigateTo(BackToBoardHref);
+    /// <summary>
+    /// True when the card is shown in the side panel over its board
+    /// (BoardDetail opens it for <c>?card=</c>) instead of as a page.
+    /// </summary>
+    [Parameter] public bool Embedded { get; set; }
+
+    private bool _asideExpanded;
+
+    /// <summary>The administrator's choice for narrow screens (System settings → Display).</summary>
+    private string MobileLayoutClass => Instance.Current.MobileCardLayout switch
+    {
+        Cardscape.Contracts.Settings.MobileCardLayout.ActionsFirst => "is-actions-first",
+        Cardscape.Contracts.Settings.MobileCardLayout.ActionsCollapsed => "is-actions-collapsed",
+        _ => "is-content-first",
+    };
+
+    private string FullPageHref => BoardId == Guid.Empty ? $"cards/{CardId}" : $"cards/{CardId}/{BoardId}";
+
+    private void GoBackToBoard()
+    {
+        if (Embedded)
+        {
+            DialogService.CloseSide();
+            return;
+        }
+
+        Nav.NavigateTo(BackToBoardHref);
+    }
 
     private CardDto? _card;
     private string? _commandError;
