@@ -468,6 +468,17 @@ public sealed partial class BoardDetail
             {
                 await ReloadListsAndCardsAsync();
             }
+            else
+            {
+                // e.g. a soft limit above a hard cap set by an agent.
+                Notifications.Notify(new NotificationMessage
+                {
+                    Severity = NotificationSeverity.Error,
+                    Summary = L["ListWipLimit"],
+                    Detail = set.Error ?? string.Empty,
+                    Duration = 6000,
+                });
+            }
         }
     }
 

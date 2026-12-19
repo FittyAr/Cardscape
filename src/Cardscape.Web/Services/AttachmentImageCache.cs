@@ -20,8 +20,12 @@ public sealed class AttachmentImageCache(IAttachmentsApiClient attachments, IJSR
     /// <summary>Images larger than this show the generic file icon instead (the server caps covers at the same size).</summary>
     public const long MaxBytes = 8 * 1024 * 1024;
 
-    /// <summary>How many images stay in memory.</summary>
-    public const int Capacity = 120;
+    /// <summary>
+    /// How many images stay in memory: well above what one board shows, so
+    /// an image still on screen is never the one dropped. The images are
+    /// not lazy-loaded, so a dropped URL has already been painted.
+    /// </summary>
+    public const int Capacity = 400;
 
     private readonly Dictionary<Guid, LinkedListNode<Entry>> _entries = [];
     private readonly LinkedList<Entry> _recency = new();
