@@ -7,10 +7,71 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v1.2.0-pending]
+## [v1.2.0] — 2026-12-19
 
-In flight. The full workstream is the conformance
-matrix in [`docs/roadmap/05-plan-v1.2.0.md`](../roadmap/05-plan-v1.2.0.md)
+### Added — beta tester audit (2026-12-19)
+
+The findings and answers are in
+[`docs/audits/2026-12-19-beta-tester/README.md`](../audits/2026-12-19-beta-tester/README.md).
+
+- **Cards open in a side panel over the board** (`?card=`); `/cards/{id}`
+  still works. Administrators choose the phone layout.
+- **Markdown** in descriptions and comments, sanitised HTML (raw HTML off
+  by default) and `@mentions`.
+- **Search** shows "Board › List" for each hit and has a results page
+  (`/search`) with a kind filter and an expandable card preview.
+- **Activity** shows card, list and user names and can be filtered by card.
+- **List menu**: "Sort by…" (title, due date, newest, oldest), "WIP limit"
+  (the column count reads `n / limit` and turns red when over) and
+  "Archive all cards". New `POST /api/lists/{id}/sort`, `/limit` and
+  `/archive-cards`.
+- **Copy list** asks what to copy: cards, checklists, labels and members,
+  and attachments (files are duplicated). `POST /api/lists/{id}/copy`
+  accepts `includeCards`, `includeChecklists`, `includeLabelsAndMembers`
+  and `includeAttachments`.
+- **Custom fields on the card front**: per-field "Show on card"
+  (`POST .../custom-fields/{id}/show-on-card`,
+  `GET .../custom-fields/card-values`), and a saving/saved indicator.
+- **Image attachments**: thumbnails, "Use as cover" and the cover image on
+  the card front (`POST /api/cards/{id}/cover-image`).
+- **Board templates** when creating a board: basic kanban, Scrum sprint,
+  bug tracking or empty.
+- **Keyboard shortcuts** `/`, `n`, `e`, `Esc` and `?` (help).
+- **Undo** toast after archiving a card, a list or every card of a list.
+- **Board quick filters** "My cards" and "This week"; "today" highlighted
+  in the calendar and the planner.
+- **Spanish**: `es` (tú) and `es-AR` (vos); server error codes are
+  translated in the client.
+- Migration `CardFrontFieldsAndCoverImage` (`custom_field_definitions.ShowOnCard`,
+  `cards.CoverAttachmentId`) for SQLite, PostgreSQL, MySQL and MariaDB.
+
+### Changed — beta tester audit
+
+- **AI is off by default**; administrators turn it on in System settings.
+- Open registration stays on, with a dismissible notice for administrators.
+- Client static files are served with `Cache-Control: no-cache` and ETag,
+  so a new `app.css` is picked up without a hard refresh.
+- Only the kanban scrolls sideways on the board page.
+- Form labels are linked to their controls, required fields reject
+  whitespace and validation runs as you type.
+
+### Fixed — beta tester audit
+
+- Setting a list's card limit now requires board membership (any signed-in
+  user could change it).
+- Markdown mentions are inserted into the sanitised DOM's text nodes, so a
+  mention inside a link title cannot break out of the attribute; images in
+  Markdown render as links instead of loading from outside hosts.
+- Deleting an attachment clears it as the cover even on an archived card;
+  image covers are limited to 8 MB.
+- 28 defects found while testing as a beta tester, among them a Docker image
+  that did not build (vulnerable 10.0.13 packages, now 10.0.16), "New board"
+  from the home page leaving a blank page, and custom fields whose values
+  could not be set from the card (see the audit README, section 1).
+
+### Earlier v1.2.0 work
+
+The conformance matrix in [`docs/roadmap/05-plan-v1.2.0.md`](../roadmap/05-plan-v1.2.0.md)
 (26 items, 7 categories). The big themes:
 
 - **GDPR + DSR + user lifecycle** (S1, S2) — soft-delete,

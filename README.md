@@ -85,10 +85,14 @@ See:
 
 ## Status
 
-Cardscape is at **`v1.1.0-roadmap-execution`** — the
-`v1.0.0` production release (full Kanban parity) shipped
-all 42 features from the v1.1.0 execution plan and closed
-all 14 audit gaps. The codebase runs end to end: a user can
+Cardscape is at **`v1.2.0`**, which adds the built-in MCP
+server with personal AI agents and the changes from the
+December 2026 beta tester audit (cards in a side panel,
+Markdown, list sort/WIP/bulk archive, image covers, board
+templates, keyboard shortcuts and undo). The `v1.0.0`
+production release (full Kanban parity) shipped all 42
+features from the v1.1.0 execution plan and closed all 14
+audit gaps. The codebase runs end to end: a user can
 register, create a workspace, drop in boards/lists/cards,
 comment, label, star, attach files, vote with heart reactions,
 add checklists with progress, set up custom fields, schedule
@@ -116,18 +120,19 @@ SDK 2.0.
 | 5 | Background jobs, custom fields, voting, checklists, recurring cards, webhooks, attachments, full-text search, activity, rate limit | **DONE** (`v0.7.0-jobs` through `v0.7.10-polish`) |
 | 6 | v1.0.0 release: full Kanban parity, production config, CI with coverage, polished docs | **DONE** (`v1.0.0`) |
 | 7 | Audit gap closure: hygiene, MCP completeness, Kanban parity, enterprise, AI, polish | **DONE** (`v1.1.0-roadmap-execution`) |
-| 8 | Doc reconciliation, i18n follow-up, integration-test stability, CI coverage diff | **PLANNED** — see [`docs/roadmap/05-plan-v1.2.0.md`](docs/roadmap/05-plan-v1.2.0.md) |
+| 8 | Doc reconciliation, i18n follow-up, integration-test stability, CI coverage diff, MCP agents, beta tester audit | **DONE** (`v1.2.0`) — see [`docs/roadmap/05-plan-v1.2.0.md`](docs/roadmap/05-plan-v1.2.0.md) |
 
 `dotnet build` is green (11/11 projects, 0 warnings,
-0 errors). **343 unit + 10 architecture + 1 functional +
-103 integration tests** are green (the
+0 errors). **1094 unit + 59 architecture + 389
+integration + 23 security + 23 SDK + 1 functional tests**
+are green (the
 `RegionGuardEndpointFilterTests` parallel-run flakes
 noted in the v1.1.0 audit are now guarded by a serial
 xUnit collection, per D6 of the v1.2.0 plan). The
 Blazor WebAssembly client talks to the API over JWT or
 per-user API tokens, ships a client-side
-`CultureSwitcher` (Spanish + English, D7 of the v1.2.0
-plan) and a CI coverage summary comment on every PR
+`CultureSwitcher` (English, Spanish with *tú* and
+Argentine Spanish with *vos*; D7 of the v1.2.0 plan) and a CI coverage summary comment on every PR
 (D8 of the v1.2.0 plan). The Docker image boots, applies
 migrations, and serves the SPA on port 8080. Production
 configuration has zero hard-coded secrets — all required
