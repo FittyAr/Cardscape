@@ -70,8 +70,13 @@ public sealed partial class CardDetail
         finally
         {
             _uploadingAttachment = false;
+            // The picker kept showing the last file ("nota.txt 0 KB ×")
+            // after it had already been uploaded and listed below.
+            _attachmentUpload?.ClearFiles();
         }
     }
+
+    private Radzen.Blazor.RadzenUpload? _attachmentUpload;
 
     private async Task DownloadAttachmentAsync(AttachmentDto attachment)
     {

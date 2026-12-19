@@ -558,3 +558,25 @@
     gap: 0.25rem;
     margin-top: 0.125rem;
 }
+
+/* ── Custom fields (CardDetail.CustomFields.cs) ────────── */
+.cs-custom-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.cs-custom-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.cs-custom-field-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--rz-text-secondary-color);
+}

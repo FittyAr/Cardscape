@@ -102,8 +102,10 @@
 
 .cs-board-bar-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
+    min-width: 0;
 }
 
 /* Members button: overlapping initials avatars, then the label. */

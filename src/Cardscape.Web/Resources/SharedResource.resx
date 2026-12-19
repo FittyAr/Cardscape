@@ -41,7 +41,7 @@
   <data name="AppName" xml:space="preserve"><value>Cardscape</value></data>
   <data name="AppTagline" xml:space="preserve"><value>Self-hostable kanban for teams that want their boards back — boards, lists, cards, and an MCP server for AI clients.</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Welcome to Cardscape</value></data>
-  <data name="HomeGreeting" xml:space="preserve"><value>Welcome back, {0}</value></data>
+  <data name="HomeGreeting" xml:space="preserve"><value>Hi, {0}</value></data>
   <data name="HomeLandingEyebrow" xml:space="preserve"><value>Open-source kanban</value></data>
   <data name="HomeLeadAuthorized" xml:space="preserve"><value>Jump into a starred board or open a workspace to keep moving.</value></data>
   <data name="HomeWorkspacesHeading" xml:space="preserve"><value>Your workspaces</value></data>
@@ -190,7 +190,7 @@
   <data name="AutomationBlurb" xml:space="preserve"><value>Rules run server-side when a matching card event occurs. A failed rule never blocks the originating user action.</value></data>
   <data name="AutomationName" xml:space="preserve"><value>Name</value></data>
   <data name="AutomationWhen" xml:space="preserve"><value>When</value></data>
-  <data name="AutomationTriggerList" xml:space="preserve"><value>List ID</value></data>
+  <data name="AutomationTriggerList" xml:space="preserve"><value>List</value></data>
   <data name="AutomationThen" xml:space="preserve"><value>Then</value></data>
   <data name="AutomationEmpty" xml:space="preserve"><value>No automation rules yet. Create one to get started.</value></data>
   <data name="AutomationPickList" xml:space="preserve"><value>Choose a list</value></data>
@@ -1162,8 +1162,8 @@
   <data name="BoardMembersInviteGuestHint" xml:space="preserve"><value>The person joins the workspace as a guest and this board as soon as they accept. Guests only see the boards they are added to.</value></data>
   <data name="BoardMembersInviteGuestEmailAria" xml:space="preserve"><value>Email address of the guest to invite</value></data>
   <data name="BoardMembersInviteGuest" xml:space="preserve"><value>Invite as guest</value></data>
-  <data name="BoardMembersGuestInvitedEmailed" xml:space="preserve"><value>Invitation emailed to {0}. Once they accept, add them to this board from the list above.</value></data>
-  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitation created for {0}. Share this link with them; once they accept, add them to this board from the list above.</value></data>
+  <data name="BoardMembersGuestInvitedEmailed" xml:space="preserve"><value>Invitation emailed to {0}. Once they accept, they join this board as a guest.</value></data>
+  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitation created for {0}. Share this link with them: once they accept, they join this board as a guest.</value></data>
   <data name="BoardMembersInviteAnotherGuest" xml:space="preserve"><value>Invite someone else</value></data>
   <data name="BoardMembersGuestCandidate" xml:space="preserve"><value>{0} ({1}) · Guest</value></data>
   <data name="NavAuditLog" xml:space="preserve"><value>Audit log</value></data>
@@ -1284,4 +1284,77 @@
   <data name="SettingsAgentsEndpoint" xml:space="preserve"><value>MCP endpoint</value></data>
   <data name="SettingsAgentsEndpointHelp" xml:space="preserve"><value>Users point their AI client here with their own agent key as the bearer token.</value></data>
   <data name="SettingsAgentsAttributionNote" xml:space="preserve"><value>An agent always acts as its owner, never above the roles you gave that person. Its changes are recorded in board activity and the audit log as “name · AI”.</value></data>
+  <data name="BoardNotFoundTitle" xml:space="preserve"><value>This board was not found</value></data>
+  <data name="BoardNotFoundBody" xml:space="preserve"><value>It may have been archived or deleted, or you are not a member of it. Ask a board member to add you, or pick another board.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>You do not have access to this page</value></data>
+  <data name="AccessDeniedBody" xml:space="preserve"><value>This page is only available to administrators or to people with the right role.</value></data>
+  <data name="AccessDeniedHome" xml:space="preserve"><value>Go to home</value></data>
+  <data name="ApiError_auth_admin_required" xml:space="preserve"><value>Only an admin can grant or revoke admin.</value></data>
+  <data name="ApiError_auth_required" xml:space="preserve"><value>Please sign in again.</value></data>
+  <data name="ApiError_members_user_current_password_invalid" xml:space="preserve"><value>The current password is not correct.</value></data>
+  <data name="ApiError_members_user_email_already_verified" xml:space="preserve"><value>This email address is already verified.</value></data>
+  <data name="ApiError_members_user_email_not_verified" xml:space="preserve"><value>Verify your email address first.</value></data>
+  <data name="ApiError_members_user_email_taken" xml:space="preserve"><value>A user with this email already exists.</value></data>
+  <data name="ApiError_members_user_email_verification_expired" xml:space="preserve"><value>The verification link has expired.</value></data>
+  <data name="ApiError_members_user_email_verification_invalid" xml:space="preserve"><value>The verification link is invalid.</value></data>
+  <data name="ApiError_members_user_inactive" xml:space="preserve"><value>This user account is deactivated.</value></data>
+  <data name="ApiError_members_user_invalid_credentials" xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="ApiError_members_user_not_found" xml:space="preserve"><value>User not found.</value></data>
+  <data name="ApiError_password_reset_already_used" xml:space="preserve"><value>This reset link has already been used. Ask for a new one.</value></data>
+  <data name="ApiError_password_reset_expired" xml:space="preserve"><value>This reset link has expired. Ask for a new one.</value></data>
+  <data name="ApiError_password_reset_not_found" xml:space="preserve"><value>This reset link is not valid.</value></data>
+  <data name="ApiError_password_reset_weak_password" xml:space="preserve"><value>Password must be at least 8 characters.</value></data>
+  <data name="ApiError_workspaces_invitation_expired" xml:space="preserve"><value>This invitation has expired.</value></data>
+  <data name="ApiError_workspaces_invitation_not_found" xml:space="preserve"><value>This invitation was not found.</value></data>
+  <data name="ApiError_ai_disabled" xml:space="preserve"><value>The AI assistant is disabled by the administrator.</value></data>
+  <data name="ApiError_ai_empty_response" xml:space="preserve"><value>The AI provider returned an empty answer.</value></data>
+  <data name="ApiError_ai_endpoint_invalid" xml:space="preserve"><value>The AI endpoint is not a valid HTTP(S) URL.</value></data>
+  <data name="ApiError_ai_invalid_response" xml:space="preserve"><value>The AI provider returned an invalid answer.</value></data>
+  <data name="ApiError_attachments_not_found" xml:space="preserve"><value>Attachment was not found.</value></data>
+  <data name="ApiError_automation_not_found" xml:space="preserve"><value>Rule was not found.</value></data>
+  <data name="ApiError_board_not_found" xml:space="preserve"><value>Board was not found.</value></data>
+  <data name="ApiError_boards_not_found" xml:space="preserve"><value>Board was not found.</value></data>
+  <data name="ApiError_boards_already_member" xml:space="preserve"><value>This person is already a member of the board.</value></data>
+  <data name="ApiError_boards_archived" xml:space="preserve"><value>The board is archived and cannot be changed.</value></data>
+  <data name="ApiError_boards_forbidden" xml:space="preserve"><value>You do not have permission to do this on this board.</value></data>
+  <data name="ApiError_boards_not_member" xml:space="preserve"><value>You are not a member of this board.</value></data>
+  <data name="ApiError_boards_members_last_admin" xml:space="preserve"><value>The board must have at least one admin.</value></data>
+  <data name="ApiError_boards_members_not_found" xml:space="preserve"><value>This person is not a member of the board.</value></data>
+  <data name="ApiError_cards_already_assigned" xml:space="preserve"><value>This person is already on the card.</value></data>
+  <data name="ApiError_cards_archived" xml:space="preserve"><value>The card is archived and cannot be changed.</value></data>
+  <data name="ApiError_cards_not_assigned" xml:space="preserve"><value>This person is not on the card.</value></data>
+  <data name="ApiError_cards_not_found" xml:space="preserve"><value>Card was not found.</value></data>
+  <data name="ApiError_checklists_not_found" xml:space="preserve"><value>Checklist was not found.</value></data>
+  <data name="ApiError_comments_forbidden" xml:space="preserve"><value>You cannot change this comment.</value></data>
+  <data name="ApiError_comments_not_found" xml:space="preserve"><value>Comment was not found.</value></data>
+  <data name="ApiError_email_not_configured" xml:space="preserve"><value>Outbound email is not configured in System settings.</value></data>
+  <data name="ApiError_labels_not_found" xml:space="preserve"><value>Label was not found.</value></data>
+  <data name="ApiError_list_not_found" xml:space="preserve"><value>List was not found.</value></data>
+  <data name="ApiError_lists_not_found" xml:space="preserve"><value>List was not found.</value></data>
+  <data name="ApiError_lists_archived" xml:space="preserve"><value>The list is archived and cannot be changed.</value></data>
+  <data name="ApiError_seeder_already_running" xml:space="preserve"><value>A demo-data operation is already running.</value></data>
+  <data name="ApiError_setup_already_initialized" xml:space="preserve"><value>This instance has already been set up.</value></data>
+  <data name="ApiError_users_not_found" xml:space="preserve"><value>User was not found.</value></data>
+  <data name="ApiError_webhooks_not_found" xml:space="preserve"><value>Webhook was not found.</value></data>
+  <data name="ApiError_workspaces_already_member" xml:space="preserve"><value>This person is already a member of the workspace.</value></data>
+  <data name="ApiError_workspaces_cannot_remove_owner" xml:space="preserve"><value>The workspace owner cannot be removed.</value></data>
+  <data name="ApiError_workspaces_forbidden" xml:space="preserve"><value>You do not have permission to do this in this workspace.</value></data>
+  <data name="AuthResetPasswordBlurbLinked" xml:space="preserve"><value>Choose a new password for your account.</value></data>
+  <data name="NavChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="McpSubscriptionsUriCount" xml:space="preserve"><value>{0} URIs</value></data>
+  <data name="McpSubscriptionsSessionCount" xml:space="preserve"><value>{0} sessions</value></data>
+  <data name="McpSubscriptionsEventCount" xml:space="preserve"><value>{0} / {1} events</value></data>
+  <data name="McpSubscriptionsKindSubscribed" xml:space="preserve"><value>Subscribed</value></data>
+  <data name="McpSubscriptionsKindUnsubscribed" xml:space="preserve"><value>Unsubscribed</value></data>
+  <data name="McpSubscriptionsKindBroadcast" xml:space="preserve"><value>Broadcast</value></data>
+  <data name="HomeWorkspaceMembersOne" xml:space="preserve"><value>{0} member</value></data>
+  <data name="BoardFilterMatchesOne" xml:space="preserve"><value>{0} card matches</value></data>
+  <data name="DashboardOpenCardsOne" xml:space="preserve"><value>{0} open card</value></data>
+  <data name="InboxUnreadCountOne" xml:space="preserve"><value>{0} unread notification</value></data>
+  <data name="SettingsTwoFactorRecoveryCodesRemainingOne" xml:space="preserve"><value>{0} recovery code remaining.</value></data>
+  <data name="ListCopyDefaultName" xml:space="preserve"><value>{0} (copy)</value></data>
+  <data name="ApiError_ai_network_error" xml:space="preserve"><value>Could not reach the AI provider. Check the AI settings or try again later.</value></data>
+  <data name="ApiError_ai_provider_error" xml:space="preserve"><value>The AI provider returned an error. Try again later.</value></data>
+  <data name="ApiError_ai_response_too_large" xml:space="preserve"><value>The AI response was too large to use.</value></data>
+  <data name="ApiError_ai_timeout" xml:space="preserve"><value>The AI provider took too long to answer. Try again.</value></data>
 </root>

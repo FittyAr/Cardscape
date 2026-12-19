@@ -16,7 +16,19 @@
 
 <PageTitle>@(_board?.Name ?? L["GitHubBoard"]) @L["PageTitleSuffix"]</PageTitle>
 
-@if (_board is null)
+@if (_boardNotFound)
+{
+    @* A board the caller cannot open (or that no longer exists) used to
+       leave the loading skeleton on screen forever. *@
+    <div class="cs-empty">
+        <RadzenIcon Icon="search_off" />
+        <RadzenText Text="@L["BoardNotFoundTitle"]" TextStyle="TextStyle.H5" TagName="TagName.H2" Class="rz-m-0" />
+        <span>@L["BoardNotFoundBody"]</span>
+        <RadzenButton Text="@L["CardNotFoundBack"]" Icon="arrow_back" ButtonStyle="ButtonStyle.Primary"
+                      Click="@(() => Nav.NavigateTo("workspaces"))" />
+    </div>
+}
+else if (_board is null)
 {
     <div class="cs-full-bleed">
         <KanbanBoard TItem="CardSummaryDto" Columns="null" />
@@ -96,6 +108,8 @@ else
                         <RadzenMenuItem Text="@(_showSnoozed ? L["BoardHideSnoozed"] : L["BoardShowSnoozed"])" Icon="snooze" Click="@ToggleSnoozedAsync" />
                         <RadzenMenuItem Text="@L["CustomFieldsTitle"]" Icon="tune" Path="@($"boards/{BoardId}/custom-fields")" />
                         <RadzenMenuItem Text="@L["ExtensionsTitle"]" Icon="extension" Path="@($"boards/{BoardId}/extensions")" />
+                        <RadzenMenuItem Text="@L["AutomationTitle"]" Icon="bolt" Path="@($"boards/{BoardId}/automation")" />
+                        <RadzenMenuItem Text="@L["WebhooksTitle"]" Icon="webhook" Path="@($"boards/{BoardId}/webhooks")" />
                         <RadzenMenuItem Text="@L["BoardArchivedItems"]" Icon="inventory_2" Click="@ToggleArchivedAsync" />
                         <RadzenMenuItem Text="@L["BoardSettings"]" Icon="settings" Click="@ToggleSettings" />
                     </RadzenMenuItem>
@@ -174,7 +188,7 @@ else
                         </div>
                     </div>
                     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.SpaceBetween">
-                        <span class="cs-filter-count" role="status">@L["BoardFilterMatches", VisibleCardCount]</span>
+                        <span class="cs-filter-count" role="status">@L.Plural("BoardFilterMatches", VisibleCardCount)</span>
                         <RadzenButton Text="@L["BoardFilterClear"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                                       Disabled="@(!IsFiltering)" Click="@ClearFilters" />
                     </RadzenStack>

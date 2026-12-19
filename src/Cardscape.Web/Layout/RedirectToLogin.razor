@@ -1,9 +1,30 @@
 @using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Authorization
 
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@using Radzen
+@using Radzen.Blazor
+
+@if (forbidden)
+{
+    @* Signed in, but the route's policy (e.g. AdminOnly) turned the caller
+       away: sending them to the sign-in form looked like a lost session. *@
+    <div class="cs-empty">
+        <RadzenIcon Icon="lock" />
+        <RadzenText Text="@L["AccessDeniedTitle"]" TextStyle="TextStyle.H5" TagName="TagName.H2" Class="rz-m-0" />
+        <span>@L["AccessDeniedBody"]</span>
+        <RadzenButton Text="@L["AccessDeniedHome"]" Icon="home" ButtonStyle="ButtonStyle.Primary"
+                      Click="@(() => Nav.NavigateTo(string.Empty))" />
+    </div>
+}
+
 @code {
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private AuthenticationStateProvider Auth { get; set; } = default!;
+    [Inject] private IStringLocalizer<SharedResource> L { get; set; } = default!;
+
+    private bool forbidden;
 
     // BUG-A6-008 — see test-results/beta/reports/A6-views.md.
     //
@@ -41,9 +62,16 @@
         // `GetAuthenticationStateAsync` here blocks until
         // the first evaluation completes (token lookup +
         // identity build).
-        _ = await Auth.GetAuthenticationStateAsync();
+        AuthenticationState state = await Auth.GetAuthenticationStateAsync();
 
         redirected = true;
+        if (state.User.Identity?.IsAuthenticated == true)
+        {
+            forbidden = true;
+            StateHasChanged();
+            return;
+        }
+
         string returnUrl = Nav.Uri;
         Nav.NavigateTo(
             $"login?returnUrl={Uri.EscapeDataString(Nav.ToBaseRelativePath(returnUrl))}",

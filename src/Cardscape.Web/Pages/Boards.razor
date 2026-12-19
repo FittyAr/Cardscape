@@ -17,7 +17,7 @@
 </RadzenBreadCrumb>
 
 <PageHeader Title="@(workspace?.Name ?? L["WorkspaceBadge"])"
-            Subtitle="@(workspace is null ? null : L["HomeWorkspaceMembers", workspace.MemberCount].Value)">
+            Subtitle="@(workspace is null ? null : L.Plural("HomeWorkspaceMembers", workspace.MemberCount).Value)">
     <Actions>
         <RadzenButton Text="@L["WorkspaceTabMembers"]" Icon="group" ButtonStyle="@ButtonStyle.Base" Variant="@Variant.Text"
                       Click="@(() => Nav.NavigateTo($"workspaces/{WorkspaceId}/members"))" />
@@ -120,8 +120,13 @@ else
     [Parameter] public Guid WorkspaceId { get; set; }
 
     /// <summary>`?create=1` (used by the "New board" tile on Home)
-    /// opens the create form straight away.</summary>
-    [SupplyParameterFromQuery(Name = "create")] public bool OpenCreate { get; set; }
+    /// opens the create form straight away. Read as a string: a
+    /// <c>bool</c> query parameter only parses "true"/"false", and the
+    /// Home tile's "1" crashed the renderer.</summary>
+    [SupplyParameterFromQuery(Name = "create")] public string? CreateQuery { get; set; }
+
+    private bool OpenCreate => CreateQuery is not null
+        && (CreateQuery == "1" || CreateQuery.Equals("true", StringComparison.OrdinalIgnoreCase));
 
     [Inject] private NavigationManager Nav { get; set; } = default!;
 

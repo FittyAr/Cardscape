@@ -41,7 +41,7 @@
   <data name="AppName" xml:space="preserve"><value>Cardscape</value></data>
   <data name="AppTagline" xml:space="preserve"><value>Kanban autoalojable para equipos que quieren recuperar sus tableros — boards, listas, tarjetas y un servidor MCP para clientes de IA.</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Bienvenido a Cardscape</value></data>
-  <data name="HomeGreeting" xml:space="preserve"><value>Bienvenido de nuevo, {0}</value></data>
+  <data name="HomeGreeting" xml:space="preserve"><value>Hola, {0}</value></data>
   <data name="HomeLandingEyebrow" xml:space="preserve"><value>Kanban de código abierto</value></data>
   <data name="HomeLeadAuthorized" xml:space="preserve"><value>Entrá a un tablero destacado o abrí un espacio de trabajo para seguir.</value></data>
   <data name="HomeWorkspacesHeading" xml:space="preserve"><value>Tus espacios de trabajo</value></data>
@@ -80,7 +80,7 @@
   <data name="InvitationsTitle" xml:space="preserve"><value>Invitaciones</value></data>
   <data name="InvitationsSubtitle" xml:space="preserve"><value>Invitaciones pendientes para tu email</value></data>
   <data name="InvitationsLoading" xml:space="preserve"><value>Cargando…</value></data>
-  <data name="InvitationsEmpty" xml:space="preserve"><value>No tenés invitaciones pendientes. El propietario del workspace te enviará un enlace por email cuando haya una.</value></data>
+  <data name="InvitationsEmpty" xml:space="preserve"><value>No tenés invitaciones pendientes. El propietario del espacio de trabajo te enviará un enlace por email cuando haya una.</value></data>
   <data name="InvitationsMetadata" xml:space="preserve"><value>Rol: {0} · Invitación de {1} · Vence {2}</value></data>
   <data name="InvitationsSystem" xml:space="preserve"><value>sistema</value></data>
   <data name="InvitationsAcceptHint" xml:space="preserve"><value>Para aceptar una invitación, abrí el enlace de un solo uso que recibiste, o confirmá antes tu dirección de correo.</value></data>
@@ -88,9 +88,9 @@
   <data name="InvitationMissingToken" xml:space="preserve"><value>Al enlace de invitación le falta el token. Abrí el enlace que te enviaron.</value></data>
   <data name="InvitationAccepting" xml:space="preserve"><value>Aceptando…</value></data>
   <data name="InvitationAccepted" xml:space="preserve"><value>Ahora sos miembro de {0}.</value></data>
-  <data name="InvitationOpenWorkspace" xml:space="preserve"><value>Abrir workspace</value></data>
+  <data name="InvitationOpenWorkspace" xml:space="preserve"><value>Abrir espacio de trabajo</value></data>
   <data name="InvitationAcceptFailed" xml:space="preserve"><value>No se pudo aceptar la invitación.</value></data>
-  <data name="InvitationAcceptFailedHint" xml:space="preserve"><value>Si el enlace provino de alguien que no es el propietario del workspace, puede estar dirigido a otro email. Iniciá sesión con el email que recibió la invitación o pedile al propietario que la reenvíe.</value></data>
+  <data name="InvitationAcceptFailedHint" xml:space="preserve"><value>Si el enlace provino de alguien que no es el propietario del espacio de trabajo, puede estar dirigido a otro email. Iniciá sesión con el email que recibió la invitación o pedile al propietario que la reenvíe.</value></data>
   <data name="WorkspaceRoleAdmin" xml:space="preserve"><value>Administrador</value></data>
   <data name="WorkspaceRoleMember" xml:space="preserve"><value>Miembro</value></data>
   <data name="WorkspaceRoleObserver" xml:space="preserve"><value>Observador</value></data>
@@ -100,7 +100,7 @@
   <data name="InboxUnread" xml:space="preserve"><value>No leídas</value></data>
   <data name="InboxMarkAllRead" xml:space="preserve"><value>Marcar todas como leídas</value></data>
   <data name="InboxEmptyUnread" xml:space="preserve"><value>No tenés notificaciones sin leer.</value></data>
-  <data name="InboxEmpty" xml:space="preserve"><value>Tu bandeja está vacía. La actividad del workspace aparecerá acá.</value></data>
+  <data name="InboxEmpty" xml:space="preserve"><value>Tu bandeja está vacía. La actividad del espacio de trabajo aparecerá acá.</value></data>
   <data name="InboxMarkRead" xml:space="preserve"><value>Marcar como leída</value></data>
   <data name="InboxOpenCard" xml:space="preserve"><value>Abrir tarjeta</value></data>
   <data name="NotificationAddedAsMember" xml:space="preserve"><value>Agregado como miembro</value></data>
@@ -108,7 +108,7 @@
   <data name="NotificationMentioned" xml:space="preserve"><value>Mencionado</value></data>
   <data name="NotificationDueSoon" xml:space="preserve"><value>Vence pronto</value></data>
   <data name="NotificationOverdue" xml:space="preserve"><value>Vencida</value></data>
-  <data name="NotificationAddedWorkspace" xml:space="preserve"><value>Te agregaron a un workspace.</value></data>
+  <data name="NotificationAddedWorkspace" xml:space="preserve"><value>Te agregaron a un espacio de trabajo.</value></data>
   <data name="NotificationAssigned" xml:space="preserve"><value>Te asignaron a {0}; asignación de {1}.</value></data>
   <data name="NotificationAdded" xml:space="preserve"><value>Te agregaron a {0}.</value></data>
   <data name="NotificationAddedWithRole" xml:space="preserve"><value>Te agregaron a {0} con el rol {1}.</value></data>
@@ -116,7 +116,7 @@
   <data name="NotificationDue" xml:space="preserve"><value>{0} vence pronto.</value></data>
   <data name="NotificationPastDue" xml:space="preserve"><value>{0} está vencida.</value></data>
   <data name="NotificationFallbackCard" xml:space="preserve"><value>una tarjeta</value></data>
-  <data name="NotificationFallbackWorkspace" xml:space="preserve"><value>un workspace</value></data>
+  <data name="NotificationFallbackWorkspace" xml:space="preserve"><value>un espacio de trabajo</value></data>
   <data name="NotificationFallbackPerson" xml:space="preserve"><value>Alguien</value></data>
   <data name="ActivityTitle" xml:space="preserve"><value>Actividad</value></data>
   <data name="ActivityBackToBoard" xml:space="preserve"><value>Volver al tablero</value></data>
@@ -190,7 +190,7 @@
   <data name="AutomationBlurb" xml:space="preserve"><value>Las reglas se ejecutan en el servidor cuando ocurre un evento coincidente. Una regla fallida nunca bloquea la acción original.</value></data>
   <data name="AutomationName" xml:space="preserve"><value>Nombre</value></data>
   <data name="AutomationWhen" xml:space="preserve"><value>Cuando</value></data>
-  <data name="AutomationTriggerList" xml:space="preserve"><value>ID de lista</value></data>
+  <data name="AutomationTriggerList" xml:space="preserve"><value>Lista</value></data>
   <data name="AutomationThen" xml:space="preserve"><value>Entonces</value></data>
   <data name="AutomationEmpty" xml:space="preserve"><value>Todavía no hay reglas de automatización. Creá una para comenzar.</value></data>
   <data name="AutomationPickList" xml:space="preserve"><value>Elegí una lista</value></data>
@@ -219,12 +219,12 @@
   <data name="WebhooksLoadFailed" xml:space="preserve"><value>No se pudieron cargar los webhooks.</value></data>
   <data name="EmailLoadFailed" xml:space="preserve"><value>No se pudieron cargar las direcciones de email entrante.</value></data>
   <data name="ScimLoadFailed" xml:space="preserve"><value>No se pudieron cargar los tokens SCIM.</value></data>
-  <data name="WorkspacesLoadFailed" xml:space="preserve"><value>No se pudieron cargar los workspaces.</value></data>
+  <data name="WorkspacesLoadFailed" xml:space="preserve"><value>No se pudieron cargar los espacios de trabajo.</value></data>
   <data name="InboxLoadFailed" xml:space="preserve"><value>No se pudieron cargar las notificaciones.</value></data>
   <data name="InboxCountLoadFailed" xml:space="preserve"><value>No se pudo actualizar el contador de no leídas.</value></data>
   <data name="InboxMarkReadFailed" xml:space="preserve"><value>No se pudo actualizar el estado de la notificación.</value></data>
-  <data name="WorkspaceMembersWorkspaceLoadFailed" xml:space="preserve"><value>No se pudieron cargar los detalles del workspace.</value></data>
-  <data name="WorkspaceMembersLoadFailed" xml:space="preserve"><value>No se pudieron cargar los miembros del workspace.</value></data>
+  <data name="WorkspaceMembersWorkspaceLoadFailed" xml:space="preserve"><value>No se pudieron cargar los detalles del espacio de trabajo.</value></data>
+  <data name="WorkspaceMembersLoadFailed" xml:space="preserve"><value>No se pudieron cargar los miembros del espacio de trabajo.</value></data>
   <data name="MembersTitle" xml:space="preserve"><value>Miembros</value></data>
   <data name="MembersEmail" xml:space="preserve"><value>Email</value></data>
   <data name="MembersRole" xml:space="preserve"><value>Rol</value></data>
@@ -238,8 +238,8 @@
   <data name="MembersNoInvitations" xml:space="preserve"><value>No hay invitaciones pendientes.</value></data>
   <data name="MembersExpires" xml:space="preserve"><value>Vence</value></data>
   <data name="MembersInvite" xml:space="preserve"><value>Invitar</value></data>
-  <data name="WorkspaceInvitationsLoadFailed" xml:space="preserve"><value>No se pudieron cargar las invitaciones del workspace.</value></data>
-  <data name="GitHubBoardsLoadFailed" xml:space="preserve"><value>No se pudieron cargar los tableros del workspace para la integración con GitHub.</value></data>
+  <data name="WorkspaceInvitationsLoadFailed" xml:space="preserve"><value>No se pudieron cargar las invitaciones del espacio de trabajo.</value></data>
+  <data name="GitHubBoardsLoadFailed" xml:space="preserve"><value>No se pudieron cargar los tableros del espacio de trabajo para la integración con GitHub.</value></data>
   <data name="NavSignIn" xml:space="preserve"><value>Iniciar sesión</value></data>
   <data name="NavCreateAccount" xml:space="preserve"><value>Crear cuenta</value></data>
   <data name="AuthSignInTitle" xml:space="preserve"><value>Iniciar sesión</value></data>
@@ -385,7 +385,7 @@
   <data name="BoardsDescription" xml:space="preserve"><value>Descripción</value></data>
   <data name="BoardsVisibility" xml:space="preserve"><value>Visibilidad</value></data>
   <data name="BoardsVisibilityPrivate" xml:space="preserve"><value>Privado</value></data>
-  <data name="BoardsVisibilityWorkspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="BoardsVisibilityWorkspace" xml:space="preserve"><value>Espacio de trabajo</value></data>
   <data name="BoardsVisibilityPublic" xml:space="preserve"><value>Público</value></data>
   <data name="BoardsCreatedAt" xml:space="preserve"><value>Creado el {0}</value></data>
   <data name="BoardsStarred" xml:space="preserve"><value>★ Favorito</value></data>
@@ -459,10 +459,10 @@
   <data name="Login_TotpCode_Required" xml:space="preserve"><value>Ingresá el código de 6 dígitos de tu app autenticadora</value></data>
   <data name="Login_TotpCode_Invalid" xml:space="preserve"><value>El código es inválido o expiró</value></data>
   <data name="SlackTitle" xml:space="preserve"><value>Integración con Slack</value></data>
-  <data name="SlackConnectBlurb" xml:space="preserve"><value>Conectá tu workspace de Slack para que Cardscape pueda publicar eventos de tarjetas. Pegá el team id, el team name y un bot token (xoxb-…) abajo.</value></data>
+  <data name="SlackConnectBlurb" xml:space="preserve"><value>Conectá tu espacio de trabajo de Slack para que Cardscape pueda publicar eventos de tarjetas. Pegá el team id, el team name y un bot token (xoxb-…) abajo.</value></data>
   <data name="SlackConnect" xml:space="preserve"><value>Conectar Slack</value></data>
   <data name="SlackConnectMissingFields" xml:space="preserve"><value>Team id, team name y bot token son obligatorios.</value></data>
-  <data name="SlackNotConnected" xml:space="preserve"><value>Slack todavía no está conectado a este workspace.</value></data>
+  <data name="SlackNotConnected" xml:space="preserve"><value>Slack todavía no está conectado a este espacio de trabajo.</value></data>
   <data name="SlackTeamId" xml:space="preserve"><value>Team id</value></data>
   <data name="SlackTeamName" xml:space="preserve"><value>Team name</value></data>
   <data name="SlackBotToken" xml:space="preserve"><value>Bot token (xoxb-…)</value></data>
@@ -500,7 +500,7 @@
   <data name="EmailLabelLabel" xml:space="preserve"><value>Etiqueta</value></data>
   <data name="EmailTargetListId" xml:space="preserve"><value>Id de la lista destino</value></data>
   <data name="EmailAddresses" xml:space="preserve"><value>Direcciones de email registradas</value></data>
-  <data name="EmailNoAddresses" xml:space="preserve"><value>Aún no hay direcciones de email registradas para este workspace.</value></data>
+  <data name="EmailNoAddresses" xml:space="preserve"><value>Aún no hay direcciones de email registradas para este espacio de trabajo.</value></data>
   <data name="EmailRemove" xml:space="preserve"><value>Quitar</value></data>
   <data name="ExtensionsTitle" xml:space="preserve"><value>Extensiones del tablero</value></data>
   <data name="ExtensionsBlurb" xml:space="preserve"><value>Las extensiones son toggles por tablero. Al activar una se guarda su configuración acá; la feature real (campos personalizados, votación, repetidor de tarjetas, envejecimiento) lee el JSON en tiempo de ejecución.</value></data>
@@ -516,10 +516,10 @@
   <data name="ExtensionCardAgingDescription" xml:space="preserve"><value>Atenúa las tarjetas inactivas para que se destaquen las activas.</value></data>
   <data name="CardAgingModeDisabled" xml:space="preserve"><value>Desactivado</value></data>
   <data name="CardAgingModeByActivity" xml:space="preserve"><value>Por actividad</value></data>
-  <data name="GoogleCalendarWorkspace" xml:space="preserve"><value>Workspace</value></data>
-  <data name="GoogleCalendarSelectWorkspace" xml:space="preserve"><value>Elegí un workspace</value></data>
-  <data name="GoogleCalendarSelectWorkspaceFirst" xml:space="preserve"><value>Elegí un workspace antes de conectar.</value></data>
-  <data name="GoogleCalendarPickWorkspace" xml:space="preserve"><value>Necesitás al menos un workspace para conectar Google Calendar.</value></data>
+  <data name="GoogleCalendarWorkspace" xml:space="preserve"><value>Espacio de trabajo</value></data>
+  <data name="GoogleCalendarSelectWorkspace" xml:space="preserve"><value>Elegí un espacio de trabajo</value></data>
+  <data name="GoogleCalendarSelectWorkspaceFirst" xml:space="preserve"><value>Elegí un espacio de trabajo antes de conectar.</value></data>
+  <data name="GoogleCalendarPickWorkspace" xml:space="preserve"><value>Necesitás al menos un espacio de trabajo para conectar Google Calendar.</value></data>
   <data name="CommonCancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="CommonLanguage" xml:space="preserve"><value>Idioma</value></data>
   <data name="AppearanceTitle" xml:space="preserve"><value>Apariencia</value></data>
@@ -548,7 +548,7 @@
   <data name="MirrorToSuccess" xml:space="preserve"><value>Tarjeta espejada.</value></data>
   <data name="MirrorToFailed" xml:space="preserve"><value>No se pudo espejar la tarjeta.</value></data>
   <data name="MirrorToLoadFailed" xml:space="preserve"><value>No se pudo cargar el diálogo de espejado.</value></data>
-  <data name="MirrorToNoBoards" xml:space="preserve"><value>Este workspace no tiene tableros disponibles para espejar.</value></data>
+  <data name="MirrorToNoBoards" xml:space="preserve"><value>Este espacio de trabajo no tiene tableros disponibles para espejar.</value></data>
   <data name="SettingsTwoFactor" xml:space="preserve"><value>Autenticación de dos factores</value></data>
   <data name="SettingsTwoFactorProtectTitle" xml:space="preserve"><value>Protegé tu cuenta con 2FA</value></data>
   <data name="SettingsTwoFactorProtectBlurb" xml:space="preserve"><value>Escaneá un código QR con tu app autenticadora (Authy, 1Password, Google Authenticator, …) y confirmá un código para activar la autenticación de dos factores.</value></data>
@@ -1028,14 +1028,14 @@
   <data name="AdminUsersRevokeAdminConfirm" xml:space="preserve"><value>¿Quitarle los permisos de administración a {0}? El cambio se aplica en su próxima solicitud.</value></data>
   <data name="AdminUsersDeactivateConfirm" xml:space="preserve"><value>¿Desactivar a {0}? Se cierra su sesión y no puede ingresar hasta que lo reactives. Conserva sus membresías.</value></data>
   <data name="AdminUsersReactivateConfirm" xml:space="preserve"><value>¿Reactivar a {0}? Va a poder ingresar de nuevo.</value></data>
-  <data name="AdminUsersDeleteConfirm" xml:space="preserve"><value>¿Eliminar a {0}? Se cierra su sesión, sale de los workspaces que no le pertenecen y se borra definitivamente tras un período de gracia de 30 días. Hasta entonces lo podés restaurar.</value></data>
-  <data name="AdminUsersRestoreConfirm" xml:space="preserve"><value>¿Restaurar a {0}? Va a poder ingresar de nuevo, pero hay que volver a invitarlo a los workspaces.</value></data>
+  <data name="AdminUsersDeleteConfirm" xml:space="preserve"><value>¿Eliminar a {0}? Se cierra su sesión, sale de los espacios de trabajo que no le pertenecen y se borra definitivamente tras un período de gracia de 30 días. Hasta entonces lo podés restaurar.</value></data>
+  <data name="AdminUsersRestoreConfirm" xml:space="preserve"><value>¿Restaurar a {0}? Va a poder ingresar de nuevo, pero hay que volver a invitarlo a los espacios de trabajo.</value></data>
   <data name="AdminUsersActionDone" xml:space="preserve"><value>Listo.</value></data>
   <data name="AdminUsersActionFailed" xml:space="preserve"><value>La acción falló.</value></data>
   <data name="AdminUsersLoadFailed" xml:space="preserve"><value>No se pudieron cargar los usuarios.</value></data>
   <data name="MembersOwner" xml:space="preserve"><value>Propietario</value></data>
-  <data name="MembersRemove" xml:space="preserve"><value>Quitar del workspace</value></data>
-  <data name="MembersRemoveAria" xml:space="preserve"><value>Quitar a {0} del workspace</value></data>
+  <data name="MembersRemove" xml:space="preserve"><value>Quitar del espacio de trabajo</value></data>
+  <data name="MembersRemoveAria" xml:space="preserve"><value>Quitar a {0} del espacio de trabajo</value></data>
   <data name="MembersRemoveConfirm" xml:space="preserve"><value>¿Quitar a {0} de {1}? Pierde el acceso a sus tableros hasta que lo vuelvan a invitar.</value></data>
   <data name="MembersChangeRoleAria" xml:space="preserve"><value>Rol de {0}</value></data>
   <data name="MembersInvitationLink" xml:space="preserve"><value>Enlace de invitación</value></data>
@@ -1104,10 +1104,10 @@
   <data name="AdminUsersVerifyEmail" xml:space="preserve"><value>Marcar el correo como verificado</value></data>
   <data name="AdminUsersVerifyEmailConfirm" xml:space="preserve"><value>¿Marcar {1} como verificado para {0}? Hacelo solo si confirmaste que la dirección es suya.</value></data>
   <data name="MembersTransferOwnership" xml:space="preserve"><value>Transferir la propiedad</value></data>
-  <data name="MembersTransferOwnershipAria" xml:space="preserve"><value>Hacer a {0} propietario del workspace</value></data>
-  <data name="MembersTransferOwnershipConfirm" xml:space="preserve"><value>¿Hacer a {0} propietario de {1}? El propietario actual sigue en el workspace como Admin; solo el nuevo propietario (o un administrador de la instancia) puede volver a transferir la propiedad.</value></data>
-  <data name="AdminUsersOwnsWorkspaces" xml:space="preserve"><value>Esta cuenta es propietaria de workspaces que otros miembros siguen usando: {0}. Primero transfiere la propiedad de cada uno a otro miembro (Workspace › Miembros).</value></data>
-  <data name="AdminUsersOwnsWorkspacesUnknown" xml:space="preserve"><value>uno o más workspaces</value></data>
+  <data name="MembersTransferOwnershipAria" xml:space="preserve"><value>Hacer a {0} propietario del espacio de trabajo</value></data>
+  <data name="MembersTransferOwnershipConfirm" xml:space="preserve"><value>¿Hacer a {0} propietario de {1}? El propietario actual sigue en el espacio de trabajo como Admin; solo el nuevo propietario (o un administrador de la instancia) puede volver a transferir la propiedad.</value></data>
+  <data name="AdminUsersOwnsWorkspaces" xml:space="preserve"><value>Esta cuenta es propietaria de espacios de trabajo que otros miembros siguen usando: {0}. Primero transferí la propiedad de cada uno a otro miembro (Espacio de trabajo › Miembros).</value></data>
+  <data name="AdminUsersOwnsWorkspacesUnknown" xml:space="preserve"><value>uno o más espacios de trabajo</value></data>
   <data name="SettingsAllowedDomains" xml:space="preserve"><value>Dominios de correo permitidos</value></data>
   <data name="SettingsAllowedDomainsHelp" xml:space="preserve"><value>Uno por línea (incluye subdominios). Vacío permite todos. Se aplica al registro público y al primer ingreso con Google, Microsoft o Apple; las invitaciones y las cuentas que crea un administrador no se limitan.</value></data>
   <data name="RegisterAllowedDomains" xml:space="preserve"><value>El registro está abierto para direcciones de: {0}</value></data>
@@ -1119,12 +1119,12 @@
   <data name="BoardMembersChangeRoleAria" xml:space="preserve"><value>Rol de {0} en el tablero</value></data>
   <data name="BoardMembersRemove" xml:space="preserve"><value>Quitar del tablero</value></data>
   <data name="BoardMembersRemoveAria" xml:space="preserve"><value>Quitar a {0} del tablero</value></data>
-  <data name="BoardMembersRemoveConfirm" xml:space="preserve"><value>¿Quitar a {0} de “{1}”? Conserva su acceso al workspace.</value></data>
-  <data name="BoardMembersLastAdminHint" xml:space="preserve"><value>Un tablero necesita al menos un administrador. Primero haz administrador a otra persona.</value></data>
-  <data name="BoardMembersAddHeading" xml:space="preserve"><value>Agregar un miembro del workspace</value></data>
-  <data name="BoardMembersPickPerson" xml:space="preserve"><value>Elige un miembro del workspace</value></data>
+  <data name="BoardMembersRemoveConfirm" xml:space="preserve"><value>¿Quitar a {0} de “{1}”? Conserva su acceso al espacio de trabajo.</value></data>
+  <data name="BoardMembersLastAdminHint" xml:space="preserve"><value>Un tablero necesita al menos un administrador. Primero hacé administradora a otra persona.</value></data>
+  <data name="BoardMembersAddHeading" xml:space="preserve"><value>Agregar un miembro del espacio de trabajo</value></data>
+  <data name="BoardMembersPickPerson" xml:space="preserve"><value>Elegí un miembro del espacio de trabajo</value></data>
   <data name="BoardMembersAdd" xml:space="preserve"><value>Agregar al tablero</value></data>
-  <data name="BoardMembersNoCandidates" xml:space="preserve"><value>Todos los miembros del workspace ya están en este tablero.</value></data>
+  <data name="BoardMembersNoCandidates" xml:space="preserve"><value>Todos los miembros del espacio de trabajo ya están en este tablero.</value></data>
   <data name="BoardMembersLeave" xml:space="preserve"><value>Abandonar tablero</value></data>
   <data name="BoardMembersLeaveConfirm" xml:space="preserve"><value>¿Abandonar “{0}”? Pierdes el acceso hasta que alguien vuelva a agregarte.</value></data>
   <data name="BoardRoleAdmin" xml:space="preserve"><value>Administrador</value></data>
@@ -1153,17 +1153,17 @@
   <data name="AdminAccountTemporaryPasswordHint" xml:space="preserve"><value>Se muestra solo ahora. Al ingresar se le va a pedir que la reemplace.</value></data>
   <data name="WorkspaceRoleGuest" xml:space="preserve"><value>Invitado</value></data>
   <data name="WorkspaceGuestHint" xml:space="preserve"><value>Los invitados solo ven los tableros a los que fueron agregados.</value></data>
-  <data name="WorkspaceGuestBoardsNotice" xml:space="preserve"><value>Eres invitado en este workspace: solo ves los tableros a los que te agregaron.</value></data>
+  <data name="WorkspaceGuestBoardsNotice" xml:space="preserve"><value>Sos invitado en este espacio de trabajo: solo ves los tableros a los que te agregaron.</value></data>
   <data name="MembersGuestRosterNotice" xml:space="preserve"><value>Como invitado solo ves a las personas de los tableros que compartes.</value></data>
-  <data name="MembersGuestInviteHint" xml:space="preserve"><value>Los invitados solo ven los tableros a los que se los agrega y como máximo pueden ser miembros de un tablero. Agrégalos a cada tablero desde su panel de Miembros.</value></data>
+  <data name="MembersGuestInviteHint" xml:space="preserve"><value>Los invitados solo ven los tableros a los que se los agrega y como máximo pueden ser miembros de un tablero. Agregalos a cada tablero desde su panel de Miembros.</value></data>
   <data name="MembersMakeGuest" xml:space="preserve"><value>Convertir en invitado</value></data>
-  <data name="MembersMakeGuestConfirm" xml:space="preserve"><value>¿Convertir a {0} en invitado? Conserva solo los tableros en los que está, pierde el acceso a los tableros visibles para el workspace y cualquier rol de administrador de tablero pasa a miembro.</value></data>
+  <data name="MembersMakeGuestConfirm" xml:space="preserve"><value>¿Convertir a {0} en invitado? Conserva solo los tableros en los que está, pierde el acceso a los tableros visibles para el espacio de trabajo y cualquier rol de administrador de tablero pasa a miembro.</value></data>
   <data name="BoardMembersInviteGuestHeading" xml:space="preserve"><value>Invitar a un invitado por correo</value></data>
-  <data name="BoardMembersInviteGuestHint" xml:space="preserve"><value>La persona entra al workspace como invitado y a este tablero apenas acepta. Los invitados solo ven los tableros a los que se los suma.</value></data>
+  <data name="BoardMembersInviteGuestHint" xml:space="preserve"><value>La persona entra al espacio de trabajo como invitado y a este tablero apenas acepta. Los invitados solo ven los tableros a los que se los suma.</value></data>
   <data name="BoardMembersInviteGuestEmailAria" xml:space="preserve"><value>Correo de la persona a invitar como invitado</value></data>
   <data name="BoardMembersInviteGuest" xml:space="preserve"><value>Invitar como invitado</value></data>
-  <data name="BoardMembersGuestInvitedEmailed" xml:space="preserve"><value>Invitación enviada a {0}. Cuando acepte, agrégala a este tablero desde la lista de arriba.</value></data>
-  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitación creada para {0}. Comparte este enlace; cuando acepte, agrégala a este tablero desde la lista de arriba.</value></data>
+  <data name="BoardMembersGuestInvitedEmailed" xml:space="preserve"><value>Invitación enviada a {0}. Apenas la acepte, va a entrar a este tablero como invitado.</value></data>
+  <data name="BoardMembersGuestInvitedShareLink" xml:space="preserve"><value>Invitación creada para {0}. Compartí este enlace: apenas la acepte, va a entrar a este tablero como invitado.</value></data>
   <data name="BoardMembersInviteAnotherGuest" xml:space="preserve"><value>Invitar a otra persona</value></data>
   <data name="BoardMembersGuestCandidate" xml:space="preserve"><value>{0} ({1}) · Invitado</value></data>
   <data name="NavAuditLog" xml:space="preserve"><value>Registro de auditoría</value></data>
@@ -1284,4 +1284,77 @@
   <data name="SettingsAgentsEndpoint" xml:space="preserve"><value>Endpoint MCP</value></data>
   <data name="SettingsAgentsEndpointHelp" xml:space="preserve"><value>Los usuarios apuntan su cliente de IA acá, con su propia clave de agente como token bearer.</value></data>
   <data name="SettingsAgentsAttributionNote" xml:space="preserve"><value>Un agente siempre actúa como su dueño, nunca por encima de los roles que le diste a esa persona. Sus cambios quedan en la actividad de los tableros y en el registro de auditoría como “nombre · IA”.</value></data>
+  <data name="BoardNotFoundTitle" xml:space="preserve"><value>No se encontró este tablero</value></data>
+  <data name="BoardNotFoundBody" xml:space="preserve"><value>Puede haber sido archivado o eliminado, o no sos miembro. Pedile a alguien del tablero que te agregue, o elegí otro tablero.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>No tenés acceso a esta página</value></data>
+  <data name="AccessDeniedBody" xml:space="preserve"><value>Esta página es sólo para administradores o para personas con el rol necesario.</value></data>
+  <data name="AccessDeniedHome" xml:space="preserve"><value>Ir al inicio</value></data>
+  <data name="ApiError_auth_admin_required" xml:space="preserve"><value>Sólo un administrador puede otorgar o quitar permisos de administrador.</value></data>
+  <data name="ApiError_auth_required" xml:space="preserve"><value>Volvé a iniciar sesión.</value></data>
+  <data name="ApiError_members_user_current_password_invalid" xml:space="preserve"><value>La contraseña actual no es correcta.</value></data>
+  <data name="ApiError_members_user_email_already_verified" xml:space="preserve"><value>Este email ya está verificado.</value></data>
+  <data name="ApiError_members_user_email_not_verified" xml:space="preserve"><value>Primero verificá tu email.</value></data>
+  <data name="ApiError_members_user_email_taken" xml:space="preserve"><value>Ya existe una cuenta con este email.</value></data>
+  <data name="ApiError_members_user_email_verification_expired" xml:space="preserve"><value>El enlace de verificación venció.</value></data>
+  <data name="ApiError_members_user_email_verification_invalid" xml:space="preserve"><value>El enlace de verificación no es válido.</value></data>
+  <data name="ApiError_members_user_inactive" xml:space="preserve"><value>Esta cuenta está desactivada.</value></data>
+  <data name="ApiError_members_user_invalid_credentials" xml:space="preserve"><value>Email o contraseña incorrectos.</value></data>
+  <data name="ApiError_members_user_not_found" xml:space="preserve"><value>No se encontró el usuario.</value></data>
+  <data name="ApiError_password_reset_already_used" xml:space="preserve"><value>Este enlace de restablecimiento ya se usó. Pedí uno nuevo.</value></data>
+  <data name="ApiError_password_reset_expired" xml:space="preserve"><value>Este enlace de restablecimiento venció. Pedí uno nuevo.</value></data>
+  <data name="ApiError_password_reset_not_found" xml:space="preserve"><value>Este enlace de restablecimiento no es válido.</value></data>
+  <data name="ApiError_password_reset_weak_password" xml:space="preserve"><value>La contraseña debe tener al menos 8 caracteres.</value></data>
+  <data name="ApiError_workspaces_invitation_expired" xml:space="preserve"><value>Esta invitación venció.</value></data>
+  <data name="ApiError_workspaces_invitation_not_found" xml:space="preserve"><value>No se encontró esta invitación.</value></data>
+  <data name="ApiError_ai_disabled" xml:space="preserve"><value>El administrador desactivó el asistente IA.</value></data>
+  <data name="ApiError_ai_empty_response" xml:space="preserve"><value>El proveedor de IA devolvió una respuesta vacía.</value></data>
+  <data name="ApiError_ai_endpoint_invalid" xml:space="preserve"><value>El endpoint de IA no es una URL HTTP(S) válida.</value></data>
+  <data name="ApiError_ai_invalid_response" xml:space="preserve"><value>El proveedor de IA devolvió una respuesta inválida.</value></data>
+  <data name="ApiError_attachments_not_found" xml:space="preserve"><value>No se encontró el adjunto.</value></data>
+  <data name="ApiError_automation_not_found" xml:space="preserve"><value>No se encontró la regla.</value></data>
+  <data name="ApiError_board_not_found" xml:space="preserve"><value>No se encontró el tablero.</value></data>
+  <data name="ApiError_boards_not_found" xml:space="preserve"><value>No se encontró el tablero.</value></data>
+  <data name="ApiError_boards_already_member" xml:space="preserve"><value>Esta persona ya es miembro del tablero.</value></data>
+  <data name="ApiError_boards_archived" xml:space="preserve"><value>El tablero está archivado y no se puede modificar.</value></data>
+  <data name="ApiError_boards_forbidden" xml:space="preserve"><value>No tenés permiso para hacer esto en este tablero.</value></data>
+  <data name="ApiError_boards_not_member" xml:space="preserve"><value>No sos miembro de este tablero.</value></data>
+  <data name="ApiError_boards_members_last_admin" xml:space="preserve"><value>El tablero tiene que tener al menos un administrador.</value></data>
+  <data name="ApiError_boards_members_not_found" xml:space="preserve"><value>Esta persona no es miembro del tablero.</value></data>
+  <data name="ApiError_cards_already_assigned" xml:space="preserve"><value>Esta persona ya está en la tarjeta.</value></data>
+  <data name="ApiError_cards_archived" xml:space="preserve"><value>La tarjeta está archivada y no se puede modificar.</value></data>
+  <data name="ApiError_cards_not_assigned" xml:space="preserve"><value>Esta persona no está en la tarjeta.</value></data>
+  <data name="ApiError_cards_not_found" xml:space="preserve"><value>No se encontró la tarjeta.</value></data>
+  <data name="ApiError_checklists_not_found" xml:space="preserve"><value>No se encontró la lista de verificación.</value></data>
+  <data name="ApiError_comments_forbidden" xml:space="preserve"><value>No podés modificar este comentario.</value></data>
+  <data name="ApiError_comments_not_found" xml:space="preserve"><value>No se encontró el comentario.</value></data>
+  <data name="ApiError_email_not_configured" xml:space="preserve"><value>El correo saliente no está configurado en Configuración del sistema.</value></data>
+  <data name="ApiError_labels_not_found" xml:space="preserve"><value>No se encontró la etiqueta.</value></data>
+  <data name="ApiError_list_not_found" xml:space="preserve"><value>No se encontró la lista.</value></data>
+  <data name="ApiError_lists_not_found" xml:space="preserve"><value>No se encontró la lista.</value></data>
+  <data name="ApiError_lists_archived" xml:space="preserve"><value>La lista está archivada y no se puede modificar.</value></data>
+  <data name="ApiError_seeder_already_running" xml:space="preserve"><value>Ya hay una operación de datos de demo en curso.</value></data>
+  <data name="ApiError_setup_already_initialized" xml:space="preserve"><value>Esta instancia ya fue configurada.</value></data>
+  <data name="ApiError_users_not_found" xml:space="preserve"><value>No se encontró el usuario.</value></data>
+  <data name="ApiError_webhooks_not_found" xml:space="preserve"><value>No se encontró el webhook.</value></data>
+  <data name="ApiError_workspaces_already_member" xml:space="preserve"><value>Esta persona ya es miembro del espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_cannot_remove_owner" xml:space="preserve"><value>No se puede quitar al propietario del espacio de trabajo.</value></data>
+  <data name="ApiError_workspaces_forbidden" xml:space="preserve"><value>No tenés permiso para hacer esto en este espacio de trabajo.</value></data>
+  <data name="AuthResetPasswordBlurbLinked" xml:space="preserve"><value>Elegí una contraseña nueva para tu cuenta.</value></data>
+  <data name="NavChangePassword" xml:space="preserve"><value>Cambiar contraseña</value></data>
+  <data name="McpSubscriptionsUriCount" xml:space="preserve"><value>{0} URI</value></data>
+  <data name="McpSubscriptionsSessionCount" xml:space="preserve"><value>{0} sesiones</value></data>
+  <data name="McpSubscriptionsEventCount" xml:space="preserve"><value>{0} / {1} eventos</value></data>
+  <data name="McpSubscriptionsKindSubscribed" xml:space="preserve"><value>Suscripción</value></data>
+  <data name="McpSubscriptionsKindUnsubscribed" xml:space="preserve"><value>Baja</value></data>
+  <data name="McpSubscriptionsKindBroadcast" xml:space="preserve"><value>Difusión</value></data>
+  <data name="HomeWorkspaceMembersOne" xml:space="preserve"><value>{0} miembro</value></data>
+  <data name="BoardFilterMatchesOne" xml:space="preserve"><value>{0} tarjeta coincide</value></data>
+  <data name="DashboardOpenCardsOne" xml:space="preserve"><value>{0} tarjeta abierta</value></data>
+  <data name="InboxUnreadCountOne" xml:space="preserve"><value>{0} notificación sin leer</value></data>
+  <data name="SettingsTwoFactorRecoveryCodesRemainingOne" xml:space="preserve"><value>Queda {0} código de recuperación.</value></data>
+  <data name="ListCopyDefaultName" xml:space="preserve"><value>{0} (copia)</value></data>
+  <data name="ApiError_ai_network_error" xml:space="preserve"><value>No se pudo conectar con el proveedor de IA. Revisá la configuración de IA o probá más tarde.</value></data>
+  <data name="ApiError_ai_provider_error" xml:space="preserve"><value>El proveedor de IA devolvió un error. Probá más tarde.</value></data>
+  <data name="ApiError_ai_response_too_large" xml:space="preserve"><value>La respuesta de la IA fue demasiado grande para usarla.</value></data>
+  <data name="ApiError_ai_timeout" xml:space="preserve"><value>El proveedor de IA tardó demasiado en responder. Probá de nuevo.</value></data>
 </root>

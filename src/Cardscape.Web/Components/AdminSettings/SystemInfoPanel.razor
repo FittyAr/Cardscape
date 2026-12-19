@@ -35,6 +35,12 @@
             <RadzenDataGrid TItem="RuntimeConfigurationEntry" Data="@_runtime" IsLoading="@(_runtime is null)"
                             AllowGrouping="false" AllowPaging="false" Density="Density.Compact" GridLines="DataGridGridLines.Horizontal"
                             Render="@OnGridRender">
+                @* Group rows show the category name alone: the default
+                   "<column title>: <value>" header repeated a hidden
+                   column's title on every group. *@
+                <GroupHeaderTemplate>
+                    <strong>@context.Data.Key</strong>
+                </GroupHeaderTemplate>
                 <Columns>
                     <RadzenDataGridColumn Property="@nameof(RuntimeConfigurationEntry.Category)" Title="@L["SettingsRuntimeCategory"]" Visible="false" />
                     <RadzenDataGridColumn Property="@nameof(RuntimeConfigurationEntry.Name)" Title="@L["SettingsRuntimeName"]" />

@@ -60,9 +60,13 @@
             <RadzenEmailValidator Component="email" Text="@L["ValidationEmail"]" />
 
             <RadzenFormField Text="@L["AuthPassword"]" Component="password">
-                <RadzenPassword @bind-Value="model.Password" Name="password" Style="width:100%"
-                                autocomplete="new-password" />
-                <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary" />
+                <ChildContent>
+                    <RadzenPassword @bind-Value="model.Password" Name="password" Style="width:100%"
+                                    autocomplete="new-password" />
+                </ChildContent>
+                <Helper>
+                    <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="TextStyle.Caption" class="rz-color-text-secondary" />
+                </Helper>
             </RadzenFormField>
             <RadzenRequiredValidator Component="password" Text="@L["ValidationRequired"]" />
 
@@ -76,13 +80,17 @@
                dictionary checks on the single value, this is
                a UX safety net only. *@
             <RadzenFormField Text="@L["AuthConfirmPassword"]" Component="confirmPassword">
-                <RadzenPassword @bind-Value="model.ConfirmPassword" Name="confirmPassword" Style="width:100%"
-                                autocomplete="new-password" />
-                @if (!string.IsNullOrEmpty(model.ConfirmPassword) && model.Password != model.ConfirmPassword)
-                {
-                    <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="TextStyle.Caption"
-                                Style="color: var(--rz-danger);" />
-                }
+                <ChildContent>
+                    <RadzenPassword @bind-Value="model.ConfirmPassword" Name="confirmPassword" Style="width:100%"
+                                    autocomplete="new-password" />
+                </ChildContent>
+                <Helper>
+                    @if (!string.IsNullOrEmpty(model.ConfirmPassword) && model.Password != model.ConfirmPassword)
+                    {
+                        <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="TextStyle.Caption"
+                                    Style="color: var(--rz-danger);" />
+                    }
+                </Helper>
             </RadzenFormField>
             <RadzenRequiredValidator Component="confirmPassword" Text="@L["ValidationRequired"]" />
 

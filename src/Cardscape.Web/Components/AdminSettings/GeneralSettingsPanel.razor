@@ -1,3 +1,4 @@
+@using Cardscape.Web.Theming
 @* Branding and the defaults new visitors and users start with. *@
 
 <RadzenStack Gap="1rem">
@@ -56,7 +57,8 @@
             </RadzenColumn>
             <RadzenColumn Size="12" SizeMD="6">
                 <RadzenFormField Text="@L["SettingsDefaultTheme"]" Style="width: 100%;">
-                    <RadzenDropDown Name="DefaultTheme" @bind-Value="Model.DefaultTheme" Data="@ThemeNames.All" />
+                    <RadzenDropDown Name="DefaultTheme" @bind-Value="Model.DefaultTheme" Data="@DefaultThemeOptions"
+                                    TextProperty="@nameof(ThemeEntry.DisplayName)" ValueProperty="@nameof(ThemeEntry.Name)" />
                 </RadzenFormField>
             </RadzenColumn>
         </RadzenRow>
@@ -64,6 +66,15 @@
 </RadzenStack>
 
 @code {
+    // The server accepts the theme families in ThemeNames.All; show
+    // each by its catalog label (light variant) instead of the raw
+    // cookie value such as "cardscape-classic".
+    private static readonly IReadOnlyList<ThemeEntry> DefaultThemeOptions =
+        ThemeNames.All
+            .Select(name => Cardscape.Web.Theming.ThemeCatalog.All.FirstOrDefault(entry => entry.Name == name)
+                ?? new ThemeEntry(name, name, IsCustom: false))
+            .ToList();
+
     private static readonly Language[] Languages = [new("es", "Español"), new("en", "English")];
 
     [Parameter, EditorRequired] public GeneralSettings Model { get; set; } = default!;

@@ -56,7 +56,7 @@ else
            are visible whichever control triggered them. *@
         @if (_commandError is not null)
         {
-            <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" AllowClose="false">@_commandError</RadzenAlert>
+            <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" AllowClose="true" Close="@(() => _commandError = null)">@_commandError</RadzenAlert>
         }
 
         @* ── Title + status ───────────────────────────────── *@
@@ -180,19 +180,24 @@ else
                        before the handler runs. *@
                     @if (_editingDescription)
                     {
-                        <RadzenTemplateForm TItem="string" Data="@_editingDescriptionValue" Submit="@SaveDescriptionAsync">
+                        @* A form whose Data is the edited string itself rebuilt its
+                           EditContext on the blur that precedes the click, so the first
+                           "Save" click was swallowed. The button saves directly; the
+                           textarea's change event is dispatched before the click. *@
+                        <div class="cs-description-editor">
                             <RadzenTextArea @bind-Value="_editingDescriptionValue" Name="description-editor"
-                                            Rows="5" Style="width:100%" Placeholder="@L["DescriptionEmpty"]" />
+                                            Rows="5" Style="width:100%" Placeholder="@L["DescriptionEmpty"]"
+                                            @ref="_descriptionEditor" />
                             <div class="cs-row rz-mt-2">
                                 <RadzenButton Text="@L["DescriptionSave"]" Icon="check"
-                                              ButtonType="ButtonType.Submit"
+                                              Click="@SaveDescriptionAsync"
                                               ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                                               IsBusy="@_savingDescription" />
                                 <RadzenButton Text="@L["DescriptionCancel"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                                               Size="ButtonSize.Small"
                                               Click="@(() => _editingDescription = false)" />
                             </div>
-                        </RadzenTemplateForm>
+                        </div>
                     }
                     else
                     {
@@ -277,7 +282,7 @@ else
                 <section class="cs-card-section">
                     <h2 class="cs-card-section-title"><RadzenIcon Icon="attach_file" />@L["CardAttachments"]</h2>
                     <div class="cs-row">
-                        <RadzenUpload Change="@OnAttachmentSelectedAsync" Accept="*/*" Auto="false" Multiple="false"
+                        <RadzenUpload @ref="_attachmentUpload" Change="@OnAttachmentSelectedAsync" Accept="*/*" Auto="false" Multiple="false"
                                       Disabled="@_uploadingAttachment" ChooseText="@L["CardChooseAttachment"]" />
                         @if (_uploadingAttachment)
                         {
@@ -323,6 +328,48 @@ else
                     <section class="cs-card-section">
                         <h2 class="cs-card-section-title"><RadzenIcon Icon="tune" />@L["CustomFieldsTitle"]</h2>
                         <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" AllowClose="false">@_fieldValuesError</RadzenAlert>
+                    </section>
+                }
+                else if (_fieldDefinitions.Count > 0)
+                {
+                    @* One editor per board field; each change is saved on
+                       its own (CardDetail.CustomFields.cs). *@
+                    <section class="cs-card-section">
+                        <h2 class="cs-card-section-title"><RadzenIcon Icon="tune" />@L["CustomFieldsTitle"]</h2>
+                        <div class="cs-custom-fields">
+                            @foreach (CustomFieldDefinitionDto field in _fieldDefinitions)
+                            {
+                                string inputId = $"cf-{field.Id:N}";
+                                <div class="cs-custom-field">
+                                    <label class="cs-custom-field-label" for="@inputId">@field.Name</label>
+                                    @switch (field.Kind)
+                                    {
+                                        case CustomFieldKind.Number:
+                                            <RadzenNumeric TValue="decimal?" Value="@FieldNumber(field.Id)" id="@inputId" Name="@inputId"
+                                                           Change="@((decimal? v) => SaveNumberFieldAsync(field, v))" Style="width: 100%;" />
+                                            break;
+                                        case CustomFieldKind.Date:
+                                            <RadzenDatePicker TValue="DateTime?" Value="@FieldDate(field.Id)" id="@inputId" Name="@inputId"
+                                                              DateFormat="d" AllowClear="true"
+                                                              Change="@((DateTime? v) => SaveDateFieldAsync(field, v))" Style="width: 100%;" />
+                                            break;
+                                        case CustomFieldKind.Dropdown:
+                                            <RadzenDropDown TValue="string" Value="@FieldText(field.Id)" Data="@FieldOptions(field)" id="@inputId" Name="@inputId"
+                                                            AllowClear="true" Placeholder="@L["CardEmptyValue"]"
+                                                            Change="@((object v) => SaveDropdownFieldAsync(field, v))" Style="width: 100%;" />
+                                            break;
+                                        case CustomFieldKind.Checkbox:
+                                            <RadzenCheckBox TValue="bool" Value="@FieldChecked(field.Id)" id="@inputId" Name="@inputId"
+                                                            Change="@((bool v) => SaveCheckboxFieldAsync(field, v))" />
+                                            break;
+                                        default:
+                                            <RadzenTextBox Value="@FieldText(field.Id)" id="@inputId" Name="@inputId" MaxLength="4000"
+                                                           Change="@((string v) => SaveTextFieldAsync(field, v))" Style="width: 100%;" />
+                                            break;
+                                    }
+                                </div>
+                            }
+                        </div>
                     </section>
                 }
                 else if (_fieldValues is not null && _fieldValues.Count > 0)

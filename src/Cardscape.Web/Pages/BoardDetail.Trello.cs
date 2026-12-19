@@ -400,7 +400,7 @@ public sealed partial class BoardDetail
             L["ListCopy"],
             new Dictionary<string, object?>
             {
-                { "CurrentName", currentName },
+                { "CurrentName", L["ListCopyDefaultName", currentName].Value },
                 { "Heading", L["ListCopyTitle"].Value },
                 { "Blurb", L["ListCopyBlurb"].Value },
                 { "ConfirmText", L["ListCopyConfirm"].Value },

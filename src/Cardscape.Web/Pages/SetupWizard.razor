@@ -104,20 +104,28 @@
                     <RadzenEmailValidator Component="adminEmail" Text="@L["ValidationEmail"]" />
 
                     <RadzenFormField Text="@L["AuthPassword"]" Component="adminPassword">
-                        <RadzenPassword @bind-Value="_model.AdminPassword" Name="adminPassword" Style="width:100%"
-                                        autocomplete="new-password" />
-                        <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="@TextStyle.Caption" Class="rz-color-text-secondary" />
+                        <ChildContent>
+                            <RadzenPassword @bind-Value="_model.AdminPassword" Name="adminPassword" Style="width:100%"
+                                            autocomplete="new-password" />
+                        </ChildContent>
+                        <Helper>
+                            <RadzenText Text="@L["AuthPasswordHint"]" TextStyle="@TextStyle.Caption" Class="rz-color-text-secondary" />
+                        </Helper>
                     </RadzenFormField>
                     <RadzenRequiredValidator Component="adminPassword" Text="@L["ValidationRequired"]" />
 
                     <RadzenFormField Text="@L["AuthConfirmPassword"]" Component="confirmPassword">
-                        <RadzenPassword @bind-Value="_model.ConfirmPassword" Name="confirmPassword" Style="width:100%"
-                                        autocomplete="new-password" />
-                        @if (!string.IsNullOrEmpty(_model.ConfirmPassword) && _model.AdminPassword != _model.ConfirmPassword)
-                        {
-                            <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="@TextStyle.Caption"
-                                        Style="color: var(--rz-danger);" />
-                        }
+                        <ChildContent>
+                            <RadzenPassword @bind-Value="_model.ConfirmPassword" Name="confirmPassword" Style="width:100%"
+                                            autocomplete="new-password" />
+                        </ChildContent>
+                        <Helper>
+                            @if (!string.IsNullOrEmpty(_model.ConfirmPassword) && _model.AdminPassword != _model.ConfirmPassword)
+                            {
+                                <RadzenText Text="@L["AuthPasswordsDoNotMatch"]" TextStyle="@TextStyle.Caption"
+                                            Style="color: var(--rz-danger);" />
+                            }
+                        </Helper>
                     </RadzenFormField>
                     <RadzenRequiredValidator Component="confirmPassword" Text="@L["ValidationRequired"]" />
 

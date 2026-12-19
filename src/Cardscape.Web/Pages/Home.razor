@@ -74,7 +74,7 @@
                             <span class="cs-workspace-avatar" style="--cs-tile-color: @BoardTile.ColorFor(workspace.Id);" aria-hidden="true">@workspace.Name[..1].ToUpperInvariant()</span>
                             <div class="cs-home-workspace-text">
                                 <h2 class="cs-home-workspace-name">@workspace.Name</h2>
-                                <span class="cs-home-workspace-meta">@L["HomeWorkspaceMembers", workspace.MemberCount]</span>
+                                <span class="cs-home-workspace-meta">@L.Plural("HomeWorkspaceMembers", workspace.MemberCount)</span>
                             </div>
                             <RadzenButton Text="@L["BoardsTitle"]" Icon="arrow_forward" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                                           Click="@(() => Nav.NavigateTo($"workspaces/{workspace.Id}"))" />

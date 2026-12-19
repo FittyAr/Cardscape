@@ -2,6 +2,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using Cardscape.Web.Shared;
 
+using Cardscape.Web.Services.Api;
+
 namespace Cardscape.Web.Services;
 
 /// <summary>
@@ -203,6 +205,13 @@ public sealed class AuthService(
         if (string.IsNullOrWhiteSpace(body))
         {
             return null;
+        }
+
+        // A known error code wins: it reads in the UI language, where
+        // the API's own message is English only.
+        if (ApiErrorTranslator.TryTranslate(body) is { } translated)
+        {
+            return translated;
         }
 
         // Shape #1 — RFC 7807 ProblemDetails.

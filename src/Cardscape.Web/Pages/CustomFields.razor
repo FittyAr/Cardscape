@@ -13,7 +13,7 @@
 <PageTitle>@L["CustomFieldsTitle"] @L["PageTitleSuffix"]</PageTitle>
 
 <RadzenStack Gap="1rem" Class="rz-mx-auto" Style="max-width: 80rem;">
-    <PageHeader Title="@L["CustomFieldsTitle"]"
+    <PageHeader Title="@L["CustomFieldsTitle"]" BackHref="@($"boards/{BoardId}")" BackText="@L["ActivityBackToBoard"]"
                 Actions="@(NewFieldButton())" />
 
     <RadzenText TextStyle="TextStyle.Body2" class="rz-color-text-secondary">

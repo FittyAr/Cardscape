@@ -28,6 +28,7 @@ public sealed partial class BoardDetail
     private Dictionary<Guid, IReadOnlyList<CardSummaryDto>> _cardsByList = [];
     private bool _showAddList;
     private bool _addingList;
+    private bool _addingCard;
     private readonly AddListModel _addListModel = new();
     private bool _hubConnected;
 
@@ -64,11 +65,19 @@ public sealed partial class BoardDetail
     private DateTimeOffset _now = DateTimeOffset.UtcNow;
 
     private Guid _lastSubscribedBoardId;
+    private bool _boardNotFound;
 
     protected override async Task OnParametersSetAsync()
     {
         ApiResult<BoardDto> boardResult = await BoardsApi.GetAsync(BoardId);
         _board = boardResult.IsSuccess ? boardResult.Value : null;
+        _boardNotFound = _board is null;
+        if (_boardNotFound)
+        {
+            // Nothing else on the page can load for a board the caller
+            // cannot open; stop here instead of joining its hub group.
+            return;
+        }
         if (_board is not null)
         {
             ApiResult<WorkspaceDto> wsResult = await WorkspacesApi.GetAsync(_board.WorkspaceId);

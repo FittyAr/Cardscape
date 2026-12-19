@@ -98,9 +98,9 @@ public sealed partial class CardDetail
             // checklist counts alongside the existing member /
             // label counts so the user can see at a glance which
             // cards carry attachments or open discussions.
-            MetadataListItem.Text(L["CardComments"], _card.CommentCount.ToString(CultureInfo.CurrentCulture)),
-            MetadataListItem.Text(L["CardAttachments"], _card.AttachmentCount.ToString(CultureInfo.CurrentCulture)),
-            MetadataListItem.Text(L["CardChecklists"], _card.ChecklistCount.ToString(CultureInfo.CurrentCulture))
+            MetadataListItem.Text(L["CardComments"], (_comments?.Count ?? _card.CommentCount).ToString(CultureInfo.CurrentCulture)),
+            MetadataListItem.Text(L["CardAttachments"], (_attachments?.Count ?? _card.AttachmentCount).ToString(CultureInfo.CurrentCulture)),
+            MetadataListItem.Text(L["CardChecklists"], (_checklists?.Count ?? _card.ChecklistCount).ToString(CultureInfo.CurrentCulture))
         ];
 
     private IReadOnlyList<MetadataListItem> CustomFieldItems => _fieldValues is null
@@ -182,11 +182,62 @@ public sealed partial class CardDetail
     private string? ErrorOutcome<T>(ApiResult<T> result, string section) =>
         result.IsSuccess ? null : result.Error ?? L["CardSectionLoadFailed", section];
 
-    private void CaptureCommandOutcome(ApiResult result, string action) =>
-        _commandError = result.IsSuccess ? null : result.Error ?? L["CardActionFailed", action];
+    // The inline alert sits above the title and can be scrolled out
+    // of view when the failing control is further down the page, so
+    // every failure is also raised as a toast.
+    private void NotifyCommandError(string action)
+    {
+        if (_commandError is not null)
+        {
+            Notify.Notify(NotificationSeverity.Error, action, _commandError, TimeSpan.FromSeconds(8));
+        }
+    }
 
-    private void CaptureCommandOutcome<T>(ApiResult<T> result, string action) =>
+    private void CaptureCommandOutcome(ApiResult result, string action)
+    {
         _commandError = result.IsSuccess ? null : result.Error ?? L["CardActionFailed", action];
+        if (result.IsSuccess)
+        {
+            _ = RefreshActivityAsync();
+        }
+        else
+        {
+            NotifyCommandError(action);
+        }
+    }
+
+    private void CaptureCommandOutcome<T>(ApiResult<T> result, string action)
+    {
+        _commandError = result.IsSuccess ? null : result.Error ?? L["CardActionFailed", action];
+        if (result.IsSuccess)
+        {
+            _ = RefreshActivityAsync();
+        }
+        else
+        {
+            NotifyCommandError(action);
+        }
+    }
+
+    /// <summary>The activity panel was only read on load, so a change made
+    /// on this page (description, checklist, comment...) did not show up in
+    /// it until a full reload. Refetch it after every successful command.</summary>
+    private async Task RefreshActivityAsync()
+    {
+        try
+        {
+            ApiResult<ActivityPageDto> result = await Activities.ListForCardAsync(CardId, cursor: null, limit: 20);
+            if (result.IsSuccess)
+            {
+                _recentActivity = result.Value?.Items ?? [];
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (ObjectDisposedException)
+        {
+            // The page was left before the refresh came back.
+        }
+    }
 
     private void StartEditingTitle()
     {
@@ -205,6 +256,8 @@ public sealed partial class CardDetail
     private bool _editingDescription;
     private string _editingDescriptionValue = string.Empty;
     private bool _savingDescription;
+    private Radzen.Blazor.RadzenTextArea? _descriptionEditor;
+    private bool _focusDescription;
 
     private void StartEditingDescription()
     {
@@ -214,6 +267,7 @@ public sealed partial class CardDetail
         }
         _editingDescriptionValue = _card.Description ?? string.Empty;
         _editingDescription = true;
+        _focusDescription = true;
     }
 
     private async Task SaveDescriptionAsync()

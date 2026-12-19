@@ -679,6 +679,14 @@ select:focus-visible,
     outline-offset: 2px;
 }
 
+/* Programmatic focus targets (FocusOnNavigate moves focus to the
+   page's h1 with tabindex="-1" so screen readers announce it) are
+   not interactive: no ring around the heading after navigating. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+    outline: none;
+}
+
 /* Calendar appointment states (Pages/Calendar.razor). */
 .rz-scheduler .rz-event-content.cs-appointment-overdue {
     background-color: var(--rz-danger);
@@ -723,4 +731,13 @@ select:focus-visible,
 
 .cs-activity-actor {
     font-weight: 600;
+}
+
+/* Breadcrumb icons sat flush against their label. */
+.rz-breadcrumb-item .rz-link {
+    gap: 0.25rem;
+}
+
+.rz-breadcrumb-item .rz-link .rzi {
+    margin-inline-end: 0.25rem;
 }

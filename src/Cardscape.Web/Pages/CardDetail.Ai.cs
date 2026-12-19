@@ -155,6 +155,12 @@ public sealed partial class CardDetail
         }
     }
 
-    private void CaptureAiOutcome(bool succeeded, string? error, string action) =>
+    private void CaptureAiOutcome(bool succeeded, string? error, string action)
+    {
         _commandError = succeeded ? null : error ?? L["CardActionFailed", action];
+        if (!succeeded)
+        {
+            NotifyCommandError(action);
+        }
+    }
 }

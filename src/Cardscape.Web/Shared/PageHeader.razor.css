@@ -31,3 +31,23 @@
     align-items: center;
     gap: 0.5rem;
 }
+
+.cs-page-header-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: fit-content;
+    font-size: 0.875rem;
+    color: var(--rz-text-secondary-color);
+    text-decoration: none;
+}
+
+.cs-page-header-back:hover,
+.cs-page-header-back:focus-visible {
+    color: var(--rz-primary);
+    text-decoration: underline;
+}
+
+.cs-page-header-back ::deep .rzi {
+    font-size: 1.125rem;
+}

@@ -236,4 +236,15 @@ builder.Services.AddSingleton<InstanceSettingsState>();
 // ── Real-time (SignalR client) ──────────────────────────────
 builder.Services.AddScoped<BoardHubClient>();
 
-await builder.Build().RunAsync();
+WebAssemblyHost host = builder.Build();
+
+// Server errors carry a machine code; show them in the UI language.
+Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> errorLocalizer =
+    host.Services.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>>();
+ApiErrorTranslator.Lookup = key =>
+{
+    Microsoft.Extensions.Localization.LocalizedString text = errorLocalizer[key];
+    return text.ResourceNotFound ? null : text.Value;
+};
+
+await host.RunAsync();
