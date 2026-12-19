@@ -18,7 +18,8 @@ public static class CardMappingExtensions
         card.CoverColor?.Value,
         card.CreatedAt,
         card.Members.Count,
-        card.CardLabels.Count);
+        card.CardLabels.Count,
+        CoverAttachmentId: card.CoverAttachmentId);
 
     /// <summary>
     /// BUG-A5-003 — see test-results/beta/reports/A5-card-extras.md.
@@ -50,5 +51,6 @@ public static class CardMappingExtensions
             card.CardLabels.Count,
             commentCount,
             attachmentCount,
-            checklistCount);
+            checklistCount,
+            CoverAttachmentId: card.CoverAttachmentId);
 }

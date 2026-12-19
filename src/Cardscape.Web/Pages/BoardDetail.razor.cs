@@ -79,6 +79,12 @@ public sealed partial class BoardDetail
 
     protected override async Task OnParametersSetAsync()
     {
+        if (!_shortcutsHooked)
+        {
+            _shortcutsHooked = true;
+            Shortcuts.Pressed += OnShortcutAsync;
+        }
+
         // Opening or closing a card only changes the query string: keep
         // the loaded board instead of fetching everything again.
         if (_board is not null && _lastSubscribedBoardId == BoardId && _board.Id == BoardId)
@@ -268,8 +274,28 @@ public sealed partial class BoardDetail
     private async Task OnHubCommentAddedAsync(CommentEventPayload _) =>
         await OnHubCardCreatedAsync(default!);
 
+    [Inject] private KeyboardShortcuts Shortcuts { get; set; } = default!;
+
+    private bool _shortcutsHooked;
+
+    // "n": new card in the first list, unless a card is open on top.
+    private Task OnShortcutAsync(string key)
+    {
+        if (key != "n" || _panelCardId is not null || _lists is not { Count: > 0 } lists || _board is null || _board.IsArchived)
+        {
+            return Task.CompletedTask;
+        }
+
+        return InvokeAsync(() =>
+        {
+            OpenCardComposer(lists[0].Id);
+            StateHasChanged();
+        });
+    }
+
     public async ValueTask DisposeAsync()
     {
+        Shortcuts.Pressed -= OnShortcutAsync;
         HubClient.CardCreated -= OnHubCardCreatedAsync;
         HubClient.CardUpdated -= OnHubCardUpdatedAsync;
         HubClient.CardMoved -= OnHubCardMovedAsync;
@@ -349,5 +375,21 @@ public sealed partial class BoardDetail
             }
         }
         _cardsByList = next;
+        await ReloadCardFieldValuesAsync();
+    }
+
+    // M1 — values of the "show on card" custom fields, by card.
+    [Inject] private ICustomFieldsApiClient CustomFieldsApi { get; set; } = default!;
+
+    private Dictionary<Guid, List<CustomFieldValueDto>> _cardFieldValues = [];
+
+    private async Task ReloadCardFieldValuesAsync()
+    {
+        ApiResult<IReadOnlyList<CustomFieldValueDto>> values = await CustomFieldsApi.ListCardFrontValuesAsync(BoardId);
+        _cardFieldValues = values.HasValue
+            ? values.Value
+                .GroupBy(value => value.CardId)
+                .ToDictionary(group => group.Key, group => group.OrderBy(value => value.Position).ThenBy(value => value.FieldName).ToList())
+            : [];
     }
 }

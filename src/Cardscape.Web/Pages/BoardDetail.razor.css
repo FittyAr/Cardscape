@@ -685,3 +685,50 @@
 .cs-card-check.is-done {
     color: var(--rz-success);
 }
+
+/* Over the list's WIP limit (M3). */
+.cs-column-count.is-over {
+    background: var(--rz-danger);
+    color: var(--rz-on-danger, #fff);
+}
+
+/* Image cover (M4) and custom fields (M1) on the card front. */
+.cs-card ::deep .cs-card-cover-image {
+    display: block;
+    width: calc(100% + 1.5rem);
+    max-height: 9rem;
+    margin: -0.5rem -0.75rem 0.125rem;
+    object-fit: cover;
+    border-radius: 7px 7px 0 0;
+}
+
+.cs-card-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.cs-card-field {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    max-width: 100%;
+    padding: 0 0.375rem;
+    border-radius: 4px;
+    background: var(--cs-hover);
+    font-size: 0.6875rem;
+    line-height: 1.25rem;
+    overflow: hidden;
+}
+
+.cs-card-field-name {
+    color: var(--rz-text-tertiary-color);
+}
+
+.cs-card-field-value {
+    color: var(--rz-text-color);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

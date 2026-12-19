@@ -9,7 +9,8 @@ public sealed record BoardListDto(
     double Position,
     bool IsArchived,
     DateTimeOffset CreatedAt,
-    int CardCount)
+    int CardCount,
+    int? WipLimit = null)
 {
     public static BoardListDto FromEntity(BoardList list, int cardCount = 0) => new(
         list.Id.Value,
@@ -18,5 +19,6 @@ public sealed record BoardListDto(
         list.Position.Value,
         list.IsArchived,
         list.CreatedAt,
-        cardCount);
+        cardCount,
+        list.MaxCardsSoft ?? list.MaxCardsHard);
 }

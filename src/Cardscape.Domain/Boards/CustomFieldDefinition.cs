@@ -24,6 +24,9 @@ public sealed class CustomFieldDefinition : AggregateRoot<CustomFieldDefinitionI
 
     public int Position { get; private set; }
 
+    /// <summary>Whether the value appears on the card front on the board.</summary>
+    public bool ShowOnCard { get; private set; }
+
     // EF Core.
     private CustomFieldDefinition() { }
 
@@ -126,6 +129,12 @@ public sealed class CustomFieldDefinition : AggregateRoot<CustomFieldDefinitionI
         Name = trimmed;
         StampChanged(by: null, at: at);
         return Result.Success();
+    }
+
+    public void SetShowOnCard(bool show, DateTimeOffset at)
+    {
+        ShowOnCard = show;
+        StampChanged(by: null, at: at);
     }
 
     public void Reorder(int newPosition, DateTimeOffset at)

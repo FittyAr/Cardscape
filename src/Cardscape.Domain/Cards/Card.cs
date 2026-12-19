@@ -22,6 +22,12 @@ public sealed class Card : AggregateRoot<CardId>
     public bool IsCompleted { get; private set; }
     public Color? CoverColor { get; private set; }
 
+    /// <summary>
+    /// Image attachment shown as the card cover, or null. The handler
+    /// checks the attachment belongs to this card and is an image.
+    /// </summary>
+    public Guid? CoverAttachmentId { get; private set; }
+
     private readonly List<CardMember> _members = [];
     public IReadOnlyCollection<CardMember> Members => _members.AsReadOnly();
 
@@ -202,6 +208,24 @@ public sealed class Card : AggregateRoot<CardId>
         }
 
         CoverColor = color;
+        UpdatedAt = at;
+        AddDomainEvent(new CardDetailsChanged(Id, at));
+        return Result.Success();
+    }
+
+    public Result SetCoverImage(Guid? attachmentId, DateTimeOffset at)
+    {
+        if (IsArchived)
+        {
+            return Result.Failure(CardErrors.Archived);
+        }
+
+        if (CoverAttachmentId == attachmentId)
+        {
+            return Result.Success();
+        }
+
+        CoverAttachmentId = attachmentId;
         UpdatedAt = at;
         AddDomainEvent(new CardDetailsChanged(Id, at));
         return Result.Success();

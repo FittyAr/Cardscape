@@ -328,10 +328,35 @@ else
                         <ul class="cs-attachment-list">
                             @foreach (AttachmentDto attachment in _attachments)
                             {
-                                <li class="cs-attachment">
-                                    <span class="cs-attachment-icon"><RadzenIcon Icon="description" /></span>
-                                    <span class="cs-attachment-name">@attachment.FileName</span>
+                                bool isImage = AttachmentImageCache.IsImage(attachment.MimeType) && attachment.SizeBytes <= AttachmentImageCache.MaxBytes;
+                                bool isCover = _card.CoverAttachmentId == attachment.Id;
+                                <li class="cs-attachment @(isImage ? "is-image" : null)">
+                                    @if (isImage)
+                                    {
+                                        <span class="cs-attachment-thumb">
+                                            <AttachmentImage CardId="@CardId" AttachmentId="@attachment.Id" MimeType="@attachment.MimeType" Alt="@attachment.FileName" />
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="cs-attachment-icon"><RadzenIcon Icon="description" /></span>
+                                    }
+                                    <span class="cs-attachment-name">
+                                        @attachment.FileName
+                                        @if (isCover)
+                                        {
+                                            <RadzenBadge Text="@L["CardCoverBadge"]" BadgeStyle="BadgeStyle.Info" Shade="Shade.Lighter" class="rz-ms-1" />
+                                        }
+                                    </span>
                                     <span class="cs-muted tabular-nums">@FormatSize(attachment.SizeBytes)</span>
+                                    @if (isImage)
+                                    {
+                                        <RadzenButton Icon="@(isCover ? "hide_image" : "image")" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
+                                                      Size="ButtonSize.ExtraSmall"
+                                                      title="@(isCover ? L["CardRemoveCoverImage"] : L["CardUseAsCover"])"
+                                                      aria-label="@(isCover ? L["CardRemoveCoverImage"] : L["CardUseAsCover"])"
+                                                      Click="@(() => SetCoverImageAsync(isCover ? null : attachment.Id))" />
+                                    }
                                     <RadzenButton Icon="download" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                                                   Size="ButtonSize.ExtraSmall" title="@L["CardDownload"]" aria-label="@L["CardDownload"]"
                                                   Click="@(() => DownloadAttachmentAsync(attachment))" />

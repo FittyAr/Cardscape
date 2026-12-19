@@ -10,6 +10,8 @@
 @inject IStringLocalizer<SharedResource> L
 @inject CultureSwitcher Culture
 @inject PasswordChangeGate PasswordChange
+@inject KeyboardShortcuts Shortcuts
+@inject DialogService Dialogs
 
 @*
   BETA-3-UI-#14 — see test-results/BETA-TEST-REPORT.md.
@@ -162,6 +164,7 @@
         _bodyKey = $"body-{_mountedCulture}-{Guid.NewGuid():N}";
         Culture.Changed += OnCultureChangedAsync;
         PasswordChange.Changed += OnPasswordChangeRequired;
+        Shortcuts.Pressed += OnShortcutAsync;
         OnPasswordChangeRequired();
     }
 
@@ -189,6 +192,7 @@
             // changes are driven by LanguageSwitcher via
             // Culture.Changed.
             await Culture.InitializeAsync();
+            await Shortcuts.StartAsync();
             // App.razor's router gate usually loaded the culture before
             // the first render; remount the page only if it changed,
             // otherwise the freshly shown screen would flicker.
@@ -198,6 +202,31 @@
                 _bodyKey = $"body-{_mountedCulture}-{Guid.NewGuid():N}";
                 StateHasChanged();
             }
+        }
+    }
+
+    private bool _shortcutHelpOpen;
+
+    private async Task OnShortcutAsync(string key)
+    {
+        if (key != "?" || _shortcutHelpOpen)
+        {
+            return;
+        }
+
+        _shortcutHelpOpen = true;
+        try
+        {
+            await InvokeAsync(() => Dialogs.OpenAsync<ShortcutsHelpDialog>(L["ShortcutsTitle"], options: new DialogOptions
+            {
+                Width = "min(28rem, 95vw)",
+                CloseDialogOnEsc = true,
+                CloseDialogOnOverlayClick = true,
+            }));
+        }
+        finally
+        {
+            _shortcutHelpOpen = false;
         }
     }
 
@@ -217,6 +246,7 @@
     {
         Culture.Changed -= OnCultureChangedAsync;
         PasswordChange.Changed -= OnPasswordChangeRequired;
+        Shortcuts.Pressed -= OnShortcutAsync;
     }
 
     void ToggleSidebar() => sidebarExpanded = !sidebarExpanded;

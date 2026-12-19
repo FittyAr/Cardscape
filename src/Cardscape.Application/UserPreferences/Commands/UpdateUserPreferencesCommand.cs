@@ -9,8 +9,8 @@ using Cardscape.Domain.Members;
 using Cardscape.Domain.UserPreferences;
 using FluentValidation;
 using Wolverine;
-using UserPreferencesAggregate = Cardscape.Domain.UserPreferences.UserPreferences;
 using AppearanceModeAlias = Cardscape.Domain.UserPreferences.AppearanceMode;
+using UserPreferencesAggregate = Cardscape.Domain.UserPreferences.UserPreferences;
 
 namespace Cardscape.Application.UserPreferences.Commands;
 

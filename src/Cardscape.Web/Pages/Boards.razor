@@ -6,6 +6,7 @@
 @using Cardscape.Web.Resources
 @using Microsoft.Extensions.Localization
 @inject IBoardsApiClient BoardsApi
+@inject IListsApiClient ListsApi
 @inject IWorkspacesApiClient WorkspacesApi
 @inject IStringLocalizer<SharedResource> L
 
@@ -57,6 +58,21 @@
 
             <LabeledField Text="@L["BoardsDescription"]" Component="b-desc">
                 <RadzenTextArea @bind-Value="createModel.Description" Name="b-desc" Style="width:100%" Rows="2" />
+            </LabeledField>
+
+            <LabeledField Text="@L["BoardTemplate"]" Component="b-template">
+                <RadzenDropDown @bind-Value="createModel.Template" Name="b-template" Style="width:100%"
+                                Data="@BoardTemplates.All" TextProperty="@nameof(BoardTemplate.LabelKey)" ValueProperty="@nameof(BoardTemplate.Key)">
+                    <Template Context="option">
+                        @{ var t = (BoardTemplate)option; }
+                        <span>@L[t.LabelKey]</span>
+                        @if (t.ListKeys.Count > 0)
+                        {
+                            <span class="cs-template-lists">@string.Join(" · ", t.ListKeys.Select(k => L[k].Value))</span>
+                        }
+                    </Template>
+                    <ValueTemplate Context="option">@L[((BoardTemplate)option).LabelKey]</ValueTemplate>
+                </RadzenDropDown>
             </LabeledField>
 
             <LabeledField Text="@L["BoardsVisibility"]" Component="b-vis">
@@ -192,6 +208,17 @@ else
             }
 
             BoardDto dto = result.Value!;
+            // Template lists, in order. A failure leaves the board with the
+            // lists created so far; the board itself is already usable.
+            foreach (string listKey in BoardTemplates.Find(createModel.Template).ListKeys)
+            {
+                ApiResult<BoardListDto> list = await ListsApi.CreateAsync(dto.Id, L[listKey]);
+                if (!list.IsSuccess)
+                {
+                    break;
+                }
+            }
+
             boards = [.. (boards ?? Array.Empty<BoardSummaryDto>()),
                 new BoardSummaryDto(dto.Id, dto.Name, dto.Visibility, dto.IsArchived, dto.IsStarred, dto.CreatedAt)];
 
@@ -215,6 +242,7 @@ else
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public BoardVisibility Visibility { get; set; }
+        public string Template { get; set; } = BoardTemplates.DefaultKey;
     }
 
     private sealed record VisibilityOption(BoardVisibility Value, string Label);

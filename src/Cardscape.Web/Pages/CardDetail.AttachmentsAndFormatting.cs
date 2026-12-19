@@ -78,6 +78,17 @@ public sealed partial class CardDetail
 
     private Radzen.Blazor.RadzenUpload? _attachmentUpload;
 
+    // M4 — "Use as cover" for an image attachment (null removes it).
+    private async Task SetCoverImageAsync(Guid? attachmentId)
+    {
+        ApiResult<CardDto> result = await Cards.SetCoverImageAsync(CardId, attachmentId);
+        CaptureCommandOutcome(result, attachmentId is null ? L["CardRemoveCoverImage"] : L["CardUseAsCover"]);
+        if (result.IsSuccess)
+        {
+            _card = result.Value;
+        }
+    }
+
     private async Task DownloadAttachmentAsync(AttachmentDto attachment)
     {
         ApiResult<byte[]> result = await Attachments.DownloadAsync(CardId, attachment.Id);

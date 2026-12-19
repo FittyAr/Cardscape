@@ -98,3 +98,44 @@ window.cardscape.blurActive = function () {
         element.blur();
     }
 };
+
+// registerShortcuts: one keydown listener for the single-key shortcuts.
+// Keys typed into a field, or pressed with Ctrl/Alt/Meta, are left alone.
+// "/" focuses the visible search box here; "?", "n" and "e" go to .NET.
+window.cardscape.registerShortcuts = function (dotnet) {
+    if (window.cardscape._shortcuts) {
+        return;
+    }
+    window.cardscape._shortcuts = true;
+    document.addEventListener('keydown', function (event) {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) {
+            return;
+        }
+        var target = event.target;
+        var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) {
+            return;
+        }
+        if (event.key === '/') {
+            var boxes = document.querySelectorAll('.topbar-search-input');
+            for (var i = 0; i < boxes.length; i++) {
+                if (boxes[i].offsetParent !== null) {
+                    event.preventDefault();
+                    boxes[i].focus();
+                    return;
+                }
+            }
+            return;
+        }
+        if (event.key === '?' || event.key === 'n' || event.key === 'e') {
+            event.preventDefault();
+            dotnet.invokeMethodAsync('OnShortcutAsync', event.key);
+        }
+    });
+};
+
+// blobUrl: an object URL for bytes fetched through the authenticated API
+// (attachment thumbnails and image covers). The URL lives for the page.
+window.cardscape.blobUrl = function (bytes, mimeType) {
+    return URL.createObjectURL(new Blob([bytes], { type: mimeType || 'application/octet-stream' }));
+};

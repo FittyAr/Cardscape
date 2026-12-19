@@ -203,6 +203,8 @@ builder.Services.AddScoped<IAuditApiClient, AuditApiClient>();
 builder.Services.AddScoped<IEmailVerificationApiClient, EmailVerificationApiClient>();
 builder.Services.AddScoped<IAccountApiClient, AccountApiClient>();
 builder.Services.AddSingleton<PasswordChangeGate>();
+builder.Services.AddSingleton<Cardscape.Web.Services.KeyboardShortcuts>();
+builder.Services.AddScoped<Cardscape.Web.Services.AttachmentImageCache>();
 // Seeder admin surface — the page lives in
 // Cardscape.Web (this project), the JSON endpoints it
 // polls live in Cardscape.Api. The page itself is

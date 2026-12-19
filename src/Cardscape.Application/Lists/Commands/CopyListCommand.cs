@@ -15,9 +15,17 @@ namespace Cardscape.Application.Lists.Commands;
 /// Trello-style "Copy list": creates a new list right after the source
 /// and copies every non-archived card into it (see
 /// <see cref="CardCopier"/> for what a card copy carries).
-/// <see cref="Name"/> defaults to the source list name.
+/// <see cref="Name"/> defaults to the source list name. The flags pick
+/// what is copied: without <see cref="IncludeCards"/> the new list is
+/// empty; checklists and labels/members can be left out per card.
+/// Comments and attachments always stay with the original cards.
 /// </summary>
-public sealed record CopyListCommand(Guid ListId, string? Name) : IMessage;
+public sealed record CopyListCommand(
+    Guid ListId,
+    string? Name,
+    bool IncludeCards = true,
+    bool IncludeChecklists = true,
+    bool IncludeLabelsAndMembers = true) : IMessage;
 
 public static class CopyListCommandHandler
 {
@@ -74,14 +82,16 @@ public static class CopyListCommandHandler
 
         await lists.AddAsync(created.Value, cancellationToken);
 
-        IReadOnlyList<Card> sourceCards = await cards.ListForListAsync(
-            source.Id, includeArchived: false, cancellationToken);
+        IReadOnlyList<Card> sourceCards = command.IncludeCards
+            ? await cards.ListForListAsync(source.Id, includeArchived: false, cancellationToken)
+            : [];
+        var copyOptions = new CardCopier.Options(command.IncludeChecklists, command.IncludeLabelsAndMembers);
         int copied = 0;
         foreach (Card card in sourceCards.OrderBy(c => c.Position.Value).ThenBy(c => c.CreatedAt))
         {
             Result<Card> copy = await CardCopier.CopyAsync(
                 card, created.Value.Id, card.Title, card.Position, currentUser.Id.Value, now,
-                cards, checklists, cancellationToken);
+                cards, checklists, cancellationToken, copyOptions);
             if (copy.IsFailure)
             {
                 return Result.Failure<BoardListDto>(copy.Error);

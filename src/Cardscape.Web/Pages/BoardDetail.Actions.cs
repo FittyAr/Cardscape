@@ -184,12 +184,19 @@ public sealed partial class BoardDetail
         }
     }
 
+    [Microsoft.AspNetCore.Components.Inject] private NotificationService Notifications { get; set; } = default!;
+
     private async Task ArchiveListAsync(Guid listId)
     {
         ApiResult<BoardListDto> result = await ListsApi.ArchiveAsync(listId);
         if (result.IsSuccess)
         {
             await ReloadListsAndCardsAsync();
+            Notifications.ShowUndo(L["UndoListArchived"], result.Value?.Name ?? string.Empty, async () =>
+            {
+                await RestoreListAsync(listId);
+                await InvokeAsync(StateHasChanged);
+            });
         }
     }
 

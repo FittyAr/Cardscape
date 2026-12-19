@@ -1,6 +1,7 @@
 using Cardscape.Application.Abstractions;
 using Cardscape.Application.Abstractions.Persistence;
 using Cardscape.Application.Abstractions.Security;
+using Cardscape.Application.Common;
 using Cardscape.Domain.Common;
 using Cardscape.Domain.Lists;
 using Wolverine;
@@ -18,7 +19,8 @@ public static class SetListLimitCommandHandler
 {
     public static async Task<Result> HandleAsync(
         SetListLimitCommand command,
-        IRepository<BoardList, BoardListId> lists,
+        IBoardListRepository lists,
+        IBoardRepository boards,
         IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
         IClock clock,
@@ -30,12 +32,16 @@ public static class SetListLimitCommandHandler
                 "auth.required", "Authentication is required."));
         }
 
-        var list = await lists.GetByIdAsync(new BoardListId(command.ListId), ct);
-        if (list is null)
+        // Same rule as every other list change: only members who may
+        // edit the board (this command used to accept any signed-in user).
+        var guard = await MembershipGuards.EnsureCanMutateListAsync(
+            lists, boards, currentUser.Id.Value, command.ListId, ct);
+        if (guard.IsFailure)
         {
-            return Result.Failure(DomainError.NotFound(
-                "lists.not_found", $"List {command.ListId} was not found."));
+            return Result.Failure(guard.Error);
         }
+
+        BoardList list = guard.Value.List;
 
         // Soft == true → limit becomes the soft cap, no hard cap.
         // Soft == false → limit becomes the hard cap, no soft cap.

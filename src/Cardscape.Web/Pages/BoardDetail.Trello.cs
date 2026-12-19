@@ -435,24 +435,69 @@ public sealed partial class BoardDetail
     // ── Copy list ────────────────────────────────────────────
     private async Task PromptCopyListAsync(Guid listId, string currentName)
     {
-        object? result = await DialogService.OpenAsync<RenameListDialog>(
-            L["ListCopy"],
+        object? result = await DialogService.OpenAsync<CopyListDialog>(
+            L["ListCopyTitle"],
             new Dictionary<string, object?>
             {
-                { "CurrentName", L["ListCopyDefaultName", currentName].Value },
-                { "Heading", L["ListCopyTitle"].Value },
-                { "Blurb", L["ListCopyBlurb"].Value },
-                { "ConfirmText", L["ListCopyConfirm"].Value },
+                { nameof(CopyListDialog.CurrentName), L["ListCopyDefaultName", currentName].Value },
             },
-            new DialogOptions { Width = "420px", Height = "auto", CloseDialogOnOverlayClick = true });
+            new DialogOptions { Width = "min(440px, 95vw)", Height = "auto", CloseDialogOnOverlayClick = true });
 
-        if (result is string name && !string.IsNullOrWhiteSpace(name))
+        if (result is CopyListChoice choice)
         {
-            ApiResult<BoardListDto> copy = await ListsApi.CopyAsync(listId, name);
+            ApiResult<BoardListDto> copy = await ListsApi.CopyAsync(listId, choice);
             if (copy.IsSuccess)
             {
                 await ReloadListsAndCardsAsync();
             }
         }
+    }
+
+    // ── List menu: WIP limit, sort, archive all (M3) ──────────
+    private async Task PromptWipLimitAsync(Guid listId, int? current)
+    {
+        object? result = await DialogService.OpenAsync<ListLimitDialog>(
+            L["ListWipLimit"],
+            new Dictionary<string, object?> { { nameof(ListLimitDialog.Current), current } },
+            new DialogOptions { Width = "min(380px, 95vw)", Height = "auto", CloseDialogOnOverlayClick = true });
+
+        if (result is int limit)
+        {
+            ApiResult<BoardListDto> set = await ListsApi.SetLimitAsync(listId, limit > 0 ? limit : null);
+            if (set.IsSuccess)
+            {
+                await ReloadListsAndCardsAsync();
+            }
+        }
+    }
+
+    private async Task SortListAsync(Guid listId, ListCardSort sort)
+    {
+        ApiResult result = await ListsApi.SortAsync(listId, sort);
+        if (result.IsSuccess)
+        {
+            await ReloadListsAndCardsAsync();
+        }
+    }
+
+    private async Task ArchiveAllCardsAsync(Guid listId)
+    {
+        ApiResult<IReadOnlyList<Guid>> result = await ListsApi.ArchiveCardsAsync(listId);
+        if (!result.IsSuccess || result.Value is not { Count: > 0 } archived)
+        {
+            return;
+        }
+
+        await ReloadListsAndCardsAsync();
+        Notifications.ShowUndo(L["UndoCardsArchived"], L.Plural("UndoCardsArchivedCount", archived.Count), async () =>
+        {
+            foreach (Guid cardId in archived)
+            {
+                await CardsApi.RestoreAsync(cardId);
+            }
+
+            await ReloadListsAndCardsAsync();
+            await InvokeAsync(StateHasChanged);
+        });
     }
 }

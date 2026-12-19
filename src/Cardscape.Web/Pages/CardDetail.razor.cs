@@ -150,6 +150,12 @@ public sealed partial class CardDetail
 
     protected override async Task OnParametersSetAsync()
     {
+        if (!_shortcutsHooked)
+        {
+            _shortcutsHooked = true;
+            Shortcuts.Pressed += OnShortcutAsync;
+        }
+
         await Instance.GetAsync();
         ApiResult<CardDto> cardResult = await Cards.GetAsync(CardId);
         if (cardResult.IsSuccess)
@@ -364,8 +370,28 @@ public sealed partial class CardDetail
         _editingTitle = false;
     }
 
+    [Inject] private KeyboardShortcuts Shortcuts { get; set; } = default!;
+
+    private bool _shortcutsHooked;
+
+    // "e": edit the description of the card on screen.
+    private Task OnShortcutAsync(string key)
+    {
+        if (key != "e" || _card is null || _editingDescription)
+        {
+            return Task.CompletedTask;
+        }
+
+        return InvokeAsync(() =>
+        {
+            StartEditingDescription();
+            StateHasChanged();
+        });
+    }
+
     public void Dispose()
     {
+        Shortcuts.Pressed -= OnShortcutAsync;
         _titleCts?.Cancel();
         _titleCts?.Dispose();
         _titleCts = null;

@@ -20,7 +20,8 @@ public sealed record CardDto(
     DateTimeOffset? SnoozeUntil = null,
     Guid? MirrorOfCardId = null,
     IReadOnlyList<Guid>? LabelIds = null,
-    IReadOnlyList<Guid>? MemberIds = null);
+    IReadOnlyList<Guid>? MemberIds = null,
+    Guid? CoverAttachmentId = null);
 
 public sealed record CardSummaryDto(
     Guid Id,
@@ -41,7 +42,8 @@ public sealed record CardSummaryDto(
     string? CoverColor = null,
     bool HasDescription = false,
     int AttachmentCount = 0,
-    bool IsArchived = false);
+    bool IsArchived = false,
+    Guid? CoverAttachmentId = null);
 
 /// <summary>Label attached to a card, as shown on the kanban card front.</summary>
 public sealed record CardSummaryLabelDto(Guid Id, string Name, string Color);

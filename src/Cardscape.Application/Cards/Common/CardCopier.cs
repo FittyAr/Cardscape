@@ -16,6 +16,12 @@ namespace Cardscape.Application.Cards.Common;
 /// </summary>
 internal static class CardCopier
 {
+    /// <summary>What a copy carries besides title, description and cover.</summary>
+    public sealed record Options(bool Checklists = true, bool LabelsAndMembers = true)
+    {
+        public static Options All { get; } = new();
+    }
+
     public static async Task<Result<Card>> CopyAsync(
         Card source,
         BoardListId targetListId,
@@ -25,8 +31,10 @@ internal static class CardCopier
         DateTimeOffset at,
         ICardRepository cards,
         IChecklistRepository checklists,
-        CancellationToken ct)
+        CancellationToken ct,
+        Options? options = null)
     {
+        options ??= Options.All;
         Result<Card> created = Card.Create(
             CardId.New(), targetListId, title, source.Description, position, copiedBy, at);
         if (created.IsFailure)
@@ -36,17 +44,24 @@ internal static class CardCopier
 
         Card copy = created.Value;
         copy.SetCoverColor(source.CoverColor, at);
-        foreach (CardLabel link in source.CardLabels)
+        if (options.LabelsAndMembers)
         {
-            copy.AttachLabel(CardLabel.Create(copy.Id, link.LabelId, at), at);
-        }
+            foreach (CardLabel link in source.CardLabels)
+            {
+                copy.AttachLabel(CardLabel.Create(copy.Id, link.LabelId, at), at);
+            }
 
-        foreach (CardMember member in source.Members.OrderBy(m => m.AssignedAt))
-        {
-            copy.Assign(member.UserId, at);
+            foreach (CardMember member in source.Members.OrderBy(m => m.AssignedAt))
+            {
+                copy.Assign(member.UserId, at);
+            }
         }
 
         await cards.AddAsync(copy, ct);
+        if (!options.Checklists)
+        {
+            return Result.Success(copy);
+        }
 
         foreach (Checklist checklist in await checklists.ListForCardAsync(source.Id.Value, ct))
         {

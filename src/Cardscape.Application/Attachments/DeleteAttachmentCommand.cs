@@ -61,6 +61,12 @@ public static class DeleteAttachmentCommandHandler
         }
 
         string storageKey = attachment.StorageKey;
+        if (card.CoverAttachmentId == attachment.Id.Value)
+        {
+            // The cover pointed at this file: drop it with the file.
+            _ = card.SetCoverImage(null, clock.UtcNow);
+        }
+
         attachments.Remove(attachment);
         await activities.AddAsync(Activity.Record(
             guard.Value.Board.Id,

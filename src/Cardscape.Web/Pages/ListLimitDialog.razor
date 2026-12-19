@@ -1,0 +1,30 @@
+@* WIP limit for a list (M3). Returns the new limit (an int, or 0 to
+   clear it) on confirm, or null on cancel. *@
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@inject DialogService Dialog
+
+<RadzenStack Gap="1rem">
+    <RadzenText Text="@L["ListWipBlurb"]" TextStyle="TextStyle.Body2" class="rz-color-text-secondary" />
+    <RadzenFormField Text="@L["ListWipLimit"]" Component="wip-limit" Style="width:100%">
+        <RadzenNumeric TValue="int?" @bind-Value="_limit" Name="wip-limit" Min="1" Max="999" Placeholder="@L["ListWipNone"]" Style="width:100%" />
+    </RadzenFormField>
+    <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" Gap="0.5rem">
+        <RadzenButton Text="@L["ListWipClear"]" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
+                      Disabled="@(Current is null)" Click="@(() => Dialog.Close(0))" />
+        <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+            <RadzenButton Text="@L["CommonCancel"]" ButtonStyle="ButtonStyle.Light" Click="@(() => Dialog.Close(null))" />
+            <RadzenButton Text="@L["CommonSave"]" ButtonStyle="ButtonStyle.Primary"
+                          Disabled="@(_limit is null or < 1)" Click="@(() => Dialog.Close(_limit))" />
+        </RadzenStack>
+    </RadzenStack>
+</RadzenStack>
+
+@code {
+    [Parameter] public int? Current { get; set; }
+
+    private int? _limit;
+
+    protected override void OnInitialized() => _limit = Current;
+}

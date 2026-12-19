@@ -15,7 +15,7 @@ namespace Cardscape.Infrastructure.Persistence.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.13");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("Cardscape.Domain.Activities.Activity", b =>
                 {
@@ -878,6 +878,9 @@ namespace Cardscape.Infrastructure.Persistence.Migrations
                         .HasColumnType("INTEGER")
                         .HasDefaultValue(0u);
 
+                    b.Property<bool>("ShowOnCard")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("TEXT");
 
@@ -943,6 +946,9 @@ namespace Cardscape.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Cardscape.Domain.Cards.Card", b =>
                 {
                     b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("CoverAttachmentId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("CoverColor")

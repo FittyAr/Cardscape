@@ -844,7 +844,7 @@
   <data name="BoardRemoveColor" xml:space="preserve"><value>Remove background colour</value></data>
   <data name="ListCopy" xml:space="preserve"><value>Copy list</value></data>
   <data name="ListCopyTitle" xml:space="preserve"><value>Copy list</value></data>
-  <data name="ListCopyBlurb" xml:space="preserve"><value>A new list with copies of this list's open cards is added right after it.</value></data>
+  <data name="ListCopyBlurb" xml:space="preserve"><value>A new list is added right after this one.</value></data>
   <data name="ListCopyConfirm" xml:space="preserve"><value>Create list</value></data>
   <data name="CardCopy" xml:space="preserve"><value>Copy</value></data>
   <data name="CardCopyTitle" xml:space="preserve"><value>Title of the copy</value></data>
@@ -1757,4 +1757,49 @@
   <data name="BoardFilterDueThisWeek" xml:space="preserve"><value>Due this week</value></data>
   <data name="BoardQuickMyCards" xml:space="preserve"><value>My cards</value></data>
   <data name="BoardQuickThisWeek" xml:space="preserve"><value>This week</value></data>
+  <data name="ShortcutsTitle" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="ShortcutSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="ShortcutNewCard" xml:space="preserve"><value>New card in the first list (board)</value></data>
+  <data name="ShortcutEditDescription" xml:space="preserve"><value>Edit the description (open card)</value></data>
+  <data name="ShortcutClose" xml:space="preserve"><value>Close the panel or dialog</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Show this help</value></data>
+  <data name="ActionUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="UndoCardArchived" xml:space="preserve"><value>Card archived</value></data>
+  <data name="UndoListArchived" xml:space="preserve"><value>List archived</value></data>
+  <data name="ListCopyIncludeCards" xml:space="preserve"><value>Copy the open cards</value></data>
+  <data name="ListCopyIncludeChecklists" xml:space="preserve"><value>With their checklists</value></data>
+  <data name="ListCopyIncludeLabelsAndMembers" xml:space="preserve"><value>With their labels and members</value></data>
+  <data name="ListCopyNotCopied" xml:space="preserve"><value>Comments, attachments and history stay with the original cards.</value></data>
+  <data name="ListWipLimit" xml:space="preserve"><value>WIP limit</value></data>
+  <data name="ListWipBlurb" xml:space="preserve"><value>The card count turns red when the list holds more cards than this.</value></data>
+  <data name="ListWipNone" xml:space="preserve"><value>No limit</value></data>
+  <data name="ListWipClear" xml:space="preserve"><value>Remove limit</value></data>
+  <data name="ListWipCount" xml:space="preserve"><value>{0} of {1} cards (WIP limit)</value></data>
+  <data name="ListSortBy" xml:space="preserve"><value>Sort by…</value></data>
+  <data name="ListSortTitle" xml:space="preserve"><value>Title (A–Z)</value></data>
+  <data name="ListSortDueDate" xml:space="preserve"><value>Due date</value></data>
+  <data name="ListSortNewest" xml:space="preserve"><value>Newest first</value></data>
+  <data name="ListSortOldest" xml:space="preserve"><value>Oldest first</value></data>
+  <data name="ListArchiveAllCards" xml:space="preserve"><value>Archive all cards</value></data>
+  <data name="UndoCardsArchived" xml:space="preserve"><value>Cards archived</value></data>
+  <data name="UndoCardsArchivedCount" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="UndoCardsArchivedCountOne" xml:space="preserve"><value>1 card</value></data>
+  <data name="BoardTemplate" xml:space="preserve"><value>Template</value></data>
+  <data name="BoardTemplateKanban" xml:space="preserve"><value>Basic kanban</value></data>
+  <data name="BoardTemplateScrum" xml:space="preserve"><value>Scrum sprint</value></data>
+  <data name="BoardTemplateBugs" xml:space="preserve"><value>Bug tracking</value></data>
+  <data name="BoardTemplateEmpty" xml:space="preserve"><value>Empty board</value></data>
+  <data name="TemplateListTodo" xml:space="preserve"><value>To do</value></data>
+  <data name="TemplateListDoing" xml:space="preserve"><value>In progress</value></data>
+  <data name="TemplateListDone" xml:space="preserve"><value>Done</value></data>
+  <data name="TemplateListBacklog" xml:space="preserve"><value>Backlog</value></data>
+  <data name="TemplateListReview" xml:space="preserve"><value>In review</value></data>
+  <data name="TemplateListReported" xml:space="preserve"><value>Reported</value></data>
+  <data name="TemplateListConfirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="TemplateListResolved" xml:space="preserve"><value>Resolved</value></data>
+  <data name="CustomFieldsShowOnCard" xml:space="preserve"><value>Show on card</value></data>
+  <data name="CardFieldYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="CardCoverBadge" xml:space="preserve"><value>Cover</value></data>
+  <data name="CardUseAsCover" xml:space="preserve"><value>Use as cover</value></data>
+  <data name="CardRemoveCoverImage" xml:space="preserve"><value>Remove cover image</value></data>
 </root>

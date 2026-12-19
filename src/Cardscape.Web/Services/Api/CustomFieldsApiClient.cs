@@ -13,6 +13,12 @@ public interface ICustomFieldsApiClient
     Task<ApiResult<CustomFieldDefinitionDto>> RenameAsync(
         Guid boardId, Guid fieldId, RenameCustomFieldRequestDto body, CancellationToken ct = default);
 
+    Task<ApiResult<CustomFieldDefinitionDto>> SetShowOnCardAsync(
+        Guid boardId, Guid fieldId, bool showOnCard, CancellationToken ct = default);
+
+    Task<ApiResult<IReadOnlyList<CustomFieldValueDto>>> ListCardFrontValuesAsync(
+        Guid boardId, CancellationToken ct = default);
+
     Task<ApiResult> DeleteAsync(
         Guid boardId, Guid fieldId, CancellationToken ct = default);
 
@@ -48,6 +54,22 @@ public sealed class CustomFieldsApiClient(IHttpClientFactory http)
         HttpResponseMessage response = await CreateClient().PatchAsJsonAsync(
             $"api/boards/{boardId}/custom-fields/{fieldId}", body, JsonOptions, ct);
         return await ReadAsync<CustomFieldDefinitionDto>(response, ct);
+    }
+
+    public async Task<ApiResult<CustomFieldDefinitionDto>> SetShowOnCardAsync(
+        Guid boardId, Guid fieldId, bool showOnCard, CancellationToken ct = default)
+    {
+        HttpResponseMessage response = await CreateClient().PostAsJsonAsync(
+            $"api/boards/{boardId}/custom-fields/{fieldId}/show-on-card", new { ShowOnCard = showOnCard }, JsonOptions, ct);
+        return await ReadAsync<CustomFieldDefinitionDto>(response, ct);
+    }
+
+    public async Task<ApiResult<IReadOnlyList<CustomFieldValueDto>>> ListCardFrontValuesAsync(
+        Guid boardId, CancellationToken ct = default)
+    {
+        HttpResponseMessage response = await CreateClient().GetAsync(
+            $"api/boards/{boardId}/custom-fields/card-values", ct);
+        return await ReadAsync<IReadOnlyList<CustomFieldValueDto>>(response, ct);
     }
 
     public async Task<ApiResult> DeleteAsync(

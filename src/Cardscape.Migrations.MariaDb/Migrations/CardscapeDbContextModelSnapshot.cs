@@ -17,7 +17,7 @@ namespace Cardscape.Migrations.MariaDb.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -883,6 +883,9 @@ namespace Cardscape.Migrations.MariaDb.Migrations
                         .HasColumnType("int unsigned")
                         .HasDefaultValue(0u);
 
+                    b.Property<bool>("ShowOnCard")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("datetime(6)");
 
@@ -948,6 +951,9 @@ namespace Cardscape.Migrations.MariaDb.Migrations
             modelBuilder.Entity("Cardscape.Domain.Cards.Card", b =>
                 {
                     b.Property<Guid>("Id")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid?>("CoverAttachmentId")
                         .HasColumnType("char(36)");
 
                     b.Property<string>("CoverColor")

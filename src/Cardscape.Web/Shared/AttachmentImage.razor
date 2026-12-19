@@ -1,0 +1,31 @@
+@inject AttachmentImageCache Images
+
+@* An image attachment loaded through the authenticated API (M4). Renders
+   nothing until the bytes arrive, or if they cannot be loaded. *@
+@if (_url is not null)
+{
+    <img src="@_url" class="@Class" alt="@Alt" loading="lazy" decoding="async" />
+}
+
+@code {
+    [Parameter, EditorRequired] public Guid CardId { get; set; }
+    [Parameter, EditorRequired] public Guid AttachmentId { get; set; }
+    [Parameter] public string MimeType { get; set; } = "image/*";
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string Alt { get; set; } = string.Empty;
+
+    private string? _url;
+    private Guid _loaded;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_loaded == AttachmentId)
+        {
+            return;
+        }
+
+        _loaded = AttachmentId;
+        _url = null;
+        _url = await Images.GetUrlAsync(CardId, AttachmentId, MimeType);
+    }
+}

@@ -810,3 +810,26 @@ select:focus-visible,
 .rz-badge.cs-due-today {
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--rz-warning) 45%, transparent);
 }
+
+/* Keyboard shortcut help (M6). */
+.cs-shortcuts { border-collapse: collapse; width: 100%; }
+.cs-shortcuts td { padding: 0.375rem 0.5rem; border-bottom: 1px solid var(--cs-border); }
+.cs-shortcuts td:first-child { width: 4.5rem; }
+.cs-shortcuts kbd, .cs-markdown kbd {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--cs-border-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    text-align: center;
+    background: var(--cs-surface-sunken);
+}
+
+/* Undo toast (M9). */
+.cs-undo-toast { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.cs-indent { padding-left: 1.75rem; }
+.cs-template-lists { display: block; font-size: 0.75rem; color: var(--rz-text-tertiary-color); }
+.rz-state-highlight .cs-template-lists, .rz-state-highlight .cs-template-lists * { color: inherit; opacity: 0.85; }

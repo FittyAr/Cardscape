@@ -355,7 +355,12 @@ else
                         @onclick="@(() => { if (listDto is not null) StartRenamingList(listDto); })"
                         @onkeydown="@(e => { if (listDto is not null) OnListTitleKeyDown(e, listDto); })">@column.Title</h2>
                 }
-                <span class="cs-column-count">@column.Cards.Count</span>
+                @{
+                    int? wip = listDto?.WipLimit;
+                    bool overWip = wip is { } cap && column.Cards.Count > cap;
+                }
+                <span class="cs-column-count @(overWip ? "is-over" : null)"
+                      title="@(wip is { } limit ? L["ListWipCount", column.Cards.Count, limit].Value : null)">@(wip is { } max ? $"{column.Cards.Count} / {max}" : column.Cards.Count.ToString(System.Globalization.CultureInfo.CurrentCulture))</span>
                 @if (listDto is not null)
                 {
                     <RadzenMenu Responsive="false" class="cs-column-menu">
@@ -366,6 +371,16 @@ else
                             {
                                 <RadzenMenuItem Text="@L["ListCopy"]" Icon="content_copy"
                                                 Click="@(() => PromptCopyListAsync(listId, listDto.Name))" />
+                                <RadzenMenuItem Text="@L["ListSortBy"]" Icon="sort">
+                                    <RadzenMenuItem Text="@L["ListSortTitle"]" Icon="sort_by_alpha" Click="@(() => SortListAsync(listId, ListCardSort.Title))" />
+                                    <RadzenMenuItem Text="@L["ListSortDueDate"]" Icon="event" Click="@(() => SortListAsync(listId, ListCardSort.DueDate))" />
+                                    <RadzenMenuItem Text="@L["ListSortNewest"]" Icon="arrow_downward" Click="@(() => SortListAsync(listId, ListCardSort.Newest))" />
+                                    <RadzenMenuItem Text="@L["ListSortOldest"]" Icon="arrow_upward" Click="@(() => SortListAsync(listId, ListCardSort.Oldest))" />
+                                </RadzenMenuItem>
+                                <RadzenMenuItem Text="@L["ListWipLimit"]" Icon="speed"
+                                                Click="@(() => PromptWipLimitAsync(listId, listDto.WipLimit))" />
+                                <RadzenMenuItem Text="@L["ListArchiveAllCards"]" Icon="inventory_2"
+                                                Click="@(() => ArchiveAllCardsAsync(listId))" />
                             }
                             <RadzenMenuItem Text="@L["BoardMoveListStart"]" Icon="first_page"
                                             Click="@(() => MoveListToPositionAsync(listId, 0.0d))" />
@@ -404,7 +419,11 @@ else
                      @ondragenter="@(() => OnCardDragEnter(card))"
                      @onkeydown="@(e => OnCardKeyDown(e, card))"
                      @onclick="@(() => OpenCard(card))">
-                    @if (card.CoverColor is not null)
+                    @if (card.CoverAttachmentId is { } coverId)
+                    {
+                        <AttachmentImage CardId="@card.Id" AttachmentId="@coverId" Class="cs-card-cover-image" />
+                    }
+                    else if (card.CoverColor is not null)
                     {
                         <span class="cs-card-cover" style="--cs-cover-color: @card.CoverColor" aria-hidden="true"></span>
                     }
@@ -429,6 +448,21 @@ else
                         </span>
                         <span class="cs-card-title">@card.Title</span>
                     </span>
+                    @if (_cardFieldValues.TryGetValue(card.Id, out List<CustomFieldValueDto>? fieldValues) && fieldValues.Count > 0)
+                    {
+                        <span class="cs-card-fields">
+                            @foreach (CustomFieldValueDto value in fieldValues)
+                            {
+                                if (CardFrontFields.Format(value, L) is { } text)
+                                {
+                                    <span class="cs-card-field" title="@value.FieldName">
+                                        <span class="cs-card-field-name">@value.FieldName</span>
+                                        <span class="cs-card-field-value">@text</span>
+                                    </span>
+                                }
+                            }
+                        </span>
+                    }
                     @{
                         bool hasMembers = card.Members is { Count: > 0 };
                         bool hasBadges = card.DueDate is not null || card.IsCompleted || card.MirrorOfCardId is not null

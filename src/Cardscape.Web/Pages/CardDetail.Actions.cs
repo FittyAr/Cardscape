@@ -45,11 +45,27 @@ public sealed partial class CardDetail
     private async Task ToggleArchiveAsync()
     {
         if (_card is null) return;
-        ApiResult<CardDto> result = _card.IsArchived
-            ? await Cards.RestoreAsync(CardId)
-            : await Cards.ArchiveAsync(CardId);
-        CaptureCommandOutcome(result, _card.IsArchived ? L["ActivityKindRestore"] : L["ActivityKindArchive"]);
-        if (result.IsSuccess) _card = result.Value;
+        bool archiving = !_card.IsArchived;
+        ApiResult<CardDto> result = archiving
+            ? await Cards.ArchiveAsync(CardId)
+            : await Cards.RestoreAsync(CardId);
+        CaptureCommandOutcome(result, archiving ? L["ActivityKindArchive"] : L["ActivityKindRestore"]);
+        if (!result.IsSuccess) return;
+
+        _card = result.Value;
+        if (archiving)
+        {
+            Notify.ShowUndo(L["UndoCardArchived"], _card!.Title, async () =>
+            {
+                ApiResult<CardDto> restored = await Cards.RestoreAsync(CardId);
+                CaptureCommandOutcome(restored, L["ActivityKindRestore"]);
+                if (restored.IsSuccess)
+                {
+                    _card = restored.Value;
+                    await InvokeAsync(StateHasChanged);
+                }
+            });
+        }
     }
 
     // BETA-6-#7 — see test-results/BETA-TEST-REPORT.md.

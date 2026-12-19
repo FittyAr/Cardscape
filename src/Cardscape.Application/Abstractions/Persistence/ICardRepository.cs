@@ -20,6 +20,12 @@ public interface ICardRepository : IRepository<Card, CardId>
 
     Task<IReadOnlyList<Card>> ListForListAsync(BoardListId listId, bool includeArchived, CancellationToken ct = default);
 
+    /// <summary>
+    /// The list's open cards, tracked so the caller can change them and
+    /// save (bulk archive, sort). <see cref="ListForListAsync"/> is read-only.
+    /// </summary>
+    Task<IReadOnlyList<Card>> ListOpenForListForUpdateAsync(BoardListId listId, CancellationToken ct = default);
+
     Task<IReadOnlyList<CalendarCardReadModel>> ListCalendarEntriesAsync(
         Guid userId,
         BoardId? boardId,

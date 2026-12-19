@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text.Json;
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.JSInterop;
 using Cardscape.Web.Services;
 using Cardscape.Web.Shared;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 
 namespace Cardscape.Web.Pages;
 

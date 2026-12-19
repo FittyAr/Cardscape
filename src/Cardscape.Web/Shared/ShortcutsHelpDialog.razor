@@ -1,0 +1,26 @@
+@using Cardscape.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+
+<table class="cs-shortcuts">
+    <tbody>
+        @foreach ((string key, string text) in Rows)
+        {
+            <tr>
+                <td><kbd>@key</kbd></td>
+                <td>@text</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private (string Key, string Text)[] Rows =>
+    [
+        ("/", L["ShortcutSearch"]),
+        ("n", L["ShortcutNewCard"]),
+        ("e", L["ShortcutEditDescription"]),
+        ("Esc", L["ShortcutClose"]),
+        ("?", L["ShortcutHelp"]),
+    ];
+}
