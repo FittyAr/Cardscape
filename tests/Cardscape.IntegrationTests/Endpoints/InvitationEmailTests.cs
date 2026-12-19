@@ -168,7 +168,7 @@ public sealed partial class InvitationEmailTests(CardscapeWebApplicationFactory 
 
             OutboundEmail email = (await sender.WaitForAsync(user.Email))!;
             email.Should().NotBeNull("the reset email is sent in the background");
-            email.Subject.Should().Be("Restablecé tu contraseña de Email Tests");
+            email.Subject.Should().Be("Restablece tu contraseña de Email Tests");
             string token = Uri.UnescapeDataString(ResetTokenInLink().Match(email.TextBody).Groups[1].Value);
             (await anonymous.PostAsJsonAsync("api/auth/reset-password", new { token, newPassword = "N3w-Passw0rd!x" }, Ct))
                 .StatusCode.Should().Be(HttpStatusCode.NoContent);

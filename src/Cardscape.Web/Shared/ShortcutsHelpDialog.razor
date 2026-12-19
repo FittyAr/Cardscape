@@ -2,17 +2,15 @@
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> L
 
-<table class="cs-shortcuts">
-    <tbody>
-        @foreach ((string key, string text) in Rows)
-        {
-            <tr>
-                <td><kbd>@key</kbd></td>
-                <td>@text</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<dl class="cs-shortcuts">
+    @foreach ((string key, string text) in Rows)
+    {
+        <div class="cs-shortcut">
+            <dt><kbd>@key</kbd></dt>
+            <dd>@text</dd>
+        </div>
+    }
+</dl>
 
 @code {
     private (string Key, string Text)[] Rows =>

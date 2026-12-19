@@ -761,7 +761,8 @@ public sealed class ArchitectureTests
         string attachments = File.ReadAllText(Path.Combine(pages, "CardDetail.AttachmentsAndFormatting.cs"));
         string ai = File.ReadAllText(Path.Combine(pages, "CardDetail.Ai.cs"));
 
-        attachments.Split("CaptureCommandOutcome(", StringSplitOptions.None).Length.Should().Be(4);
+        // Upload, download, delete and set/remove cover image.
+        attachments.Split("CaptureCommandOutcome(", StringSplitOptions.None).Length.Should().Be(5);
         attachments.Should().Contain("_attachmentsError = null");
         ai.Split("CaptureAiOutcome(", StringSplitOptions.None).Length.Should().BeGreaterThanOrEqualTo(7);
         ai.Should().Contain("await Checklists.DeleteAsync(newChecklistId)",
@@ -824,8 +825,10 @@ public sealed class ArchitectureTests
 
         string[] violations = requiredInputs
             .SelectMany(entry => entry.Value.Select(component => (entry.Key, Component: component)))
+            // RequiredValidator (Shared/RequiredValidator.cs) is a RadzenRequiredValidator
+            // that also rejects whitespace-only values.
             .Where(input => !File.ReadAllText(Path.Combine(pagesRoot, input.Key)).Contains(
-                $"<RadzenRequiredValidator Component=\"{input.Component}\"",
+                $"<RequiredValidator Component=\"{input.Component}\"",
                 StringComparison.Ordinal))
             .Select(input => $"{input.Key}:{input.Component}")
             .Order(StringComparer.Ordinal)
