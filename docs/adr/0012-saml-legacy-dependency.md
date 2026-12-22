@@ -1,6 +1,6 @@
 # ADR 0012 — Excepción temporal para la dependencia SAML legacy
 
-- Estado: aceptado
+- Estado: reemplazado por [ADR 0016](0016-saml-exception-retired.md) (2026-12-22)
 - Fecha: 2026-09-11
 - Responsable de revisión: mantenedores de Cardscape
 
