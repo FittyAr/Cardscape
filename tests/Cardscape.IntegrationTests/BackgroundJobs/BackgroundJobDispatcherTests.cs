@@ -28,6 +28,13 @@ namespace Cardscape.IntegrationTests.BackgroundJobs;
 [Collection(CardscapeApi.Name)]
 public sealed class BackgroundJobDispatcherTests
 {
+    /// <summary>
+    /// Upper bound, not a delay: the waits end as soon as the job runs. The
+    /// first dispatch in a host compiles Wolverine's handler, which takes
+    /// over ten seconds on a busy CI runner.
+    /// </summary>
+    private static readonly TimeSpan DispatchTimeout = TimeSpan.FromSeconds(60);
+
     private readonly CardscapeWebApplicationFactory _factory;
 
     public BackgroundJobDispatcherTests(CardscapeWebApplicationFactory factory) => _factory = factory;
@@ -69,8 +76,8 @@ public sealed class BackgroundJobDispatcherTests
         // ExecuteBackgroundJobCommand.
         await RunOneDispatchTickAsync(scope.ServiceProvider);
 
-        bool ran = await marker.WaitForCallAsync(TimeSpan.FromSeconds(10));
-        ran.Should().BeTrue("the dispatcher should have processed the job within 5s after the manual tick");
+        bool ran = await marker.WaitForCallAsync(DispatchTimeout);
+        ran.Should().BeTrue("the dispatcher should have processed the job after the manual tick");
 
         marker.LastPayload.GetProperty("hello").GetString().Should().Be("world");
     }
@@ -126,7 +133,7 @@ public sealed class BackgroundJobDispatcherTests
         {
             IReadOnlyList<BackgroundJob> dead = await store.ListDeadLetterAsync(0, 50);
             return dead.Any(j => j.Type == type);
-        }, TimeSpan.FromSeconds(10));
+        }, DispatchTimeout);
 
         marker.AttemptCount.Should().BeGreaterThanOrEqualTo(1);
     }
@@ -167,7 +174,7 @@ public sealed class BackgroundJobDispatcherTests
         {
             IReadOnlyList<BackgroundJob> dead = await store.ListDeadLetterAsync(0, 50);
             return dead.Any(j => j.Type == "test:no-handler");
-        }, TimeSpan.FromSeconds(10));
+        }, DispatchTimeout);
     }
 
     // ── helpers ────────────────────────────────────────────────
@@ -209,6 +216,8 @@ public sealed class BackgroundJobDispatcherTests
             }
             await Task.Delay(250);
         }
+
+        (await predicate()).Should().BeTrue($"the condition should hold within {timeout}");
     }
 
     private sealed class JobMarker
