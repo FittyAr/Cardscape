@@ -1,11 +1,19 @@
 [
   {
+    "tag": "v1.2.2",
+    "version": "v1.2.2",
+    "codename": "",
+    "date": "2026-12-22",
+    "url": "https://github.com/FittyAr/Cardscape/releases/tag/v1.2.2",
+    "body": "The application is the same as v1.2.1. This is the first complete release of the 1.2 line: the `v1.2.0` tag stopped at the CI dependency check and `v1.2.1` at the packaging step.\n### Fixed\n- The release job packs again: only the SDK, whose symbols are not embedded, has a separate symbols package; the SDK is built before packing; and the OpenAPI document is captured from a clean checkout. A missing artifact now fails the release instead of only warning.\n### Changed\n- `Cardscape.Sdk` takes its version from the repository, like every package."
+  },
+  {
     "tag": "v1.2.1",
     "version": "v1.2.1",
     "codename": "",
     "date": "2026-12-22",
     "url": "https://github.com/FittyAr/Cardscape/releases/tag/v1.2.1",
-    "body": "Also the first complete release of the v1.2.0 changes: the `v1.2.0` tag exists, but its CI stopped at the dependency check described below.\n### Security\n- `Sustainsys.Saml2.AspNetCore2` 2.11.0 → 2.12.0. Fixes four advisories, two of high severity: GHSA-h3wv-rf2m-mh72 (missing HTML output encoding) and GHSA-66qr-wxvc-jhg9 (denial of service), plus GHSA-hpv7-q3w8-5hf2 and GHSA-pfv2-f8g4-2w95.\n- CI rejects every deprecated package; the SAML exception is retired ([ADR 0016](https://github.com/FittyAr/Cardscape/blob/master/docs/community/../adr/0016-saml-exception-retired.md)).\n### Fixed\n- Removing a mention from a comment and adding it back no longer notifies the person again. Mention notifications now carry the `commentId`.\n- Simultaneous first saves of a user's preferences all succeed, each keeping its own change, instead of one failing.\n- Duplicate keys are recognised on MariaDB and, for primary keys, on SQLite. This also covers concurrent board stars, idempotency keys and inbound email.\n### Changed\n- Search resolves the board and list names of a results page with two queries instead of one or more per result."
+    "body": "### Security\n- `Sustainsys.Saml2.AspNetCore2` 2.11.0 → 2.12.0. Fixes four advisories, two of high severity: GHSA-h3wv-rf2m-mh72 (missing HTML output encoding) and GHSA-66qr-wxvc-jhg9 (denial of service), plus GHSA-hpv7-q3w8-5hf2 and GHSA-pfv2-f8g4-2w95.\n- CI rejects every deprecated package; the SAML exception is retired ([ADR 0016](https://github.com/FittyAr/Cardscape/blob/master/docs/community/../adr/0016-saml-exception-retired.md)).\n### Fixed\n- Removing a mention from a comment and adding it back no longer notifies the person again. Mention notifications now carry the `commentId`.\n- Simultaneous first saves of a user's preferences all succeed, each keeping its own change, instead of one failing.\n- Duplicate keys are recognised on MariaDB and, for primary keys, on SQLite. This also covers concurrent board stars, idempotency keys and inbound email.\n### Changed\n- Search resolves the board and list names of a results page with two queries instead of one or more per result."
   },
   {
     "tag": "v1.2.0",
