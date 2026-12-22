@@ -19,6 +19,10 @@ public interface IBoardRepository : IRepository<Board, BoardId>
         Guid userId,
         CancellationToken ct = default);
 
+    /// <summary>Board names by id, in one query. Unknown ids are left out.</summary>
+    Task<IReadOnlyDictionary<Guid, string>> ListNamesByIdAsync(
+        IReadOnlyCollection<BoardId> ids, CancellationToken ct = default);
+
     Task<IReadOnlyList<Board>> ListStarredByUserAsync(Guid userId, CancellationToken ct = default);
 
     Task<Board?> GetWithMembersAsync(BoardId id, CancellationToken ct = default);

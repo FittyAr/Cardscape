@@ -102,7 +102,7 @@ public static class AddCommentCommandHandler
             if (card is not null)
             {
                 await CommentMentions.NotifyAsync(
-                    CommentMentions.Parse(commentResult.Value.Body.Value), card, bid2, currentUser.Id.Value,
+                    CommentMentions.Parse(commentResult.Value.Body.Value), commentResult.Value.Id.Value, card, bid2, currentUser.Id.Value,
                     currentUser.DisplayName ?? authorDisplayName, lists, boards, users, notifications, clock,
                     cancellationToken);
             }

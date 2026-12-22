@@ -1,7 +1,13 @@
 using Cardscape.Application.Abstractions;
+using Cardscape.Application.Abstractions.Persistence;
 using Cardscape.Application.Abstractions.Realtime;
+using Cardscape.Domain.Boards;
+using Cardscape.Domain.Cards;
 using Cardscape.Domain.Common;
+using Cardscape.Domain.Lists;
 using Cardscape.Domain.Members;
+using Cardscape.Domain.Notifications;
+using Cardscape.Domain.UserPreferences;
 using Cardscape.Domain.Workspaces;
 using Cardscape.Infrastructure.DependencyInjection;
 using Cardscape.Infrastructure.Persistence;
@@ -103,6 +109,102 @@ public sealed class ProviderPersistenceTests
         User persisted = await first.Users.AsNoTracking().SingleAsync(x => x.Id == user.Id, TestContext.Current.CancellationToken);
         persisted.DisplayName.Value.Should().Be("Winner");
         persisted.RowVersion.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task ProviderPreferencesUpsert_LosingTheFirstSave_KeepsBothChanges()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        await using ServiceProvider services = CreateServices();
+        await using AsyncServiceScope loserScope = services.CreateAsyncScope();
+        await using AsyncServiceScope winnerScope = services.CreateAsyncScope();
+        CardscapeDbContext db = loserScope.ServiceProvider.GetRequiredService<CardscapeDbContext>();
+        await db.Database.OpenConnectionAsync(ct);
+        await db.Database.MigrateAsync(ct);
+        User user = CreateUser();
+        db.Users.Add(user);
+        await db.SaveChangesAsync(ct);
+        IUserPreferencesRepository loser = loserScope.ServiceProvider.GetRequiredService<IUserPreferencesRepository>();
+        IUserPreferencesRepository winner = winnerScope.ServiceProvider.GetRequiredService<IUserPreferencesRepository>();
+        string[] themes = ["default", "humanistic"];
+
+        // The other request inserts the row after this one found none, and
+        // changes it again after this one reloaded it: a duplicate key first,
+        // a stale version second.
+        int creates = 0;
+        int changes = 0;
+        Result<UserPreferences> saved = await loser.UpsertAsync(
+            user.Id,
+            create: () =>
+            {
+                creates++;
+                Save(winner, prefs => prefs.Update("humanistic", null, themes, Now));
+                return NewPreferences();
+            },
+            change: prefs =>
+            {
+                if (++changes == 2)
+                {
+                    Save(winner, other => other.Update("default", null, themes, Now));
+                }
+
+                return prefs.Update(null, AppearanceMode.Dark, themes, Now);
+            },
+            ct);
+
+        saved.IsSuccess.Should().BeTrue();
+        creates.Should().Be(1);
+        changes.Should().Be(3);
+        db.ChangeTracker.Clear();
+        UserPreferences stored = await db.Set<UserPreferences>().AsNoTracking().SingleAsync(x => x.Id == user.Id, ct);
+        stored.ThemeName.Should().Be("default");
+        stored.Mode.Should().Be(AppearanceMode.Dark);
+
+        Result<UserPreferences> NewPreferences() => UserPreferences.Create(user.Id, "default", AppearanceMode.System, Now);
+
+        void Save(IUserPreferencesRepository repository, Func<UserPreferences, Result> change) =>
+            Task.Run(() => repository.UpsertAsync(user.Id, NewPreferences, change, ct), ct)
+                .GetAwaiter().GetResult().IsSuccess.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task ProviderLookups_BatchNamesAndFindMentionedUsers()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        await using ServiceProvider services = CreateServices();
+        await using AsyncServiceScope scope = services.CreateAsyncScope();
+        CardscapeDbContext db = scope.ServiceProvider.GetRequiredService<CardscapeDbContext>();
+        await db.Database.OpenConnectionAsync(ct);
+        await db.Database.MigrateAsync(ct);
+        User user = CreateUser();
+        Workspace workspace = Workspace.Create(WorkspaceId.New(), WorkspaceName.Create("Lookups").Value,
+            user.Id.Value, Region.Europe, Now).Value;
+        Board board = Board.Create(BoardId.New(), workspace.Id, BoardName.Create("Tablero Ñ").Value,
+            BoardDescription.Create(null).Value, BoardVisibility.Private, user.Id.Value, Now).Value;
+        BoardList list = BoardList.Create(BoardListId.New(), board.Id, ListName.Create("Por hacer").Value, Position.Start(),
+            user.Id.Value, Now).Value;
+        Card card = Card.Create(CardId.New(), list.Id, CardTitle.Create("Tarjeta").Value,
+            CardDescription.Create(null).Value, Position.Start(), user.Id.Value, Now).Value;
+        Guid commentId = Guid.NewGuid();
+        Guid other = Guid.NewGuid();
+        db.AddRange(user, workspace, board, list, card);
+        db.AddRange(
+            Mention(user.Id.Value, NotificationKind.Mentioned, commentId),
+            Mention(other, NotificationKind.Mentioned, Guid.NewGuid()),
+            Mention(other, NotificationKind.DueSoon, commentId));
+        await db.SaveChangesAsync(ct);
+        db.ChangeTracker.Clear();
+
+        (await scope.ServiceProvider.GetRequiredService<IBoardRepository>().ListNamesByIdAsync([board.Id, BoardId.New()], ct))
+            .Should().BeEquivalentTo(new Dictionary<Guid, string> { [board.Id.Value] = "Tablero Ñ" });
+        (await scope.ServiceProvider.GetRequiredService<ICardRepository>().ListListNamesByCardIdAsync([card.Id, CardId.New()], ct))
+            .Should().BeEquivalentTo(new Dictionary<Guid, string> { [card.Id.Value] = "Por hacer" });
+        (await scope.ServiceProvider.GetRequiredService<INotificationRepository>()
+            .ListUsersNotifiedOfMentionAsync(commentId, [user.Id.Value, other], ct))
+            .Should().BeEquivalentTo([user.Id.Value]);
+
+        Notification Mention(Guid userId, NotificationKind kind, Guid comment) => Notification.AboutCard(
+            userId, kind, card.Id.Value, card.Title.Value, board.Id.Value, null, null, Now, comment);
     }
 
     private static ServiceProvider CreateServices()

@@ -55,7 +55,6 @@ public static class UpdateUserPreferencesCommandHandler
         UpdateUserPreferencesCommand command,
         IUserPreferencesRepository preferences,
         ISystemSettingsService settings,
-        IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
         IClock clock,
         CancellationToken cancellation)
@@ -68,36 +67,25 @@ public static class UpdateUserPreferencesCommandHandler
 
         UserId userId = new(currentUser.Id.Value);
 
-        UserPreferencesAggregate? prefs = await preferences.GetByIdAsync(userId, cancellation);
-        if (prefs is null)
-        {
-            Result<UserPreferencesAggregate> created = UserPreferencesAggregate.Create(
+        string defaultTheme = (await settings.GetAsync(cancellation)).General.DefaultTheme;
+
+        Result<UserPreferencesAggregate> saved = await preferences.UpsertAsync(
+            userId,
+            create: () => UserPreferencesAggregate.Create(
                 userId: userId,
-                themeName: (await settings.GetAsync(cancellation)).General.DefaultTheme,
+                themeName: defaultTheme,
                 mode: AppearanceModeAlias.System,
-                at: clock.UtcNow);
-            if (created.IsFailure)
-            {
-                return Result.Failure<UserPreferencesDto>(created.Error);
-            }
+                at: clock.UtcNow),
+            change: prefs => prefs.Update(
+                themeName: command.ThemeName,
+                mode: command.Mode,
+                validThemeNames: ValidThemeNames,
+                at: clock.UtcNow),
+            cancellation);
 
-            prefs = created.Value;
-            await preferences.AddAsync(prefs, cancellation);
-        }
-
-        Result updateResult = prefs.Update(
-            themeName: command.ThemeName,
-            mode: command.Mode,
-            validThemeNames: ValidThemeNames,
-            at: clock.UtcNow);
-
-        if (updateResult.IsFailure)
-        {
-            return Result.Failure<UserPreferencesDto>(updateResult.Error);
-        }
-
-        await unitOfWork.SaveChangesAsync(cancellation);
-        return Result.Success(prefs.MapToDto());
+        return saved.IsFailure
+            ? Result.Failure<UserPreferencesDto>(saved.Error)
+            : Result.Success(saved.Value.MapToDto());
     }
 }
 

@@ -28,7 +28,6 @@ public static class CreateDefaultUserPreferencesCommandHandler
         CreateDefaultUserPreferencesCommand _,
         IUserPreferencesRepository preferences,
         ISystemSettingsService settings,
-        IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
         IClock clock,
         CancellationToken cancellation)
@@ -44,26 +43,27 @@ public static class CreateDefaultUserPreferencesCommandHandler
         UserPreferencesAggregate? existing = await preferences.GetByIdAsync(userId, cancellation);
         if (existing is not null)
         {
-            // Idempotent path: a concurrent call already
-            // created the row. Return the existing one
-            // without bumping CreatedAt / UpdatedAt.
+            // Idempotent path: return the existing row without
+            // bumping CreatedAt / UpdatedAt.
             return Result.Success(existing.MapToDto());
         }
 
-        var createResult = UserPreferencesAggregate.Create(
-            userId: userId,
-            themeName: (await settings.GetAsync(cancellation)).General.DefaultTheme,
-            mode: AppearanceModeAlias.System,
-            at: clock.UtcNow);
+        string defaultTheme = (await settings.GetAsync(cancellation)).General.DefaultTheme;
 
-        if (createResult.IsFailure)
-        {
-            return Result.Failure<UserPreferencesDto>(createResult.Error);
-        }
+        // A concurrent request may create the row first; the upsert then
+        // returns that one untouched.
+        Result<UserPreferencesAggregate> saved = await preferences.UpsertAsync(
+            userId,
+            create: () => UserPreferencesAggregate.Create(
+                userId: userId,
+                themeName: defaultTheme,
+                mode: AppearanceModeAlias.System,
+                at: clock.UtcNow),
+            change: _ => Result.Success(),
+            cancellation);
 
-        await preferences.AddAsync(createResult.Value, cancellation);
-        await unitOfWork.SaveChangesAsync(cancellation);
-
-        return Result.Success(createResult.Value.MapToDto());
+        return saved.IsFailure
+            ? Result.Failure<UserPreferencesDto>(saved.Error)
+            : Result.Success(saved.Value.MapToDto());
     }
 }

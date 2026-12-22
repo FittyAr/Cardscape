@@ -103,6 +103,23 @@ public sealed class NotificationTests
     }
 
     [Fact]
+    public void AboutCard_Mention_Carries_The_Comment_And_A_Title_Cannot_Forge_It()
+    {
+        Guid commentId = Guid.NewGuid();
+        string marker = Notification.CommentPayloadMarker(commentId);
+
+        Notification mention = Notification.AboutCard(
+            Guid.NewGuid(), NotificationKind.Mentioned, Guid.NewGuid(), "Card", Guid.NewGuid(), Guid.NewGuid(), "Ada", Now, commentId);
+        Notification forged = Notification.AboutCard(
+            Guid.NewGuid(), NotificationKind.Mentioned, Guid.NewGuid(), marker, Guid.NewGuid(), Guid.NewGuid(), marker, Now);
+
+        using JsonDocument doc = JsonDocument.Parse(mention.PayloadJson);
+        doc.RootElement.GetProperty("commentId").GetGuid().Should().Be(commentId);
+        mention.PayloadJson.Should().Contain(marker);
+        forged.PayloadJson.Should().NotContain(marker);
+    }
+
+    [Fact]
     public void AddedToWorkspace_Carries_Workspace_Name_And_Role()
     {
         Notification n = Notification.AddedToWorkspace(Guid.NewGuid(), Guid.NewGuid(), "Nexora Labs", "Member", Now);

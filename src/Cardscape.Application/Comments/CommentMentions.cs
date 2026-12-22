@@ -45,6 +45,7 @@ public static partial class CommentMentions
     /// </summary>
     public static async Task NotifyAsync(
         IEnumerable<Guid> mentioned,
+        Guid commentId,
         Card card,
         Guid boardId,
         Guid authorId,
@@ -79,7 +80,8 @@ public static partial class CommentMentions
                     boardId,
                     authorId,
                     authorName,
-                    clock.UtcNow),
+                    clock.UtcNow,
+                    commentId),
                 ct);
         }
     }

@@ -66,7 +66,8 @@ internal sealed class ConversationsSeedStep : SeedStepBase
         if (mentioned is not null)
         {
             context.Notify(Notification.AboutCard(
-                mentioned.Id.Value, NotificationKind.Mentioned, card.Id.Value, card.Title.Value, board.Id.Value, author.Id.Value, author.DisplayName.Value, at));
+                mentioned.Id.Value, NotificationKind.Mentioned, card.Id.Value, card.Title.Value, board.Id.Value, author.Id.Value, author.DisplayName.Value, at,
+                comment.Id.Value));
         }
 
         return comment;

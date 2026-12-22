@@ -19,7 +19,6 @@ public static class SearchQueryHandler
         IBoardRepository boards,
         IWorkspaceRepository workspaces,
         ICardRepository cards,
-        IBoardListRepository lists,
         CancellationToken cancellationToken)
     {
         if (currentUser.Id is null)
@@ -50,35 +49,11 @@ public static class SearchQueryHandler
 
         // Context for each hit: two cards called "Design login" in
         // different boards were indistinguishable in the results.
-        Dictionary<Guid, string> boardNames = [];
-        foreach (Guid boardId in page.Hits.Where(h => h.BoardId is not null).Select(h => h.BoardId!.Value).Distinct())
-        {
-            if (await boards.GetByIdAsync(new BoardId(boardId), cancellationToken) is { } board)
-            {
-                boardNames[boardId] = board.Name.Value;
-            }
-        }
-
-        Dictionary<Guid, string> listNamesByCard = [];
-        Dictionary<Guid, string?> listNames = [];
-        foreach (Guid cardId in page.Hits.Where(h => h.CardId is not null).Select(h => h.CardId!.Value).Distinct())
-        {
-            if (await cards.GetByIdAsync(new CardId(cardId), cancellationToken) is not { } card)
-            {
-                continue;
-            }
-
-            if (!listNames.TryGetValue(card.ListId.Value, out string? listName))
-            {
-                listName = (await lists.GetByIdAsync(card.ListId, cancellationToken))?.Name.Value;
-                listNames[card.ListId.Value] = listName;
-            }
-
-            if (listName is not null)
-            {
-                listNamesByCard[cardId] = listName;
-            }
-        }
+        // One query for the boards and one for the lists, whatever the page size.
+        BoardId[] boardIds = [.. page.Hits.Select(h => h.BoardId).OfType<Guid>().Distinct().Select(id => new BoardId(id))];
+        CardId[] cardIds = [.. page.Hits.Select(h => h.CardId).OfType<Guid>().Distinct().Select(id => new CardId(id))];
+        IReadOnlyDictionary<Guid, string> boardNames = await boards.ListNamesByIdAsync(boardIds, cancellationToken);
+        IReadOnlyDictionary<Guid, string> listNamesByCard = await cards.ListListNamesByCardIdAsync(cardIds, cancellationToken);
 
         List<SearchHitDto> items = page.Hits
             .Select(hit => new SearchHitDto(

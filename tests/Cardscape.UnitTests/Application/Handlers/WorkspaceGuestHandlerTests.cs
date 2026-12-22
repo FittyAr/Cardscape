@@ -138,7 +138,7 @@ public sealed class WorkspaceGuestHandlerTests
         ActAs(s, s.Guest);
 
         var result = await SearchQueryHandler.HandleAsync(
-            new SearchQuery("anything"), search.Object, s.Ctx.CurrentUser, s.Ctx.Boards, s.Ctx.Workspaces, s.Ctx.Cards, s.Ctx.Lists, CancellationToken.None);
+            new SearchQuery("anything"), search.Object, s.Ctx.CurrentUser, s.Ctx.Boards, s.Ctx.Workspaces, s.Ctx.Cards, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         allowed.Should().BeEquivalentTo([s.SharedBoard.Id.Value]);

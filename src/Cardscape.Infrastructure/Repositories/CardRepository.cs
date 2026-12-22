@@ -46,6 +46,23 @@ public sealed class CardRepository(CardscapeDbContext db) : RepositoryBase<Card,
             .OrderBy(c => c.Position)
             .ToListAsync(ct);
 
+    public async Task<IReadOnlyDictionary<Guid, string>> ListListNamesByCardIdAsync(
+        IReadOnlyCollection<CardId> ids, CancellationToken ct = default)
+    {
+        if (ids.Count == 0)
+        {
+            return new Dictionary<Guid, string>();
+        }
+
+        CardId[] wanted = [.. ids];
+        var rows = await (
+            from card in Set.AsNoTracking()
+            join list in Db.Set<BoardList>().AsNoTracking() on card.ListId equals list.Id
+            where wanted.Contains(card.Id)
+            select new { card.Id, list.Name }).ToListAsync(ct);
+        return rows.ToDictionary(row => row.Id.Value, row => row.Name.Value);
+    }
+
     public async Task<IReadOnlyList<CalendarCardReadModel>> ListCalendarEntriesAsync(
         Guid userId,
         BoardId? boardId,

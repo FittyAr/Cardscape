@@ -43,7 +43,8 @@ public sealed class Notification : Entity<NotificationId>
     /// <summary>
     /// Notification about a card (assignment, mention, due soon, overdue).
     /// Payload: <c>{ cardId, cardTitle, boardId, actorId, actorName }</c>;
-    /// assignments also carry the legacy <c>assignedBy</c> id.
+    /// assignments also carry the legacy <c>assignedBy</c> id and mentions
+    /// the <c>commentId</c> they come from.
     /// </summary>
     public static Notification AboutCard(
         Guid userId,
@@ -53,10 +54,19 @@ public sealed class Notification : Entity<NotificationId>
         Guid boardId,
         Guid? actorId,
         string? actorName,
-        DateTimeOffset at) =>
+        DateTimeOffset at,
+        Guid? commentId = null) =>
         Create(userId, kind, Serialize(kind == NotificationKind.AssignedToCard
             ? new { cardId, cardTitle, boardId, actorId, actorName, assignedBy = actorId }
-            : (object)new { cardId, cardTitle, boardId, actorId, actorName }), at);
+            : commentId is null
+                ? new { cardId, cardTitle, boardId, actorId, actorName }
+                : (object)new { cardId, cardTitle, boardId, actorId, actorName, commentId }), at);
+
+    /// <summary>
+    /// The text every payload about <paramref name="commentId"/> contains.
+    /// Quotes inside titles and names are escaped, so user text cannot forge it.
+    /// </summary>
+    public static string CommentPayloadMarker(Guid commentId) => $"\"commentId\":\"{commentId:D}\"";
 
     /// <summary>Notification that the user joined a workspace. Payload: <c>{ workspaceId, workspaceName, role }</c>.</summary>
     public static Notification AddedToWorkspace(

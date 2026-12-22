@@ -142,6 +142,55 @@ public sealed class WorkspaceGuestTests(CardscapeWebApplicationFactory factory)
 
         guestHits.Should().Contain(sharedCard).And.NotContain(hiddenCard);
         ownerHits.Should().Contain([sharedCard, hiddenCard]);
+
+        // Every hit says which board and list it is in.
+        using JsonDocument page = JsonDocument.Parse(await s.Owner.Client.GetStringAsync($"api/search/?q={SearchWord}&kind=card&pageSize=50", ct));
+        JsonElement hit = page.RootElement.GetProperty("items").EnumerateArray()
+            .Single(item => item.GetProperty("cardId").GetGuid() == sharedCard);
+        hit.GetProperty("boardName").GetString().Should().Be("Shared");
+        hit.GetProperty("listName").GetString().Should().NotBeNullOrEmpty();
+    }
+
+    [Fact]
+    public async Task Mention_RemovedAndAddedBack_NotifiesOnlyOnce()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        Setup s = await SeedAsync("Mentions");
+        Guid card = await CreateCardAsync(s.Owner.Client, s.SharedBoard, "Mention card");
+        string mention = $"@[Guest](user:{s.Guest.Id})";
+
+        Guid commentId = await CommentAsync($"Hi {mention}");
+        (await MentionCountAsync()).Should().Be(1);
+
+        // Reading it must not make a later edit notify again.
+        (await s.Guest.Client.PostAsync("api/notifications/mark-all-read", content: null, ct)).EnsureSuccessStatusCode();
+        await EditAsync("Hi");
+        await EditAsync($"Hi again {mention}");
+        (await MentionCountAsync()).Should().Be(1);
+
+        // Another comment is news, and so is a first mention added by an edit.
+        Guid second = await CommentAsync("No one yet");
+        commentId = second;
+        await EditAsync($"Now {mention}");
+        (await MentionCountAsync()).Should().Be(2);
+
+        async Task<Guid> CommentAsync(string body)
+        {
+            HttpResponseMessage response = await s.Owner.Client.PostAsJsonAsync($"api/cards/{card}/comments/", new { body }, ct);
+            response.EnsureSuccessStatusCode();
+            using JsonDocument doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            return doc.RootElement.GetProperty("id").GetGuid();
+        }
+
+        async Task EditAsync(string newBody) =>
+            (await s.Owner.Client.PutAsJsonAsync($"api/cards/{card}/comments/{commentId}", new { newBody }, ct)).EnsureSuccessStatusCode();
+
+        async Task<int> MentionCountAsync()
+        {
+            using JsonDocument doc = JsonDocument.Parse(
+                await s.Guest.Client.GetStringAsync("api/notifications/?unreadOnly=false&skip=0&take=50", ct));
+            return doc.RootElement.EnumerateArray().Count(row => row.GetProperty("kind").GetString() == "Mentioned");
+        }
     }
 
     [Fact]

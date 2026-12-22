@@ -26,6 +26,13 @@ public interface ICardRepository : IRepository<Card, CardId>
     /// </summary>
     Task<IReadOnlyList<Card>> ListOpenForListForUpdateAsync(BoardListId listId, CancellationToken ct = default);
 
+    /// <summary>
+    /// The name of the list each card is in, by card id, in one query.
+    /// Unknown ids are left out.
+    /// </summary>
+    Task<IReadOnlyDictionary<Guid, string>> ListListNamesByCardIdAsync(
+        IReadOnlyCollection<CardId> ids, CancellationToken ct = default);
+
     Task<IReadOnlyList<CalendarCardReadModel>> ListCalendarEntriesAsync(
         Guid userId,
         BoardId? boardId,

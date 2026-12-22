@@ -63,7 +63,7 @@ public static class EditCommentCommandHandler
             return Result.Failure<CommentDto>(bodyResult.Error);
         }
 
-        // Only people added by this edit are notified; the rest already were.
+        // Only people added by this edit are candidates for a notification.
         HashSet<Guid> alreadyMentioned = [.. CommentMentions.Parse(comment.Body.Value)];
         var editResult = comment.Edit(bodyResult.Value, currentUser.Id.Value, clock.UtcNow);
         if (editResult.IsFailure)
@@ -89,9 +89,15 @@ public static class EditCommentCommandHandler
                 clock.UtcNow,
                 new { commentId = comment.Id.Value }), cancellationToken);
 
+            // Taking a mention out and putting it back is not news: whoever was
+            // notified about this comment before is not notified again.
+            List<Guid> added = [.. CommentMentions.Parse(comment.Body.Value).Where(id => !alreadyMentioned.Contains(id))];
+            IReadOnlySet<Guid> alreadyNotified = await notifications.ListUsersNotifiedOfMentionAsync(
+                comment.Id.Value, added, cancellationToken);
+
             await CommentMentions.NotifyAsync(
-                CommentMentions.Parse(comment.Body.Value).Where(id => !alreadyMentioned.Contains(id)),
-                card, boardId, currentUser.Id.Value, currentUser.DisplayName ?? authorDisplayName, lists, boards, users, notifications,
+                added.Where(id => !alreadyNotified.Contains(id)),
+                comment.Id.Value, card, boardId, currentUser.Id.Value, currentUser.DisplayName ?? authorDisplayName, lists, boards, users, notifications,
                 clock, cancellationToken);
 
             await unitOfWork.SaveChangesAsync(cancellationToken);

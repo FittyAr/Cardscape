@@ -270,6 +270,15 @@ public sealed class InMemoryBoardRepository : InMemoryRepositoryBase<Board, Boar
         return Task.FromResult(rows);
     }
 
+    public Task<IReadOnlyDictionary<Guid, string>> ListNamesByIdAsync(
+        IReadOnlyCollection<BoardId> ids, CancellationToken ct = default)
+    {
+        IReadOnlyDictionary<Guid, string> names = Store.Values
+            .Where(board => ids.Contains(board.Id))
+            .ToDictionary(board => board.Id.Value, board => board.Name.Value);
+        return Task.FromResult(names);
+    }
+
     public Task<IReadOnlyList<Board>> ListStarredByUserAsync(Guid userId, CancellationToken ct = default)
     {
         IReadOnlyList<Board> rows = Store.Values
@@ -345,6 +354,11 @@ public sealed class InMemoryCardRepository : InMemoryRepositoryBase<Card, CardId
 
     public Task<IReadOnlyList<Card>> ListOpenForListForUpdateAsync(BoardListId listId, CancellationToken ct = default) =>
         ListForListAsync(listId, includeArchived: false, ct);
+
+    // This fake holds no lists, so it knows no list names.
+    public Task<IReadOnlyDictionary<Guid, string>> ListListNamesByCardIdAsync(
+        IReadOnlyCollection<CardId> ids, CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyDictionary<Guid, string>>(new Dictionary<Guid, string>());
 
     public Task<IReadOnlyList<CalendarCardReadModel>> ListCalendarEntriesAsync(
         Guid userId,

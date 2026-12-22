@@ -14,9 +14,13 @@ internal static class DatabaseExceptionClassifier
         return exception.InnerException switch
         {
             SqliteException sqlite =>
-                sqlite.SqliteErrorCode == 19 && sqlite.SqliteExtendedErrorCode == 2067,
+                // SQLITE_CONSTRAINT_UNIQUE and SQLITE_CONSTRAINT_PRIMARYKEY.
+                sqlite.SqliteErrorCode == 19 && sqlite.SqliteExtendedErrorCode is 2067 or 1555,
             PostgresException postgres => postgres.SqlState == PostgresErrorCodes.UniqueViolation,
             MySqlException mysql => mysql.Number == 1062,
+            // MariaDB runs on its own driver (ADR 0013).
+            MySqlConnector.MySqlException mariaDb =>
+                mariaDb.ErrorCode == MySqlConnector.MySqlErrorCode.DuplicateKeyEntry,
             _ => false
         };
     }

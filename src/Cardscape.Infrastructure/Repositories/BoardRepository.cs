@@ -55,6 +55,23 @@ public sealed class BoardRepository(CardscapeDbContext db) : RepositoryBase<Boar
             .ToListAsync(ct);
     }
 
+    public async Task<IReadOnlyDictionary<Guid, string>> ListNamesByIdAsync(
+        IReadOnlyCollection<BoardId> ids, CancellationToken ct = default)
+    {
+        if (ids.Count == 0)
+        {
+            return new Dictionary<Guid, string>();
+        }
+
+        BoardId[] wanted = [.. ids];
+        var rows = await Set
+            .AsNoTracking()
+            .Where(board => wanted.Contains(board.Id))
+            .Select(board => new { board.Id, board.Name })
+            .ToListAsync(ct);
+        return rows.ToDictionary(row => row.Id.Value, row => row.Name.Value);
+    }
+
     public async Task<IReadOnlyList<Board>> ListStarredByUserAsync(Guid userId, CancellationToken ct = default)
     {
         return await Set

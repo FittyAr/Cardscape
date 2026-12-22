@@ -164,6 +164,23 @@ public sealed class UserPreferencesEndpointsTests
     }
 
     [Fact]
+    public async Task Put_ConcurrentFirstSaves_AllSucceed()
+    {
+        HttpClient client = await CreateAuthenticatedClientAsync();
+        CancellationToken ct = TestContext.Current.CancellationToken;
+
+        HttpResponseMessage[] saves = await Task.WhenAll(
+            client.PutAsJsonAsync("api/users/me/preferences", new { themeName = "humanistic" }, ct),
+            client.PutAsJsonAsync("api/users/me/preferences", new { mode = "Dark" }, ct),
+            client.PostAsync("api/users/me/preferences", content: null, ct));
+
+        saves.Select(save => save.StatusCode).Should().AllBeEquivalentTo(HttpStatusCode.OK);
+        UserPreferencesDto stored = (await client.GetFromJsonAsync<UserPreferencesDto>("api/users/me/preferences", ct))!;
+        stored.ThemeName.Should().Be("humanistic");
+        stored.Mode.Should().Be("Dark");
+    }
+
+    [Fact]
     public async Task Get_AfterPut_ReturnsTheUpdatedRow()
     {
         HttpClient client = await CreateAuthenticatedClientAsync();
