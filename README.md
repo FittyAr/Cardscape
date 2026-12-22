@@ -85,7 +85,7 @@ See:
 
 ## Status
 
-Cardscape is at **`v1.2.0`**, which adds the built-in MCP
+Cardscape is at **`v1.2.1`**, which adds the built-in MCP
 server with personal AI agents and the changes from the
 December 2026 beta tester audit (cards in a side panel,
 Markdown, list sort/WIP/bulk archive, image covers, board
@@ -123,7 +123,7 @@ SDK 2.0.
 | 8 | Doc reconciliation, i18n follow-up, integration-test stability, CI coverage diff, MCP agents, beta tester audit | **DONE** (`v1.2.0`) — see [`docs/roadmap/05-plan-v1.2.0.md`](docs/roadmap/05-plan-v1.2.0.md) |
 
 `dotnet build` is green (11/11 projects, 0 warnings,
-0 errors). **1094 unit + 59 architecture + 389
+0 errors). **1095 unit + 59 architecture + 393
 integration + 23 security + 23 SDK + 1 functional tests**
 are green (the
 `RegionGuardEndpointFilterTests` parallel-run flakes

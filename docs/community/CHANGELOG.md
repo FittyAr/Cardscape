@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.2.1] — 2026-12-22
+
+Also the first complete release of the v1.2.0 changes: the `v1.2.0` tag
+exists, but its CI stopped at the dependency check described below.
+
+### Security
+
+- `Sustainsys.Saml2.AspNetCore2` 2.11.0 → 2.12.0. Fixes four advisories, two
+  of high severity: GHSA-h3wv-rf2m-mh72 (missing HTML output encoding) and
+  GHSA-66qr-wxvc-jhg9 (denial of service), plus GHSA-hpv7-q3w8-5hf2 and
+  GHSA-pfv2-f8g4-2w95.
+- CI rejects every deprecated package; the SAML exception is retired
+  ([ADR 0016](../adr/0016-saml-exception-retired.md)).
+
+### Fixed
+
+- Removing a mention from a comment and adding it back no longer notifies the
+  person again. Mention notifications now carry the `commentId`.
+- Simultaneous first saves of a user's preferences all succeed, each keeping
+  its own change, instead of one failing.
+- Duplicate keys are recognised on MariaDB and, for primary keys, on SQLite.
+  This also covers concurrent board stars, idempotency keys and inbound email.
+
+### Changed
+
+- Search resolves the board and list names of a results page with two queries
+  instead of one or more per result.
+
 ## [v1.2.0] — 2026-12-19
 
 ### Added — beta tester audit (2026-12-19)
