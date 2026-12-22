@@ -7,10 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v1.2.1] — 2026-12-22
+## [v1.2.2] — 2026-12-22
 
-Also the first complete release of the v1.2.0 changes: the `v1.2.0` tag
-exists, but its CI stopped at the dependency check described below.
+The application is the same as v1.2.1. This is the first complete release of
+the 1.2 line: the `v1.2.0` tag stopped at the CI dependency check and `v1.2.1`
+at the packaging step.
+
+### Fixed
+
+- The release job packs again: only the SDK, whose symbols are not embedded,
+  has a separate symbols package; the SDK is built before packing; and the
+  OpenAPI document is captured from a clean checkout. A missing artifact now
+  fails the release instead of only warning.
+
+### Changed
+
+- `Cardscape.Sdk` takes its version from the repository, like every package.
+
+## [v1.2.1] — 2026-12-22
 
 ### Security
 

@@ -85,7 +85,7 @@ See:
 
 ## Status
 
-Cardscape is at **`v1.2.1`**, which adds the built-in MCP
+Cardscape is at **`v1.2.2`**, which adds the built-in MCP
 server with personal AI agents and the changes from the
 December 2026 beta tester audit (cards in a side panel,
 Markdown, list sort/WIP/bulk archive, image covers, board

@@ -18,7 +18,7 @@ sdk/
 The SDK is included in the root `Cardscape.slnx` under
 a `/sdk/` folder. The dedicated `sdk/Cardscape.Sdk.slnx`
 is the published package boundary: it builds the
-`Cardscape.Sdk.1.2.0.nupkg` / `.snupkg` artifacts
+`Cardscape.Sdk.1.2.2.nupkg` / `.snupkg` artifacts
 without dragging the rest of the solution into the
 package pipeline.
 
@@ -37,7 +37,7 @@ The build emits the package artifacts at
 ## Install
 
 ```bash
-dotnet add package Cardscape.Sdk --version 1.2.0
+dotnet add package Cardscape.Sdk --version 1.2.2
 ```
 
 ## Usage

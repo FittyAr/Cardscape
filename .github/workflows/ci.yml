@@ -407,11 +407,13 @@ jobs:
           global-json-file: ./global.json
       - name: Restore
         run: dotnet restore
+      - name: Build
+        # Pack does not build the SDK, which packs itself on build.
+        run: dotnet build --no-restore --configuration Release
       - name: Pack
-        run: dotnet pack --no-restore --configuration Release --output artifacts/nuget --include-symbols --verbosity minimal
+        run: dotnet pack --no-build --configuration Release --output artifacts/nuget --verbosity minimal
       - name: Publish OpenAPI spec
         run: |
-          dotnet build src/Cardscape.Api/Cardscape.Api.csproj --no-restore --configuration Release
           # The OpenAPI spec is produced by the native .NET 10+
           # Microsoft.AspNetCore.OpenApi generator and served at
           # /openapi/v1.json (Development). We boot the API briefly and
@@ -419,7 +421,7 @@ jobs:
           # on top of the same document.
           mkdir -p artifacts/openapi
           (ASPNETCORE_URLS='http://127.0.0.1:18080' ASPNETCORE_ENVIRONMENT=Development \
-            ConnectionStrings__Default='Data Source=Data/cardscape-release.db' \
+            ConnectionStrings__Default='Data Source=/tmp/cardscape-release.db' \
             Database__Provider=Sqlite \
             Jwt__SigningKey='release-placeholder-key-replace-in-deployment' \
             Internal__Secret='release-placeholder-secret-replace-in-deployment' \
@@ -441,10 +443,10 @@ jobs:
         with:
           name: openapi-${{ github.ref_name }}
           path: artifacts/openapi/openapi.json
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Upload NuGet artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: nuget-${{ github.ref_name }}
           path: artifacts/nuget/*.nupkg
-          if-no-files-found: warn
+          if-no-files-found: error

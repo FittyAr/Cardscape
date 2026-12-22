@@ -11,11 +11,9 @@
 
 ## 1. Versioning
 
-The SDK follows the API server's semantic version. The
-`<Version>` element in `sdk/Cardscape.Sdk/Cardscape.Sdk.csproj`
-is bumped in the same commit that bumps the API's
-`<Version>` in `Directory.Build.props`. Both files use the
-**same** string (e.g. `1.2.0`).
+The SDK follows the API server's semantic version. It
+has no `<Version>` of its own: it inherits the one in the
+repository's `Directory.Build.props`, so both always match.
 
 The pre-release suffix follows NuGet's standard (`-alpha.1`,
 `-rc.1`, …). Stable releases drop the suffix entirely.
@@ -24,8 +22,8 @@ The pre-release suffix follows NuGet's standard (`-alpha.1`,
 
 1. `Directory.Packages.props` — every PackageReference the
    SDK depends on is pinned to a known-good version.
-2. `sdk/Cardscape.Sdk/Cardscape.Sdk.csproj` — `<Version>` is
-   bumped and the target framework is `net10.0`.
+2. `sdk/Cardscape.Sdk/Cardscape.Sdk.csproj` — the target
+   framework is `net10.0` and there is no `<Version>` (see §1).
 3. `sdk/Cardscape.Sdk/Models.cs` + `SubClients.cs` — every
    DTO and method matches the API surface the SDK is supposed
    to cover. The round-trip test project

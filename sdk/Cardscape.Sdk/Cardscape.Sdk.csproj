@@ -8,7 +8,6 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Cardscape.Sdk</PackageId>
-    <Version>1.2.0</Version>
     <PackageDescription>Typed .NET 10 client for the Cardscape REST API. Hand-written for the most-used endpoints; the rest of the surface stays reachable through the lower-level HttpClient extension methods.</PackageDescription>
     <PackageTags>cardscape;kanban;mcp;api-client;net10.0</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
