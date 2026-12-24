@@ -95,6 +95,29 @@ working on this repository.
    so the merge collided with edits that were already on
    master).
 
+10. **Close every task clean, without asking.** When the task of a
+    conversation is finished, do all of this in the same turn; the
+    maintainer has already authorised it:
+
+    1. Integrate all the work of the task into `master` (this
+       repository's main branch), commit it and push it.
+    2. Delete the task's branches once they are merged, locally and on
+       `origin`. Never delete `site`: GitHub Pages is published from it.
+    3. Remove unused worktrees (`git worktree remove`, then
+       `git worktree prune`). One that another session is using, or that
+       holds uncommitted or unmerged work, is not unused.
+    4. Delete build output, including any copy made elsewhere in the
+       repository:
+
+       ```bash
+       find src sdk tests -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +
+       ```
+
+    This keeps the development disk from filling up: on 2026-12-24 the
+    working copy had reached 9.6 GB, 7.8 GB of it build output. The rule
+    does not cover local data (`src/Cardscape.Api/Data/`,
+    `src/Cardscape.Api/Storage/`, `.env`), version tags or force pushes.
+
 ## Design philosophy: design for three, test on one
 
 > *"todo el desarrollo debe ser pensado, diseñador y programado pensando en los 3."*

@@ -185,6 +185,10 @@ real-service migration gate defined in `.github/workflows/ci.yml`.
     ADR. Every new feature gets a docs entry. Every contract
     (REST endpoint, MCP tool, domain event) is documented
     inline with XML doc comments.
+11. **Close every task clean, without asking.** Integrate the work into
+    `master`, commit, push, then delete merged branches (never `site`),
+    unused worktrees and build output. The exact steps and limits are
+    rule 10 of [`.agents/AGENTS.md`](../.agents/AGENTS.md).
 
 ## 7. Migrations incantation
 
